@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notas</title>
+<meta name="claude:search" content="App de notas personal y minimalista organizada en carpetas, como un explorador de archivos. Cada nota puede ser una lista con casillas, etiquetas de colores y detalle por línea, o un texto libre. Tiene buscador, filtros por etiqueta, progreso de la lista y exportar o importar en JSON. Parecida a Apple Notas o Bear, pero más sencilla.">
+<style>
+/* VOICE: sobria y práctica, nada decorativo.
+   IDEA: un explorador de archivos de bolsillo: carpetas que contienen notas.
+   PICTURE: la propia lista de carpetas y la nota abierta.
+   COLOUR/TYPE: blanco o negro, un solo azul para lo que se toca; color solo para identificar etiquetas y carpetas. Letra del sistema (SF en iPhone), 17px.
+   LAYOUT: una columna en móvil (carpetas → nota); dos paneles desde 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--bg2:light-dark(#f4f4f3,#1c1c1c);--ink:light-dark(#161616,#ececec);--mut:light-dark(#707070,#9b9b9b);--line:light-dark(#e6e6e4,#2b2b2b);--acc:light-dark(#0a66ff,#5c9dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr);height:100%}
+.pane{overflow-y:auto;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+#nav{background:var(--bg)}#note{padding-bottom:0}
+@media(min-width:900px){#app{grid-template-columns:330px minmax(0,1fr)}#nav{background:var(--bg2);border-right:1px solid var(--line)}#note .back{display:none}}
+@media(max-width:899px){body.open #nav{display:none}body:not(.open) #note{display:none}}
+.hd{display:flex;align-items:center;gap:8px;min-height:56px;position:sticky;top:0;background:inherit;z-index:2}
+#nav .hd{background:inherit}
+.crumbs{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:15px;color:var(--mut)}
+.crumbs button{min-height:36px;color:var(--acc)}.crumbs button:last-child{color:var(--ink);font-weight:600}
+.ttl{font-size:28px;font-weight:700;line-height:1.1;margin:4px 0 12px;letter-spacing:-.01em}
+.ic{min-width:44px;min-height:44px;border-radius:10px;font-size:20px;color:var(--mut);display:grid;place-items:center}
+.ic:hover{background:var(--bg2)}
+input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#nav input[type=search]{background:var(--bg)}
+.rows{list-style:none;margin:12px 0;padding:0}
+.rw{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.rw>button.op{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;text-align:left}
+.rw.on{background:light-dark(#eaf1ff,#1d2a40);border-radius:10px}
+.fi{width:22px;height:22px;flex:none}
+.nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct{color:var(--mut);font-size:14px;white-space:nowrap}
+.sn{display:block;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adds{display:flex;gap:8px;margin-top:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);font-size:16px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.st{color:var(--mut);font-size:13px;margin-top:20px}
+.emp{color:var(--mut);padding:20px 0}
+</style>
+<div id="app">
+<section class="pane" id="nav" aria-label="Carpetas"><p class="emp">Cargando…</p></section>
+<style>
+.back{color:var(--acc);font-size:17px;min-height:44px;padding-right:8px}
+.tin{flex:1;font:inherit;font-size:28px;font-weight:700;letter-spacing:-.01em;border:0;background:none;color:var(--ink);padding:4px 0;outline:none}
+.wrap{max-width:760px;margin:0 auto}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.prog{flex:1 1 100%;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.prog b{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+#items{list-style:none;margin:0;padding:0}
+#items li{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}
+.ck{appearance:none;width:22px;height:22px;margin:11px 7px;border:1.5px solid var(--mut);border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.ck:checked{background:var(--acc);border-color:var(--acc)}
+.ck:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.r1{padding:9px 0 2px;display:flex;gap:8px}
+.n{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px;min-width:1.6em;text-align:right}
+.t{flex:1;outline:none;overflow-wrap:anywhere}
+.r2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 7px}
+.r2:empty{padding:0}
+.m{color:var(--mut);font-size:14px;outline:none;overflow-wrap:anywhere}
+.m:empty:not(.show){display:none}.m.show:empty::before{content:"Detalle";opacity:.5}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;min-height:24px}
+li.done .t{color:var(--mut);text-decoration:line-through}
+.t:focus,.m:focus{background:light-dark(#f1f5ff,#1b2433);border-radius:4px}
+.add{position:sticky;bottom:0;margin-top:8px;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#tx{width:100%;min-height:60vh;font:inherit;line-height:1.55;border:0;background:none;color:var(--ink);resize:none;outline:none;padding:4px 0}
+</style>
+<section class="pane" id="note" aria-label="Nota"><p class="emp" style="margin-top:80px;text-align:center">Elige una nota</p></section>
+</div>
+<style>
+.bk{position:fixed;inset:0;background:rgb(0 0 0/.35);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--bg);width:min(520px,100%);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow-y:auto}
+@media(min-width:600px){.bk{align-items:center}.sh{border-radius:16px}}
+.sh h2{font-size:17px;margin:0 0 10px}.sh p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.sa{display:block;width:100%;text-align:left;min-height:48px;padding:0 12px;border-radius:10px;font-size:17px}
+.sa:hover{background:var(--bg2)}.sa.red{color:#d93a3a}.sa.ind{padding-left:calc(12px + var(--d,0)*18px)}
+.lb{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.lb .sw{width:44px;height:44px;border-radius:10px;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:12px;display:flex;gap:8px;align-items:center;font-size:15px;z-index:20}
+.toast button{min-height:36px;padding:0 10px;color:light-dark(#8db7ff,#0a66ff);font-weight:600}
+</style>
+<div id="sheet"></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tbtn">Deshacer</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+{
+const SEED={"app": "notas", "version": 1, "folders": [{"id": "f_juegos", "kind": "folder", "name": "Videojuegos", "parent": null, "color": "azul"}, {"id": "f_musica", "kind": "folder", "name": "Música", "parent": null, "color": "morado"}], "notes": [{"id": "n_juegos", "kind": "note", "folder": "f_juegos", "title": "Lista de juegos", "type": "list", "num": true, "labels": [{"id": "l1", "n": "Guía", "c": "azul"}, {"id": "l2", "n": "Sin guía", "c": "verde"}, {"id": "l3", "n": "A tu ritmo", "c": "naranja"}, {"id": "l4", "n": "¿?", "c": "gris"}], "items": [{"id": "i1", "t": "Castlevania: Rondo of Blood (1993)", "m": "Castelvania", "l": "l3", "d": false}, {"id": "i2", "t": "Castlevania: Symphony of the Night (exploración, ambientación insupera", "m": "Castelvania · Seguido de Rondo of Blood: empieza justo donde acaba.", "l": "l1", "d": false}, {"id": "i3", "t": "Untitled Goose Game", "m": "", "l": "l2", "d": false}, {"id": "i4", "t": "Final Fantasy VII (1997)", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i5", "t": "Journey (Playstation 3 - 2012)", "m": "", "l": "l2", "d": false}, {"id": "i6", "t": "Super Mario Bros. 3 (el 2D más arcade y directo).", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i7", "t": "Super Metroid (1994)", "m": "Metroid", "l": "l1", "d": false}, {"id": "i8", "t": "What Remains of Edith Finch", "m": "", "l": "l2", "d": false}, {"id": "i9", "t": "DOOM (2016)", "m": "Doom", "l": "l2", "d": false}, {"id": "i10", "t": "DOOM Eternal (2020 — con sus dos DLCs The Ancient Gods)", "m": "Doom · Seguido de DOOM (2016): continúa la historia.", "l": "l2", "d": false}, {"id": "i11", "t": "Papers, please", "m": "", "l": "l2", "d": false}, {"id": "i12", "t": "Hades", "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i13", "t": "The last of us parte 1", "m": "The last of us", "l": "l2", "d": false}, {"id": "i14", "t": "The last of us parte 2", "m": "The last of us · Seguido de la Parte 1: depende totalmente de ella.", "l": "l2", "d": false}, {"id": "i15", "t": "Limbo", "m": "", "l": "l2", "d": false}, {"id": "i16", "t": "The Witcher 3: Wild Hunt (Windows, PlayStation 4, Xbox One, 2015)", "m": "", "l": "l1", "d": false}, {"id": "i17", "t": "Donkey Kong (Recreativa - 1981)", "m": "", "l": "l3", "d": false}, {"id": "i18", "t": "Portal 1", "m": "Portal", "l": "l2", "d": false}, {"id": "i19", "t": "Portal 2", "m": "Portal · Seguido de Portal 1.", "l": "l2", "d": false}, {"id": "i20", "t": "Ori and the Blind Forest (2015)", "m": "Ori", "l": "l1", "d": false}, {"id": "i21", "t": "Ori and the Will of the Wisps (2020)", "m": "Ori · Seguido de Ori and the Blind Forest.", "l": "l1", "d": false}, {"id": "i22", "t": "Dark Souls: Remastered", "m": "Dark souls", "l": "l1", "d": false}, {"id": "i23", "t": "Braid (Xbox 360 - 2008)", "m": "", "l": "l2", "d": false}, {"id": "i24", "t": "Braid", "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.", "l": "l2", "d": false}, {"id": "i25", "t": "Silent Hill (1999)", "m": "Silent hill", "l": "l1", "d": false}, {"id": "i26", "t": "The Stanley Parable ultra deluxe", "m": "", "l": "l2", "d": false}, {"id": "i27", "t": "Silent Hill 3 (2003)", "m": "Silent hill · Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.", "l": "l1", "d": false}, {"id": "i28", "t": "Mega Man 2 (1988)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i29", "t": "Disco Elysium - The Final Cut (2021)", "m": "", "l": "l2", "d": false}, {"id": "i30", "t": "Disco elysium", "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.", "l": "l2", "d": false}, {"id": "i31", "t": "Astro's Playroom (2020)", "m": "Astrobot", "l": "l3", "d": false}, {"id": "i32", "t": "Hollow Knight (2017)", "m": "Hollow night", "l": "l1", "d": false}, {"id": "i33", "t": "Gone home", "m": "", "l": "l2", "d": false}, {"id": "i34", "t": "Dark Souls III (mejor con sus dos DLCs", "m": "Dark souls · Lleno de guiños a Dark Souls 1, por eso va poco después.", "l": "l1", "d": false}, {"id": "i35", "t": "Castle of Illusion (Mega Drive - 1990)", "m": "", "l": "l3", "d": false}, {"id": "i36", "t": "The Secret of Monkey Island (PC - 1990)", "m": "", "l": "l2", "d": false}, {"id": "i37", "t": "Baldur's Gate 3", "m": "", "l": "l1", "d": false}, {"id": "i38", "t": "Ikaruga (GameCube - 2001)", "m": "", "l": "l3", "d": false}, {"id": "i39", "t": "Hotline Miami (2012)", "m": "Hotline miami", "l": "l3", "d": false}, {"id": "i40", "t": "Hotline Miami 2: Wrong Number (2015)", "m": "Hotline miami · Seguido de Hotline Miami (2012).", "l": "l3", "d": false}, {"id": "i41", "t": "Black Mesa (2020) (es el half life 1 remasterizado)", "m": "Half life", "l": "l2", "d": false}, {"id": "i42", "t": "Half-Life 2 (2004 — incluyendo Episode One y Episode Two)", "m": "Half life · Seguido de Black Mesa: es la misma historia.", "l": "l2", "d": false}, {"id": "i43", "t": "Super Mario World", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i44", "t": "Death Stranding: Director's Cut (ignorando por completo la edición base de 2019)", "m": "Death Stranding", "l": "l1", "d": false}, {"id": "i45", "t": "Firewatch", "m": "", "l": "l2", "d": false}, {"id": "i46", "t": "Death Stranding 2: On the Beach", "m": "Death Stranding · Secuela directa de Death Stranding. Firewatch va en medio como respiro.", "l": "l1", "d": false}, {"id": "i47", "t": "Spelunky", "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i48", "t": "Return of the obra din", "m": "", "l": "l2", "d": false}, {"id": "i49", "t": "Hollow Knight: Silksong (2025)", "m": "Hollow night · Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.", "l": "l1", "d": false}, {"id": "i50", "t": "Inside", "m": "", "l": "l2", "d": false}, {"id": "i51", "t": "Persona 5 Royal", "m": "", "l": "l1", "d": false}, {"id": "i52", "t": "R-Type (Arcade - 1987)", "m": "", "l": "l3", "d": false}, {"id": "i53", "t": "R-Type (1987)", "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.", "l": "l3", "d": false}, {"id": "i54", "t": "Bayonetta (Playstation 3 - 2009)", "m": "Bayoneta", "l": "l3", "d": false}, {"id": "i55", "t": "Bayonetta 2 (2014)", "m": "Bayoneta · Seguido de Bayonetta.", "l": "l3", "d": false}, {"id": "i56", "t": "The Red Strings Club", "m": "", "l": "l2", "d": false}, {"id": "i57", "t": "Bloodborne", "m": "", "l": "l1", "d": false}, {"id": "i58", "t": "Mega man 3 (1990)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i59", "t": "BioShock 1", "m": "Bioshock", "l": "l2", "d": false}, {"id": "i60", "t": "Fez", "m": "", "l": "l2", "d": false}, {"id": "i61", "t": "Final Fantasy VI (1994)", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i62", "t": "Popeye (Recreativa - 1982)", "m": "", "l": "l3", "d": false}, {"id": "i63", "t": "Blasphemous", "m": "Blasphemous", "l": "l1", "d": false}, {"id": "i64", "t": "Night in the woods", "m": "", "l": "l2", "d": false}, {"id": "i65", "t": "Blasphemous 2", "m": "Blasphemous · Continúa la historia de Blasphemous 1, con un juego corto en medio.", "l": "l1", "d": false}, {"id": "i66", "t": "Resident Evil HD Remaster, 2002", "m": "Resident evil", "l": "l1", "d": false}, {"id": "i67", "t": "Flat Heroes (2016)", "m": "", "l": "l3", "d": false}, {"id": "i68", "t": "Mass Effect 2 (Xbox 360 - 2010)", "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).", "l": "l1", "d": false}, {"id": "i69", "t": "Pitfall! (Atari 2600 - 1982)", "m": "", "l": "l3", "d": false}, {"id": "i70", "t": "Metal Gear Solid (1998)", "m": "Metal gear solid", "l": "l1", "d": false}, {"id": "i71", "t": "Bramble: The Mountain King (2023)", "m": "", "l": "l2", "d": false}, {"id": "i72", "t": "Super Mario Galaxy", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i73", "t": "The Binding of Isaac: Rebirth completo hasta Repentance (en PC además tienes el mod gratuito External Item Descriptions en Steam Workshop, que te explica qué hace cada objeto al recogerlo y te ahorra tener una wiki abierta al lado).", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i74", "t": "Fallout (1997)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i75", "t": "Teenage Mutant Ninja Turtles (1989)", "m": "", "l": "l3", "d": false}, {"id": "i76", "t": "The Witness", "m": "", "l": "l2", "d": false}, {"id": "i77", "t": "Trap adventure", "m": "Trap adventure", "l": "l3", "d": false}, {"id": "i78", "t": "Batman: Arkham City (Playstation 3 - 2011)", "m": "", "l": "l1", "d": false}, {"id": "i79", "t": "Psychonauts (Xbox - 2005)", "m": "", "l": "l1", "d": false}, {"id": "i80", "t": "Sekiro", "m": "", "l": "l1", "d": false}, {"id": "i81", "t": "Amnesia: The Dark Descent (2010)", "m": "Amnesia", "l": "l2", "d": false}, {"id": "i82", "t": "Chrono Trigger (Super Nintendo - 1995)", "m": "", "l": "l1", "d": false}, {"id": "i83", "t": "Battletoads (1991)", "m": "", "l": "l3", "d": false}, {"id": "i84", "t": "Shovel of Hope (La campaña principal)", "m": "Shovel knight", "l": "l3", "d": false}, {"id": "i85", "t": "Metroid Prime (2002", "m": "Metroid", "l": "l1", "d": false}, {"id": "i86", "t": "Callejero (2022)", "m": "", "l": "l4", "d": false}, {"id": "i87", "t": "Silent Hill 2 (2001 o su Remake de 2024)", "m": "Silent hill · Independiente de la historia del 1 y el 3: se juega cuando quieras.", "l": "l1", "d": false}, {"id": "i88", "t": "Neon white", "m": "", "l": "l3", "d": false}, {"id": "i89", "t": "Dishonored (Playstation 3 - 2013)", "m": "", "l": "l2", "d": false}, {"id": "i90", "t": "Arkanoid: Revenge of Doh (Recreativa - 1987)", "m": "", "l": "l3", "d": false}, {"id": "i91", "t": "Final Fantasy X", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i92", "t": "Shadow of the Beast (Amiga - 1989)", "m": "", "l": "l3", "d": false}, {"id": "i93", "t": "Bloodstained: Ritual of the Night (2019)", "m": "", "l": "l1", "d": false}, {"id": "i94", "t": "Grim Fandango", "m": "", "l": "l2", "d": false}, {"id": "i95", "t": "Astro Bot (2024)", "m": "Astrobot", "l": "l3", "d": false}, {"id": "i96", "t": "Diablo II (PC - 2000)", "m": "", "l": "l1", "d": false}, {"id": "i97", "t": "Dead Cells: Medley of Pain Bundle (o juego base + todos sus DLCs)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i98", "t": "Kentucky Route Zero", "m": "", "l": "l2", "d": false}, {"id": "i99", "t": "Resident Evil 2 Remake (2019)", "m": "Resident evil", "l": "l2", "d": false}, {"id": "i100", "t": "Mega Man X (1993)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i101", "t": "Uncharted 2: El reino de los ladrones (2009)", "m": "", "l": "l2", "d": false}, {"id": "i102", "t": "Lemmings (Amiga - 1991)", "m": "", "l": "l3", "d": false}, {"id": "i103", "t": "Elden ring", "m": "", "l": "l1", "d": false}, {"id": "i104", "t": "Metal Slug (Recreativa - 1996)", "m": "", "l": "l3", "d": false}, {"id": "i105", "t": "BioShock Infinite (2013)", "m": "Bioshock", "l": "l2", "d": false}, {"id": "i106", "t": "Undertale", "m": "", "l": "l2", "d": false}, {"id": "i107", "t": "Tomb Raider (1996)", "m": "Tomb rider", "l": "l1", "d": false}, {"id": "i108", "t": "Super Mario Bros: The Lost Levels (1986)", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i109", "t": "Fallout 2 (1998)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i110", "t": "Specter of Torment", "m": "Shovel knight", "l": "l3", "d": false}, {"id": "i111", "t": "Shadow of the Colossus (Playstation 2 - 2005)", "m": "", "l": "l1", "d": false}, {"id": "i112", "t": "Cave story", "m": "", "l": "l1", "d": false}, {"id": "i113", "t": "Borderlands 2 (preferiblemente en la edición Handsome Collection, que ya trae todos sus DLCs)", "m": "", "l": "l1", "d": false}, {"id": "i114", "t": "Panzer Dragoon (Sega Saturn - 1995)", "m": "", "l": "l3", "d": false}, {"id": "i115", "t": "Shenmue (Dreamcast - 1999)", "m": "", "l": "l1", "d": false}, {"id": "i116", "t": "Trap adventure 2", "m": "Trap adventure", "l": "l3", "d": false}, {"id": "i117", "t": "Metal Gear Solid 3: Snake Eater (2004)", "m": "Metal gear solid", "l": "l1", "d": false}, {"id": "i118", "t": "Cuphead", "m": "", "l": "l3", "d": false}, {"id": "i119", "t": "Okami", "m": "", "l": "l1", "d": false}, {"id": "i120", "t": "Amnesia: The Bunker (2023)", "m": "Amnesia", "l": "l2", "d": false}, {"id": "i121", "t": "Spelunky 2", "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i122", "t": "Deus Ex (PC – 2000)", "m": "", "l": "l1", "d": false}, {"id": "i123", "t": "Ghosts’n Goblins (Recreativa - 1985)", "m": "", "l": "l3", "d": false}, {"id": "i124", "t": "Super Mario Galaxy 2", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i125", "t": "Manhunt (Playstation 2 - 2003)", "m": "", "l": "l2", "d": false}, {"id": "i126", "t": "Inscryption (2021)", "m": "", "l": "l2", "d": false}, {"id": "i127", "t": "Resident Evil 4 Remake (2023)", "m": "Resident evil", "l": "l2", "d": false}, {"id": "i128", "t": "Abu Simbel Profanation", "m": "", "l": "l3", "d": false}, {"id": "i129", "t": "Rise of the Tomb Raider (2015)", "m": "Tomb rider · Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.", "l": "l1", "d": false}, {"id": "i130", "t": "Super meat boy", "m": "", "l": "l3", "d": false}, {"id": "i131", "t": "Fallout: New Vegas (2010)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i132", "t": "La Abadía del Crimen (Spectrum - 1987)", "m": "", "l": "l1", "d": false}, {"id": "i133", "t": "Halo", "m": "", "l": "l2", "d": false}, {"id": "i134", "t": "In to the breach", "m": "Roguelike táctico: bueno como juego de fondo.", "l": "l3", "d": false}, {"id": "i135", "t": "Just Cause 3 (2015)", "m": "", "l": "l2", "d": false}, {"id": "i136", "t": "Animal well", "m": "", "l": "l2", "d": false}, {"id": "i137", "t": "Ninja gaiden (2004)", "m": "", "l": "l3", "d": false}, {"id": "i138", "t": "El principe azul", "m": "", "l": "l4", "d": false}, {"id": "i139", "t": "Super mario odyssey", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i140", "t": "DOOM + DOOM II (relanzamiento definitivo de 2024)", "m": "Doom", "l": "l3", "d": false}, {"id": "i141", "t": "UFO: Enemy Unknown (PC – 1994)", "m": "", "l": "l1", "d": false}, {"id": "i142", "t": "StarCraft II: Wings of Liberty", "m": "", "l": "l2", "d": false}, {"id": "i143", "t": "Sunless sea", "m": "", "l": "l1", "d": false}, {"id": "i144", "t": "Hades 2", "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i145", "t": "Vampire survivors (2021)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i146", "t": "Dwarf fortress", "m": "Sin final: juégalo a ratos cuando quieras.", "l": "l3", "d": false}, {"id": "i147", "t": "Project zombie (2013)", "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.", "l": "l3", "d": false}], "text": ""}]};
+const COL={azul:'#2f6fed',verde:'#2a9d57',naranja:'#e0791a',rojo:'#d94141',morado:'#8456d6',gris:'#8a8a8a'};
+const CN=Object.keys(COL);
+const LS='notas-app-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const cmp=(a,b)=>(a.name||a.title||'').localeCompare(b.name||b.title||'','es',{numeric:true});
+const pillCss=c=>{const h=COL[c]||COL.gris;return `background:color-mix(in srgb,${h} 18%,transparent);color:color-mix(in srgb,${h} 75%,var(--ink))`};
+const folderSvg=c=>`<svg class="fi" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2h8.4A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="${c?COL[c]:'var(--mut)'}" opacity="${c?.85:.55}"/></svg>`;
+const noteSvg=t=>`<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="1.6"><rect x="5" y="3.5" width="14" height="17" rx="2"/>${t==='list'?'<path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>':'<path d="M8.5 9h7M8.5 12.5h5"/>'}</svg>`;
+
+let S={folders:[],notes:[]},cur=null,openId=null,q='',nq='',hide=false,lf='';
+let mode='local',db=null,base='',dl=null,status='',loaded=false;
+const F=id=>S.folders.find(f=>f.id===id),N=id=>S.notes.find(n=>n.id===id);
+
+/* ---------- guardado ---------- */
+const pend={},chain={};let lsT;
+function setSt(s){status=s;const e=$('#st');if(e)e.textContent=s}
+const where=()=>mode==='db'?'Guardado en tu cuenta de Claude':'Guardado solo en este navegador';
+function saveLS(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S));setSt(where())}catch(e){setSt('No se pudo guardar en este navegador')}},300)}
+function write(id){
+  delete pend[id];const o=F(id)||N(id),ref=db.doc(base+'/'+id);
+  setSt('Guardando…');
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>o?ref.set(JSON.parse(JSON.stringify(o))):ref.delete()).then(()=>{if(!Object.keys(pend).length)setSt(where())},()=>setSt('Error al guardar. Revisa la conexión.'));
+}
+function persist(o){o.updated=Date.now();if(mode!=='db')return saveLS();clearTimeout(pend[o.id]);pend[o.id]=setTimeout(()=>write(o.id),450)}
+function gone(id){if(mode!=='db')return saveLS();clearTimeout(pend[id]);write(id)}
+addEventListener('pagehide',()=>{if(mode==='db'){for(const id in pend){clearTimeout(pend[id]);write(id)}}else if(loaded){clearTimeout(lsT);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}});
+
+/* ---------- panel de carpetas ---------- */
+function path(){const p=[];let f=cur&&F(cur);while(f){p.unshift(f);f=f.parent&&F(f.parent)}return p}
+function renderNav(){
+  const p=path();
+  $('#nav').innerHTML=`<header class="hd"><div class="crumbs"><button data-go="">Notas</button>${p.map(f=>`<span>›</span><button data-go="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div><button class="ic" data-a="menu" aria-label="Más opciones">⋯</button></header>
+  <h1 class="ttl">${esc(p.length?p[p.length-1].name:'Notas')}</h1>
+  <input type="search" id="q" placeholder="Buscar en todas las notas" value="${esc(q)}" aria-label="Buscar">
+  <ul class="rows" id="list"></ul>
+  <div class="adds"><button class="btn" data-a="nf">+ Carpeta</button><button class="btn" data-a="nn">+ Nota</button></div>
+  <p class="st" id="st">${esc(status)}</p>`;
+  renderList();
+}
+function count(n){if(n.type!=='list')return'';const d=n.items.filter(i=>i.d).length;return d+'/'+n.items.length}
+function inside(fid){let c=S.notes.filter(n=>n.folder===fid).length;for(const f of S.folders)if(f.parent===fid)c+=inside(f.id);return c}
+function renderList(){
+  const L=$('#list');if(!L)return;
+  if(!loaded){L.innerHTML='';return}
+  if(q){
+    const s=q.toLowerCase(),res=[];
+    for(const n of S.notes){
+      const hits=n.type==='list'?n.items.filter(i=>(i.t+' '+i.m).toLowerCase().includes(s)):[];
+      const inT=(n.title||'').toLowerCase().includes(s),inX=n.type==='text'&&(n.text||'').toLowerCase().includes(s);
+      if(inT||hits.length||inX)res.push(`<li class="rw"><button class="op" data-on="${esc(n.id)}" data-nq="${hits.length?esc(q):''}">${noteSvg(n.type)}<span class="nm">${esc(n.title||'Sin título')}<span class="sn">${hits.length?esc(hits.slice(0,3).map(i=>i.t).join(' · '))+(hits.length>3?' …':''):inX?'En el texto':'Título'}</span></span>${hits.length?`<span class="ct">${hits.length}</span>`:''}</button></li>`);
+    }
+    L.innerHTML=res.join('')||'<li class="emp">Nada coincide.</li>';return;
+  }
+  const fs=S.folders.filter(f=>(f.parent||null)===cur).sort(cmp),ns=S.notes.filter(n=>(n.folder||null)===cur).sort(cmp);
+  let h=fs.map(f=>`<li class="rw"><button class="op" data-go="${esc(f.id)}">${folderSvg(f.color)}<span class="nm">${esc(f.name)}</span><span class="ct">${inside(f.id)||''}</span></button><button class="ic" data-a="fm" data-id="${esc(f.id)}" aria-label="Opciones de carpeta">⋯</button></li>`).join('');
+  h+=ns.map(n=>`<li class="rw${n.id===openId?' on':''}"><button class="op" data-on="${esc(n.id)}">${noteSvg(n.type)}<span class="nm">${esc(n.title||'Sin título')}${n.type==='text'?`<span class="sn">${esc((n.text||'').split('\n')[0])}</span>`:''}</span><span class="ct">${count(n)}</span></button></li>`).join('');
+  if(!h){h=!S.folders.length&&!S.notes.length?`<li class="emp">No hay nada todavía.${mode==='db'?`<br><br><button class="btn pri" data-a="seed">Cargar mi lista de videojuegos</button>`:''}</li>`:'<li class="emp">Carpeta vacía.</li>'}
+  L.innerHTML=h;
+}
+$('#nav').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();renderList()}});
+$('#nav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(!loaded)return;
+  if(b.dataset.go!==undefined){cur=b.dataset.go||null;q='';renderNav();return}
+  if(b.dataset.on){openNote(b.dataset.on,b.dataset.nq||'');return}
+  const a=b.dataset.a;
+  if(a==='nf')ask('Nueva carpeta','',v=>{const f={id:nid('f'),kind:'folder',name:v,parent:cur,color:''};S.folders.push(f);persist(f);renderList()});
+  if(a==='nn')newNote();
+  if(a==='fm')folderMenu(F(b.dataset.id));
+  if(a==='menu')appMenu();
+  if(a==='seed')loadSeed();
+});
+function newNote(){
+  sheet(`<h2>Nueva nota</h2><button class="sa" data-t="list">Lista con casillas</button><button class="sa" data-t="text">Texto libre</button>`,el=>el.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;close();
+    const n={id:nid('n'),kind:'note',folder:cur,title:'',type:t.dataset.t,num:false,labels:[],items:[],text:''};S.notes.push(n);persist(n);openNote(n.id);setTimeout(()=>$('#ti')?.focus(),50)}));
+}
+function folderMenu(f){
+  sheet(`<h2>${esc(f.name)}</h2><button class="sa" data-x="ren">Renombrar</button><button class="sa" data-x="col">Color</button><button class="sa" data-x="mov">Mover a…</button><button class="sa red" data-x="del">Borrar</button>`,el=>el.addEventListener('click',e=>{
+    const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;close();
+    if(x==='ren')ask('Renombrar carpeta',f.name,v=>{f.name=v;persist(f);renderNav()});
+    if(x==='col')pickColor(true,c=>{f.color=c;persist(f);renderList()});
+    if(x==='mov')pickFolder(f.id,p=>{f.parent=p;persist(f);renderNav()});
+    if(x==='del'){const c=inside(f.id);confirmIt(`¿Borrar «${f.name}»?`,c?`También se borrarán ${c} nota${c>1?'s':''} y sus subcarpetas.`:'La carpeta está vacía.',()=>{delFolder(f.id);renderNav();if(openId&&!N(openId))closeNote()})}
+  }));
+}
+function delFolder(id){for(const f of S.folders.filter(f=>f.parent===id))delFolder(f.id);for(const n of S.notes.filter(n=>n.folder===id)){S.notes=S.notes.filter(x=>x!==n);gone(n.id)}S.folders=S.folders.filter(f=>f.id!==id);gone(id);if(cur===id)cur=null}
+function appMenu(){
+  sheet(`<h2>Datos</h2><p>${esc(where())}.</p><button class="sa" data-x="exp">Exportar copia (JSON)</button><button class="sa" data-x="cpy">Copiar JSON</button><button class="sa" data-x="imp">Importar JSON…</button>`,el=>el.addEventListener('click',async e=>{
+    const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;close();
+    const str=JSON.stringify({app:'notas',version:1,exported:new Date().toISOString(),folders:S.folders,notes:S.notes},null,1);
+    if(x==='exp'){try{if(dl){await dl.save({filename:'notas.json',data:str})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/json'}));a.download='notas.json';a.click()}}catch(err){toast('No se pudo descargar: usa «Copiar JSON»')}}
+    if(x==='cpy'){try{await navigator.clipboard.writeText(str);toast('JSON copiado')}catch(err){toast('No se pudo copiar')}}
+    if(x==='imp')$('#file').click();
+  }));
+}
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  let d;try{d=JSON.parse(await f.text())}catch(err){return toast('Ese archivo no es un JSON válido')}
+  if(!Array.isArray(d.folders)||!Array.isArray(d.notes))return toast('El JSON no tiene carpetas y notas');
+  confirmIt('¿Reemplazar todo?',`Se cargarán ${d.folders.length} carpetas y ${d.notes.length} notas en lugar de lo que hay ahora.`,()=>replaceAll(d),'Reemplazar');
+});
+function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:''})),
+  notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,
+    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d})),text:String(n.text||'')}))}}
+function replaceAll(d){
+  const old=[...S.folders,...S.notes].map(o=>o.id);S=clean(d);
+  const now=new Set([...S.folders,...S.notes].map(o=>o.id));
+  for(const id of old)if(!now.has(id))gone(id);
+  for(const o of [...S.folders,...S.notes])persist(o);
+  cur=null;closeNote();renderNav();
+}
+function loadSeed(){const d=clean(SEED);for(const o of [...d.folders,...d.notes]){S[o.kind==='folder'?'folders':'notes'].push(o);persist(o)}renderNav()}
+
+/* ---------- nota ---------- */
+function openNote(id,search){openId=id;nq=search||'';lf='';hide=false;document.body.classList.add('open');renderNote();renderList();$('#note').scrollTop=0}
+function closeNote(){openId=null;document.body.classList.remove('open');$('#note').innerHTML='<p class="emp" style="margin-top:80px;text-align:center">Elige una nota</p>';renderList()}
+function renderNote(){
+  const n=N(openId);if(!n)return closeNote();
+  let h=`<div class="wrap"><header class="hd"><button class="back" data-a="back">‹ ${esc(F(n.folder)?.name||'Notas')}</button><span style="flex:1"></span><button class="ic" data-a="nm" aria-label="Opciones de nota">⋯</button></header>
+  <input class="tin" id="ti" value="${esc(n.title)}" placeholder="Título" aria-label="Título">`;
+  if(n.type==='list'){
+    h+=`<div class="tb"><div class="prog" id="pg"></div>
+    <input type="search" id="nq" placeholder="Buscar en la lista" value="${esc(nq)}" aria-label="Buscar en la lista" style="flex:1 1 200px">
+    <button class="chip" data-a="hide" aria-pressed="${hide}">Ocultar hechos</button>
+    ${n.labels.length?`<button class="chip" data-lf="" aria-pressed="${!lf}">Todas</button>`+n.labels.map(l=>`<button class="chip" data-lf="${esc(l.id)}" aria-pressed="${lf===l.id}"><span class="dot" style="background:${COL[l.c]}"></span>${esc(l.n)}</button>`).join(''):''}</div>
+    <ul id="items"></ul>
+    <form class="add" id="af"><input class="in" id="ai" placeholder="Añadir a la lista…" autocomplete="off" aria-label="Añadir"><button class="btn pri">Añadir</button></form>`;
+  }else h+=`<textarea id="tx" placeholder="Escribe aquí…" aria-label="Texto">${esc(n.text)}</textarea>`;
+  $('#note').innerHTML=h+'</div>';
+  if(n.type==='list')renderItems();else grow();
+}
+function grow(){const t=$('#tx');if(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight,window.innerHeight*.6)+'px'}}
+function prog(n){const d=n.items.filter(i=>i.d).length,p=n.items.length?d/n.items.length*100:0;const e=$('#pg');if(e)e.innerHTML=`<span>${d} de ${n.items.length} hechos</span><b><i style="width:${p}%"></i></b>`}
+function renderItems(){
+  const n=N(openId),L=$('#items');if(!L)return;
+  const s=nq.toLowerCase(),lab=Object.fromEntries(n.labels.map(l=>[l.id,l]));
+  const vis=n.items.map((it,i)=>[it,i]).filter(([it])=>!(hide&&it.d)&&(!lf||it.l===lf)&&(!s||(it.t+' '+it.m).toLowerCase().includes(s)));
+  L.innerHTML=vis.map(([it,i])=>{const l=lab[it.l];return `<li data-i="${esc(it.id)}" class="${it.d?'done':''}"><input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}><div><div class="r1">${n.num?`<span class="n">${i+1}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`}).join('')||`<li style="display:block" class="emp">${n.items.length?'Nada que mostrar con este filtro.':'Lista vacía: añade la primera línea abajo.'}</li>`;
+  prog(n);
+}
+const item=el=>{const li=el.closest('li[data-i]');return li&&N(openId).items.find(i=>i.id===li.dataset.i)};
+const P=$('#note');
+P.addEventListener('input',e=>{
+  const n=N(openId);if(!n)return;const t=e.target;
+  if(t.id==='ti'){n.title=t.value;persist(n);clearTimeout(P.tt);P.tt=setTimeout(renderList,400)}
+  else if(t.id==='tx'){n.text=t.value;persist(n);grow()}
+  else if(t.id==='nq'){nq=t.value.trim();renderItems()}
+  else if(t.classList.contains('t')||t.classList.contains('m')){const it=item(t);if(it){it[t.classList.contains('t')?'t':'m']=t.textContent;persist(n)}}
+});
+P.addEventListener('change',e=>{
+  if(!e.target.classList.contains('ck'))return;const n=N(openId),it=item(e.target);
+  it.d=e.target.checked;e.target.closest('li').classList.toggle('done',it.d);persist(n);prog(n);renderList();
+  if(hide)setTimeout(renderItems,350);
+});
+P.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.isContentEditable){e.preventDefault();e.target.blur()}});
+P.addEventListener('focusout',e=>{if(e.target.classList?.contains('m'))e.target.classList.remove('show')});
+P.addEventListener('submit',e=>{
+  e.preventDefault();const n=N(openId),i=$('#ai'),v=i.value.trim();if(!v)return;
+  n.items.push({id:nid('i'),t:v,m:'',l:lf||'',d:false});i.value='';persist(n);renderItems();renderList();i.focus();
+  const L=$('#items');L.lastElementChild?.scrollIntoView({block:'nearest'});
+});
+P.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const n=N(openId);
+  if(b.dataset.lf!==undefined){lf=b.dataset.lf;P.querySelectorAll('[data-lf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.lf===lf));renderItems();return}
+  const a=b.dataset.a;
+  if(a==='back'){closeNote();return}
+  if(a==='hide'){hide=!hide;b.setAttribute('aria-pressed',hide);renderItems()}
+  if(a==='cyc'){const it=item(b),ids=n.labels.map(l=>l.id),k=ids.indexOf(it.l);it.l=k+1<ids.length?ids[k+1]:ids[0];persist(n);renderItems()}
+  if(a==='im')itemMenu(n,item(b),b);
+  if(a==='nm')noteMenu(n);
+});
+function itemMenu(n,it,b){
+  const k=n.items.indexOf(it);
+  sheet(`<h2>${esc(it.t||'Línea')}</h2>${n.labels.length?`<button class="sa" data-x="lab">Etiqueta…</button>`:''}<button class="sa" data-x="det">${it.m?'Editar':'Añadir'} detalle</button><button class="sa" data-x="up"${k?'':' disabled style="opacity:.4"'}>Subir</button><button class="sa" data-x="dn"${k<n.items.length-1?'':' disabled style="opacity:.4"'}>Bajar</button><button class="sa" data-x="pos">Mover a la posición…</button><button class="sa red" data-x="del">Borrar</button>`,el=>el.addEventListener('click',e=>{
+    const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;close();const L=n.items;
+    if(x==='lab')sheet(`<h2>Etiqueta</h2>${n.labels.map(l=>`<button class="sa" data-l="${esc(l.id)}"><span class="pill" style="${pillCss(l.c)}">${esc(l.n)}</span></button>`).join('')}<button class="sa" data-l="">Sin etiqueta</button>`,el2=>el2.addEventListener('click',ev=>{const l=ev.target.closest('[data-l]');if(!l)return;close();it.l=l.dataset.l;persist(n);renderItems()}));
+    if(x==='det'){const m=P.querySelector(`li[data-i="${CSS.escape(it.id)}"] .m`);if(m){m.classList.add('show');m.focus()}}
+    if(x==='up'&&k>0){[L[k-1],L[k]]=[L[k],L[k-1]];persist(n);renderItems()}
+    if(x==='dn'&&k<L.length-1){[L[k+1],L[k]]=[L[k],L[k+1]];persist(n);renderItems()}
+    if(x==='pos')ask(`Nueva posición (1–${L.length})`,String(k+1),v=>{const p=Math.max(1,Math.min(L.length,parseInt(v)||k+1))-1;L.splice(k,1);L.splice(p,0,it);persist(n);renderItems()},'numeric');
+    if(x==='del'){L.splice(k,1);persist(n);renderItems();renderList();toast('Línea borrada',()=>{L.splice(k,0,it);persist(n);renderItems();renderList()})}
+  }));
+}
+function noteMenu(n){
+  sheet(`<h2>${esc(n.title||'Nota')}</h2>${n.type==='list'?`<button class="sa" data-x="lab">Etiquetas de la lista…</button><button class="sa" data-x="num">${n.num?'Quitar':'Poner'} números</button><button class="sa" data-x="clr">Desmarcar todo</button>`:''}<button class="sa" data-x="typ">Convertir en ${n.type==='list'?'texto':'lista'}</button><button class="sa" data-x="mov">Mover a…</button><button class="sa red" data-x="del">Borrar nota</button>`,el=>el.addEventListener('click',e=>{
+    const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;close();
+    if(x==='lab')labelEditor(n);
+    if(x==='num'){n.num=!n.num;persist(n);renderItems()}
+    if(x==='clr')confirmIt('¿Desmarcar todo?','Todas las casillas volverán a estar vacías.',()=>{n.items.forEach(i=>i.d=false);persist(n);renderItems();renderList()},'Desmarcar');
+    if(x==='typ')confirmIt(`¿Convertir en ${n.type==='list'?'texto':'lista'}?`,n.type==='list'?'Cada línea pasa a ser una línea de texto. Se pierden las casillas y las etiquetas.':'Cada línea del texto pasa a ser una línea de la lista.',()=>{
+      if(n.type==='list'){n.text=n.items.map(i=>(i.d?'✓ ':'')+i.t+(i.m?' — '+i.m:'')).join('\n');n.items=[];n.type='text'}else{n.items=n.text.split('\n').map(s=>s.trim()).filter(Boolean).map(t=>({id:nid('i'),t,m:'',l:'',d:false}));n.text='';n.type='list'}
+      persist(n);renderNote();renderList()},'Convertir');
+    if(x==='mov')pickFolder(null,p=>{n.folder=p;persist(n);renderNav();renderNote()});
+    if(x==='del')confirmIt(`¿Borrar «${n.title||'Sin título'}»?`,'No se puede deshacer.',()=>{S.notes=S.notes.filter(o=>o!==n);gone(n.id);closeNote()},'Borrar');
+  }));
+}
+function labelEditor(n){
+  const draw=()=>`<h2>Etiquetas</h2><p>Sirven para clasificar las líneas y filtrar la lista. Toca el color para cambiarlo.</p>${n.labels.map(l=>`<div class="lb" data-l="${esc(l.id)}"><button class="sw" data-c style="background:${COL[l.c]}" aria-label="Color"></button><input class="in" value="${esc(l.n)}" aria-label="Nombre"><button class="ic" data-d aria-label="Quitar">×</button></div>`).join('')}<button class="sa" data-add>+ Nueva etiqueta</button><button class="btn pri" data-ok style="width:100%;margin-top:8px">Listo</button>`;
+  sheet(draw(),el=>{
+    el.addEventListener('input',e=>{const r=e.target.closest('[data-l]');if(r){n.labels.find(l=>l.id===r.dataset.l).n=e.target.value;persist(n)}});
+    el.addEventListener('click',e=>{const r=e.target.closest('[data-l]'),l=r&&n.labels.find(x=>x.id===r.dataset.l);
+      if(e.target.closest('[data-c]')){l.c=CN[(CN.indexOf(l.c)+1)%CN.length];e.target.style.background=COL[l.c];persist(n)}
+      if(e.target.closest('[data-d]')){n.labels=n.labels.filter(x=>x!==l);n.items.forEach(i=>{if(i.l===l.id)i.l=''});if(lf===l.id)lf='';persist(n);el.querySelector('.sh').innerHTML=draw()}
+      if(e.target.closest('[data-add]')){n.labels.push({id:nid('l'),n:'Etiqueta',c:CN[n.labels.length%CN.length]});persist(n);el.querySelector('.sh').innerHTML=draw();el.querySelector('.lb:last-of-type input')?.select()}
+      if(e.target.closest('[data-ok]')){close();renderNote()}});
+  },()=>renderNote());
+}
+
+/* ---------- hojas (diálogos) ---------- */
+let onClose=null;
+function sheet(html,bind,after){$('#sheet').innerHTML=`<div class="bk"><div class="sh" role="dialog" aria-modal="true">${html}<button class="sa" data-cl style="color:var(--mut);text-align:center">Cancelar</button></div></div>`;onClose=after||null;const el=$('#sheet .bk');el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-cl]'))close()});bind&&bind(el);el.querySelector('button,input')?.focus({preventScroll:true})}
+function close(){const f=onClose;onClose=null;$('#sheet').innerHTML='';f&&f()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').innerHTML)close()});
+function ask(title,val,cb,mode){sheet(`<h2>${esc(title)}</h2><form><input class="in" value="${esc(val)}" ${mode?`inputmode="${mode}"`:''}><button class="btn pri" style="width:100%;margin-top:10px">Guardar</button></form>`,el=>{const i=el.querySelector('input');setTimeout(()=>{i.focus();i.select()},30);el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v)return;close();cb(v)})})}
+function confirmIt(title,msg,cb,ok='Borrar'){sheet(`<h2>${esc(title)}</h2><p>${esc(msg)}</p><button class="sa red" data-y>${esc(ok)}</button>`,el=>el.querySelector('[data-y]').addEventListener('click',()=>{close();cb()}))}
+function pickColor(none,cb){sheet(`<h2>Color</h2>${none?'<button class="sa" data-c="">Sin color</button>':''}${CN.map(c=>`<button class="sa" data-c="${c}"><span class="dot" style="background:${COL[c]};display:inline-block;margin-right:10px"></span>${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}`,el=>el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){close();cb(b.dataset.c)}}))}
+function pickFolder(self,cb){
+  const ban=new Set();if(self){const add=id=>{ban.add(id);S.folders.filter(f=>f.parent===id).forEach(f=>add(f.id))};add(self)}
+  const tree=(p,d)=>S.folders.filter(f=>(f.parent||null)===p&&!ban.has(f.id)).sort(cmp).map(f=>`<button class="sa ind" style="--d:${d}" data-p="${esc(f.id)}">${esc(f.name)}</button>`+tree(f.id,d+1)).join('');
+  sheet(`<h2>Mover a…</h2><button class="sa" data-p="">Notas (inicio)</button>${tree(null,1)}`,el=>el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){close();cb(b.dataset.p||null)}}));
+}
+let tT;function toast(msg,undo){const t=$('#toast');$('#tmsg').textContent=msg;$('#tbtn').hidden=!undo;$('#tbtn').onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,5000)}
+
+/* ---------- arranque ---------- */
+function startLocal(note){
+  mode='local';let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}
+  S=d&&Array.isArray(d.folders)?clean(d):clean(SEED);if(!d)saveLS();
+  loaded=true;setSt(note||where());renderNav();
+}
+async function boot(){
+  renderNav();
+  const c=window.claude;
+  if(!c||typeof c.use!=='function')return startLocal();
+  let done=false;const tm=setTimeout(()=>{if(!done){done=true;startLocal('Sin conexión con tu cuenta: guardando solo en este navegador')}},10000);
+  try{
+    const [d,u]=await Promise.all([c.use('db'),c.use('user')]);
+    if(done)return;
+    if(!d||!u){done=true;clearTimeout(tm);return startLocal()}
+    const id=await u.id();base='data/users/'+id;db=d;
+    const snap=await db.collection(base).get();
+    if(done)return;done=true;clearTimeout(tm);
+    mode='db';
+    const docs=snap.docs.map(s=>s.data());
+    if(!docs.length&&snap.metadata&&snap.metadata.fromCache){mode='local';return startLocal('No se pudo leer tu cuenta: guardando solo en este navegador')}
+    S=clean({folders:docs.filter(o=>o.kind==='folder'),notes:docs.filter(o=>o.kind==='note')});
+    loaded=true;setSt(where());renderNav();
+    c.use('downloads').then(x=>dl=x,()=>{});
+  }catch(err){if(!done){done=true;clearTimeout(tm);startLocal('No se pudo conectar con tu cuenta: guardando solo en este navegador')}}
+}
+boot();
+}
+</script>
+</body>
+</html>

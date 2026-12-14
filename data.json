@@ -1,0 +1,1084 @@
+{
+ "app": "notas",
+ "version": 1,
+ "folders": [
+  {
+   "id": "f_juegos",
+   "kind": "folder",
+   "name": "Videojuegos",
+   "parent": null,
+   "color": "azul"
+  },
+  {
+   "id": "f_musica",
+   "kind": "folder",
+   "name": "Música",
+   "parent": null,
+   "color": "morado"
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_juegos",
+   "kind": "note",
+   "folder": "f_juegos",
+   "title": "Lista de juegos",
+   "type": "list",
+   "num": true,
+   "labels": [
+    {
+     "id": "l1",
+     "n": "Guía",
+     "c": "azul"
+    },
+    {
+     "id": "l2",
+     "n": "Sin guía",
+     "c": "verde"
+    },
+    {
+     "id": "l3",
+     "n": "A tu ritmo",
+     "c": "naranja"
+    },
+    {
+     "id": "l4",
+     "n": "¿?",
+     "c": "gris"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "t": "Castlevania: Rondo of Blood (1993)",
+     "m": "Castelvania",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i2",
+     "t": "Castlevania: Symphony of the Night (exploración, ambientación insupera",
+     "m": "Castelvania · Seguido de Rondo of Blood: empieza justo donde acaba.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i3",
+     "t": "Untitled Goose Game",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i4",
+     "t": "Final Fantasy VII (1997)",
+     "m": "Final fantasy",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i5",
+     "t": "Journey (Playstation 3 - 2012)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i6",
+     "t": "Super Mario Bros. 3 (el 2D más arcade y directo).",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i7",
+     "t": "Super Metroid (1994)",
+     "m": "Metroid",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i8",
+     "t": "What Remains of Edith Finch",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i9",
+     "t": "DOOM (2016)",
+     "m": "Doom",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i10",
+     "t": "DOOM Eternal (2020 — con sus dos DLCs The Ancient Gods)",
+     "m": "Doom · Seguido de DOOM (2016): continúa la historia.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i11",
+     "t": "Papers, please",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i12",
+     "t": "Hades",
+     "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i13",
+     "t": "The last of us parte 1",
+     "m": "The last of us",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i14",
+     "t": "The last of us parte 2",
+     "m": "The last of us · Seguido de la Parte 1: depende totalmente de ella.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i15",
+     "t": "Limbo",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i16",
+     "t": "The Witcher 3: Wild Hunt (Windows, PlayStation 4, Xbox One, 2015)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i17",
+     "t": "Donkey Kong (Recreativa - 1981)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i18",
+     "t": "Portal 1",
+     "m": "Portal",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i19",
+     "t": "Portal 2",
+     "m": "Portal · Seguido de Portal 1.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i20",
+     "t": "Ori and the Blind Forest (2015)",
+     "m": "Ori",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i21",
+     "t": "Ori and the Will of the Wisps (2020)",
+     "m": "Ori · Seguido de Ori and the Blind Forest.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i22",
+     "t": "Dark Souls: Remastered",
+     "m": "Dark souls",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i23",
+     "t": "Braid (Xbox 360 - 2008)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i24",
+     "t": "Braid",
+     "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i25",
+     "t": "Silent Hill (1999)",
+     "m": "Silent hill",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i26",
+     "t": "The Stanley Parable ultra deluxe",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i27",
+     "t": "Silent Hill 3 (2003)",
+     "m": "Silent hill · Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i28",
+     "t": "Mega Man 2 (1988)",
+     "m": "Mega man",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i29",
+     "t": "Disco Elysium - The Final Cut (2021)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i30",
+     "t": "Disco elysium",
+     "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i31",
+     "t": "Astro's Playroom (2020)",
+     "m": "Astrobot",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i32",
+     "t": "Hollow Knight (2017)",
+     "m": "Hollow night",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i33",
+     "t": "Gone home",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i34",
+     "t": "Dark Souls III (mejor con sus dos DLCs",
+     "m": "Dark souls · Lleno de guiños a Dark Souls 1, por eso va poco después.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i35",
+     "t": "Castle of Illusion (Mega Drive - 1990)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i36",
+     "t": "The Secret of Monkey Island (PC - 1990)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i37",
+     "t": "Baldur's Gate 3",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i38",
+     "t": "Ikaruga (GameCube - 2001)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i39",
+     "t": "Hotline Miami (2012)",
+     "m": "Hotline miami",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i40",
+     "t": "Hotline Miami 2: Wrong Number (2015)",
+     "m": "Hotline miami · Seguido de Hotline Miami (2012).",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i41",
+     "t": "Black Mesa (2020) (es el half life 1 remasterizado)",
+     "m": "Half life",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i42",
+     "t": "Half-Life 2 (2004 — incluyendo Episode One y Episode Two)",
+     "m": "Half life · Seguido de Black Mesa: es la misma historia.",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i43",
+     "t": "Super Mario World",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i44",
+     "t": "Death Stranding: Director's Cut (ignorando por completo la edición base de 2019)",
+     "m": "Death Stranding",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i45",
+     "t": "Firewatch",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i46",
+     "t": "Death Stranding 2: On the Beach",
+     "m": "Death Stranding · Secuela directa de Death Stranding. Firewatch va en medio como respiro.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i47",
+     "t": "Spelunky",
+     "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i48",
+     "t": "Return of the obra din",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i49",
+     "t": "Hollow Knight: Silksong (2025)",
+     "m": "Hollow night · Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i50",
+     "t": "Inside",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i51",
+     "t": "Persona 5 Royal",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i52",
+     "t": "R-Type (Arcade - 1987)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i53",
+     "t": "R-Type (1987)",
+     "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i54",
+     "t": "Bayonetta (Playstation 3 - 2009)",
+     "m": "Bayoneta",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i55",
+     "t": "Bayonetta 2 (2014)",
+     "m": "Bayoneta · Seguido de Bayonetta.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i56",
+     "t": "The Red Strings Club",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i57",
+     "t": "Bloodborne",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i58",
+     "t": "Mega man 3 (1990)",
+     "m": "Mega man",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i59",
+     "t": "BioShock 1",
+     "m": "Bioshock",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i60",
+     "t": "Fez",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i61",
+     "t": "Final Fantasy VI (1994)",
+     "m": "Final fantasy",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i62",
+     "t": "Popeye (Recreativa - 1982)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i63",
+     "t": "Blasphemous",
+     "m": "Blasphemous",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i64",
+     "t": "Night in the woods",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i65",
+     "t": "Blasphemous 2",
+     "m": "Blasphemous · Continúa la historia de Blasphemous 1, con un juego corto en medio.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i66",
+     "t": "Resident Evil HD Remaster, 2002",
+     "m": "Resident evil",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i67",
+     "t": "Flat Heroes (2016)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i68",
+     "t": "Mass Effect 2 (Xbox 360 - 2010)",
+     "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i69",
+     "t": "Pitfall! (Atari 2600 - 1982)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i70",
+     "t": "Metal Gear Solid (1998)",
+     "m": "Metal gear solid",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i71",
+     "t": "Bramble: The Mountain King (2023)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i72",
+     "t": "Super Mario Galaxy",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i73",
+     "t": "The Binding of Isaac: Rebirth completo hasta Repentance (en PC además tienes el mod gratuito External Item Descriptions en Steam Workshop, que te explica qué hace cada objeto al recogerlo y te ahorra tener una wiki abierta al lado).",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i74",
+     "t": "Fallout (1997)",
+     "m": "Fallout",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i75",
+     "t": "Teenage Mutant Ninja Turtles (1989)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i76",
+     "t": "The Witness",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i77",
+     "t": "Trap adventure",
+     "m": "Trap adventure",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i78",
+     "t": "Batman: Arkham City (Playstation 3 - 2011)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i79",
+     "t": "Psychonauts (Xbox - 2005)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i80",
+     "t": "Sekiro",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i81",
+     "t": "Amnesia: The Dark Descent (2010)",
+     "m": "Amnesia",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i82",
+     "t": "Chrono Trigger (Super Nintendo - 1995)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i83",
+     "t": "Battletoads (1991)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i84",
+     "t": "Shovel of Hope (La campaña principal)",
+     "m": "Shovel knight",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i85",
+     "t": "Metroid Prime (2002",
+     "m": "Metroid",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i86",
+     "t": "Callejero (2022)",
+     "m": "",
+     "l": "l4",
+     "d": false
+    },
+    {
+     "id": "i87",
+     "t": "Silent Hill 2 (2001 o su Remake de 2024)",
+     "m": "Silent hill · Independiente de la historia del 1 y el 3: se juega cuando quieras.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i88",
+     "t": "Neon white",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i89",
+     "t": "Dishonored (Playstation 3 - 2013)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i90",
+     "t": "Arkanoid: Revenge of Doh (Recreativa - 1987)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i91",
+     "t": "Final Fantasy X",
+     "m": "Final fantasy",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i92",
+     "t": "Shadow of the Beast (Amiga - 1989)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i93",
+     "t": "Bloodstained: Ritual of the Night (2019)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i94",
+     "t": "Grim Fandango",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i95",
+     "t": "Astro Bot (2024)",
+     "m": "Astrobot",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i96",
+     "t": "Diablo II (PC - 2000)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i97",
+     "t": "Dead Cells: Medley of Pain Bundle (o juego base + todos sus DLCs)",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i98",
+     "t": "Kentucky Route Zero",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i99",
+     "t": "Resident Evil 2 Remake (2019)",
+     "m": "Resident evil",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i100",
+     "t": "Mega Man X (1993)",
+     "m": "Mega man",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i101",
+     "t": "Uncharted 2: El reino de los ladrones (2009)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i102",
+     "t": "Lemmings (Amiga - 1991)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i103",
+     "t": "Elden ring",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i104",
+     "t": "Metal Slug (Recreativa - 1996)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i105",
+     "t": "BioShock Infinite (2013)",
+     "m": "Bioshock",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i106",
+     "t": "Undertale",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i107",
+     "t": "Tomb Raider (1996)",
+     "m": "Tomb rider",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i108",
+     "t": "Super Mario Bros: The Lost Levels (1986)",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i109",
+     "t": "Fallout 2 (1998)",
+     "m": "Fallout",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i110",
+     "t": "Specter of Torment",
+     "m": "Shovel knight",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i111",
+     "t": "Shadow of the Colossus (Playstation 2 - 2005)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i112",
+     "t": "Cave story",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i113",
+     "t": "Borderlands 2 (preferiblemente en la edición Handsome Collection, que ya trae todos sus DLCs)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i114",
+     "t": "Panzer Dragoon (Sega Saturn - 1995)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i115",
+     "t": "Shenmue (Dreamcast - 1999)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i116",
+     "t": "Trap adventure 2",
+     "m": "Trap adventure",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i117",
+     "t": "Metal Gear Solid 3: Snake Eater (2004)",
+     "m": "Metal gear solid",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i118",
+     "t": "Cuphead",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i119",
+     "t": "Okami",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i120",
+     "t": "Amnesia: The Bunker (2023)",
+     "m": "Amnesia",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i121",
+     "t": "Spelunky 2",
+     "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i122",
+     "t": "Deus Ex (PC – 2000)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i123",
+     "t": "Ghosts’n Goblins (Recreativa - 1985)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i124",
+     "t": "Super Mario Galaxy 2",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i125",
+     "t": "Manhunt (Playstation 2 - 2003)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i126",
+     "t": "Inscryption (2021)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i127",
+     "t": "Resident Evil 4 Remake (2023)",
+     "m": "Resident evil",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i128",
+     "t": "Abu Simbel Profanation",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i129",
+     "t": "Rise of the Tomb Raider (2015)",
+     "m": "Tomb rider · Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i130",
+     "t": "Super meat boy",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i131",
+     "t": "Fallout: New Vegas (2010)",
+     "m": "Fallout",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i132",
+     "t": "La Abadía del Crimen (Spectrum - 1987)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i133",
+     "t": "Halo",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i134",
+     "t": "In to the breach",
+     "m": "Roguelike táctico: bueno como juego de fondo.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i135",
+     "t": "Just Cause 3 (2015)",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i136",
+     "t": "Animal well",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i137",
+     "t": "Ninja gaiden (2004)",
+     "m": "",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i138",
+     "t": "El principe azul",
+     "m": "",
+     "l": "l4",
+     "d": false
+    },
+    {
+     "id": "i139",
+     "t": "Super mario odyssey",
+     "m": "Mario bros",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i140",
+     "t": "DOOM + DOOM II (relanzamiento definitivo de 2024)",
+     "m": "Doom",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i141",
+     "t": "UFO: Enemy Unknown (PC – 1994)",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i142",
+     "t": "StarCraft II: Wings of Liberty",
+     "m": "",
+     "l": "l2",
+     "d": false
+    },
+    {
+     "id": "i143",
+     "t": "Sunless sea",
+     "m": "",
+     "l": "l1",
+     "d": false
+    },
+    {
+     "id": "i144",
+     "t": "Hades 2",
+     "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i145",
+     "t": "Vampire survivors (2021)",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i146",
+     "t": "Dwarf fortress",
+     "m": "Sin final: juégalo a ratos cuando quieras.",
+     "l": "l3",
+     "d": false
+    },
+    {
+     "id": "i147",
+     "t": "Project zombie (2013)",
+     "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.",
+     "l": "l3",
+     "d": false
+    }
+   ],
+   "text": ""
+  }
+ ]
+}

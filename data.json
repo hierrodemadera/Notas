@@ -7,14 +7,16 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul"
+   "color": "azul",
+   "updated": 0
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado"
+   "color": "morado",
+   "updated": 0
   }
  ],
  "notes": [
@@ -1078,7 +1080,133 @@
      "d": false
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
+  },
+  {
+   "id": "nmxn9aqjcgwlj",
+   "kind": "note",
+   "folder": "f_juegos",
+   "title": "Juegos en pareja",
+   "type": "list",
+   "num": false,
+   "labels": [],
+   "items": [
+    {
+     "id": "imxn9d5mzda9b",
+     "t": "It takes two",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9dqdds39m",
+     "t": "Lego (recomendado los de star wars)",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9e14mevmy",
+     "t": "Gears of war?",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9eh5fk6ip",
+     "t": "Cuphead",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9fhh9x9cc",
+     "t": "Súper Mario wonder",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9jnftbo06",
+     "t": "Bread and fred",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9l0tt73rw",
+     "t": "Dark pictures antology",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9m2nb0i1d",
+     "t": "A way out",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9ns7s7pvr",
+     "t": "Sackboy: a big adventure",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9p8h01oaq",
+     "t": "Diablo 4",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9qm1205j6",
+     "t": "Earth defense force",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9rjjxxwr7",
+     "t": "TMNT shredder revenge",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9s9vg4136",
+     "t": "Unravel 2",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9snznfh6r",
+     "t": "Portal 2",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9va0yefbc",
+     "t": "Rayman legends",
+     "m": "",
+     "l": "",
+     "d": false
+    },
+    {
+     "id": "imxn9vyziintj",
+     "t": "Split fiction",
+     "m": "",
+     "l": "",
+     "d": false
+    }
+   ],
+   "text": "",
+   "updated": 1797252757470
   }
  ]
 }

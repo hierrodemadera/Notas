@@ -1,0 +1,10 @@
+{
+  "name": "Notas",
+  "short_name": "Notas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.png", "sizes": "2048x2048", "type": "image/png", "purpose": "any" }]
+}

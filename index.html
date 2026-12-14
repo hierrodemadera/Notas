@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Notas">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /* VOICE: sobria y práctica, nada decorativo.
    IDEA: un explorador de archivos de bolsillo: carpetas que contienen notas.
@@ -57,6 +58,20 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);font-size:16px}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .st{color:var(--mut);font-size:13px;margin-top:20px}
+/* estado del guardado en GitHub: gris = guardado, azul = guardando, amarillo = sin conexión, rojo = error, tachada = sin conectar */
+.ic.sync svg{width:21px;height:21px}
+.ic.sync.s-ok{color:var(--mut)}
+.ic.sync.s-pending{color:var(--mut);opacity:.6}
+.ic.sync.s-sync{color:var(--acc);animation:pulse 1s ease-in-out infinite}
+.ic.sync.s-off{color:#d9a400}
+.ic.sync.s-err{color:#d93a3a}
+.ic.sync .slash{display:none}
+.ic.sync.s-none{color:var(--mut);opacity:.7}
+.ic.sync.s-none .slash{display:inline}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ic.sync.s-sync{animation:none}}
+.ghl{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 4px 2px}
+.ghp{font-size:14px;color:var(--mut);line-height:1.5;margin:0 0 4px}.ghp.err{color:#d93a3a}
 .emp{color:var(--mut);padding:20px 0}
 </style>
 <div id="app">
@@ -127,28 +142,28 @@ const F=id=>S.folders.find(f=>f.id===id),N=id=>S.notes.find(n=>n.id===id);
 /* ---------- guardado ---------- */
 const pend={},chain={};let lsT;
 function setSt(s){status=s;const e=$('#st');if(e)e.textContent=s}
-const where=()=>mode==='db'?'Guardado en tu cuenta de Claude':'Guardado solo en este navegador';
+const where=()=>mode==='db'?'Guardado en tu cuenta de Claude':ghOk()?'Guardado en este aparato y en GitHub':'Guardado solo en este navegador';
 function saveLS(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S));setSt(where())}catch(e){setSt('No se pudo guardar en este navegador')}},300)}
 function write(id){
   delete pend[id];const o=F(id)||N(id),ref=db.doc(base+'/'+id);
   setSt('Guardando…');
   chain[id]=(chain[id]||Promise.resolve()).then(()=>o?ref.set(JSON.parse(JSON.stringify(o))):ref.delete()).then(()=>{if(!Object.keys(pend).length)setSt(where())},()=>setSt('Error al guardar. Revisa la conexión.'));
 }
-function persist(o){o.updated=Date.now();if(mode!=='db')return saveLS();clearTimeout(pend[o.id]);pend[o.id]=setTimeout(()=>write(o.id),450)}
-function gone(id){if(mode!=='db')return saveLS();clearTimeout(pend[id]);write(id)}
+function persist(o){o.updated=Date.now();if(mode!=='db'){saveLS();scheduleSync();return}clearTimeout(pend[o.id]);pend[o.id]=setTimeout(()=>write(o.id),450)}
+function gone(id){if(mode!=='db'){saveLS();scheduleSync();return}clearTimeout(pend[id]);write(id)}
 addEventListener('pagehide',()=>{if(mode==='db'){for(const id in pend){clearTimeout(pend[id]);write(id)}}else if(loaded){clearTimeout(lsT);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}});
 
 /* ---------- panel de carpetas ---------- */
 function path(){const p=[];let f=cur&&F(cur);while(f){p.unshift(f);f=f.parent&&F(f.parent)}return p}
 function renderNav(){
   const p=path();
-  $('#nav').innerHTML=`<header class="hd"><div class="crumbs"><button data-go="">Notas</button>${p.map(f=>`<span>›</span><button data-go="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div><button class="ic" data-a="menu" aria-label="Más opciones">⋯</button></header>
+  $('#nav').innerHTML=`<header class="hd"><div class="crumbs"><button data-go="">Notas</button>${p.map(f=>`<span>›</span><button data-go="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</div>${mode!=='db'?`<button class="ic sync s-none" id="b-sync" data-a="gh" aria-label="Guardado en GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path class="slash" d="M4 4l16 16"/></svg></button>`:''}<button class="ic" data-a="menu" aria-label="Más opciones">⋯</button></header>
   <h1 class="ttl">${esc(p.length?p[p.length-1].name:'Notas')}</h1>
   <input type="search" id="q" placeholder="Buscar en todas las notas" value="${esc(q)}" aria-label="Buscar">
   <ul class="rows" id="list"></ul>
   <div class="adds"><button class="btn" data-a="nf">+ Carpeta</button><button class="btn" data-a="nn">+ Nota</button></div>
   <p class="st" id="st">${esc(status)}</p>`;
-  renderList();
+  renderList();if(mode!=='db')setGh(ghState);
 }
 function count(n){if(n.type!=='list')return'';const d=n.items.filter(i=>i.d).length;return d+'/'+n.items.length}
 function inside(fid){let c=S.notes.filter(n=>n.folder===fid).length;for(const f of S.folders)if(f.parent===fid)c+=inside(f.id);return c}
@@ -181,6 +196,7 @@ $('#nav').addEventListener('click',e=>{
   if(a==='nn')newNote();
   if(a==='fm')folderMenu(F(b.dataset.id));
   if(a==='menu')appMenu();
+  if(a==='gh')openGh();
   if(a==='seed')loadSeed();
 });
 function newNote(){
@@ -198,12 +214,13 @@ function folderMenu(f){
 }
 function delFolder(id){for(const f of S.folders.filter(f=>f.parent===id))delFolder(f.id);for(const n of S.notes.filter(n=>n.folder===id)){S.notes=S.notes.filter(x=>x!==n);gone(n.id)}S.folders=S.folders.filter(f=>f.id!==id);gone(id);if(cur===id)cur=null}
 function appMenu(){
-  sheet(`<h2>Datos</h2><p>${esc(where())}.</p><button class="sa" data-x="exp">Exportar copia (JSON)</button><button class="sa" data-x="cpy">Copiar JSON</button><button class="sa" data-x="imp">Importar JSON…</button>`,el=>el.addEventListener('click',async e=>{
+  sheet(`<h2>Datos</h2><p>${esc(where())}.</p>${mode!=='db'?'<button class="sa" data-x="gh">Guardar en GitHub…</button>':''}<button class="sa" data-x="exp">Exportar copia (JSON)</button><button class="sa" data-x="cpy">Copiar JSON</button><button class="sa" data-x="imp">Importar JSON…</button>`,el=>el.addEventListener('click',async e=>{
     const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;close();
     const str=JSON.stringify({app:'notas',version:1,exported:new Date().toISOString(),folders:S.folders,notes:S.notes},null,1);
     if(x==='exp'){try{if(dl){await dl.save({filename:'data.json',data:str})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:'application/json'}));a.download='data.json';a.click()}}catch(err){toast('No se pudo descargar: usa «Copiar JSON»')}}
     if(x==='cpy'){try{await navigator.clipboard.writeText(str);toast('JSON copiado')}catch(err){toast('No se pudo copiar')}}
     if(x==='imp')$('#file').click();
+    if(x==='gh')openGh();
   }));
 }
 $('#file').addEventListener('change',async e=>{
@@ -212,9 +229,9 @@ $('#file').addEventListener('change',async e=>{
   if(!Array.isArray(d.folders)||!Array.isArray(d.notes))return toast('El JSON no tiene carpetas y notas');
   confirmIt('¿Reemplazar todo?',`Se cargarán ${d.folders.length} carpetas y ${d.notes.length} notas en lugar de lo que hay ahora.`,()=>replaceAll(d),'Reemplazar');
 });
-function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:''})),
+function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:'',updated:+f.updated||0})),
   notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,
-    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d})),text:String(n.text||'')}))}}
+    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d})),text:String(n.text||''),updated:+n.updated||0}))}}
 function replaceAll(d){
   const old=[...S.folders,...S.notes].map(o=>o.id);S=clean(d);
   const now=new Set([...S.folders,...S.notes].map(o=>o.id));
@@ -322,7 +339,7 @@ function labelEditor(n){
 /* ---------- hojas (diálogos) ---------- */
 let onClose=null;
 function sheet(html,bind,after){$('#sheet').innerHTML=`<div class="bk"><div class="sh" role="dialog" aria-modal="true">${html}<button class="sa" data-cl style="color:var(--mut);text-align:center">Cancelar</button></div></div>`;onClose=after||null;const el=$('#sheet .bk');el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-cl]'))close()});bind&&bind(el);el.querySelector('button,input')?.focus({preventScroll:true})}
-function close(){const f=onClose;onClose=null;$('#sheet').innerHTML='';f&&f()}
+function close(){const f=onClose;onClose=null;$('#sheet').innerHTML='';f&&f();if(pendingRedraw)setTimeout(redraw,50)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').innerHTML)close()});
 function ask(title,val,cb,mode){sheet(`<h2>${esc(title)}</h2><form><input class="in" value="${esc(val)}" ${mode?`inputmode="${mode}"`:''}><button class="btn pri" style="width:100%;margin-top:10px">Guardar</button></form>`,el=>{const i=el.querySelector('input');setTimeout(()=>{i.focus();i.select()},30);el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v)return;close();cb(v)})})}
 function confirmIt(title,msg,cb,ok='Borrar'){sheet(`<h2>${esc(title)}</h2><p>${esc(msg)}</p><button class="sa red" data-y>${esc(ok)}</button>`,el=>el.querySelector('[data-y]').addEventListener('click',()=>{close();cb()}))}
@@ -334,12 +351,156 @@ function pickFolder(self,cb){
 }
 let tT;function toast(msg,undo){const t=$('#toast');$('#tmsg').textContent=msg;$('#tbtn').hidden=!undo;$('#tbtn').onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,5000)}
 
+
+/* ---------- guardado en GitHub (se sincroniza solo entre aparatos) ----------
+   data.json vive en tu repositorio. Al cambiar algo se sube a los pocos segundos; al abrir la app se descarga lo último.
+   Si dos aparatos cambian a la vez, se juntan nota a nota y, dentro de una lista, línea a línea. */
+let gh=null,syncing=false,syncAgain=false,syncT=0,lastSync=0,ghState='off',pendingRedraw=false;
+try{gh=JSON.parse(localStorage.getItem('notas_gh')||'null')}catch(e){}
+const ghOk=()=>mode!=='db'&&!!(gh&&gh.owner&&gh.repo&&gh.token&&gh.branch);
+const ghDir=()=>gh&&gh.dir?gh.dir.replace(/^\/+|\/+$/g,'')+'/':'';
+/* lo que la dirección de la web ya dice: usuario.github.io/repositorio/carpeta/ */
+function guessFromUrl(){
+  const h=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!h)return{};
+  const parts=location.pathname.split('/').filter(Boolean);if(parts.length&&/\.html?$/i.test(parts[parts.length-1]))parts.pop();
+  if(!parts.length)return{owner:h[1],repo:h[1]+'.github.io',dir:''};
+  return{owner:h[1],repo:parts[0],dir:parts.slice(1).join('/')};
+}
+const GT={ok:'Guardado en GitHub',sync:'Guardando…',pending:'Cambios por guardar',off:'Sin conexión: se guardará al volver',err:'No se pudo guardar',none:'Sin conectar: toca para guardar en GitHub'};
+function setGh(s,msg){
+  ghState=s;const b=$('#b-sync');
+  if(b){const v=ghOk()?s:'none';b.className='ic sync s-'+v;b.title=GT[v]+(v==='err'&&msg?': '+msg:'');b.setAttribute('aria-label',b.title);const e=$('#gh-state');if(e)e.textContent=b.title}
+  if(mode!=='db'&&loaded&&s!=='sync'&&s!=='pending')setSt(where());
+}
+function scheduleSync(ms){if(!ghOk())return;clearTimeout(syncT);setGh('pending');syncT=setTimeout(sync,ms==null?900:ms)}
+function ghApi(path,opt){opt=opt||{};return fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}${path}`,{method:opt.method||'GET',cache:'no-store',
+  headers:{Authorization:'Bearer '+gh.token,Accept:opt.raw?'application/vnd.github.raw':'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})},body:opt.body?JSON.stringify(opt.body):undefined})}
+const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
+const b64dec=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,''))));
+const BK='notas_gh_base';
+function loadBase(){try{return JSON.parse(localStorage.getItem(BK)||'null')}catch(e){return null}}
+function saveBase(o){try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}}
+/* fusión a tres bandas: lo que cambió aquí, lo que cambió fuera, y lo último que ambos compartían */
+function merge3(b,l,r,both){
+  const J=JSON.stringify,B=new Map((b||[]).map(x=>[x.id,x])),L=new Map((l||[]).map(x=>[x.id,x])),R=new Map((r||[]).map(x=>[x.id,x])),out=[];
+  new Set([...L.keys(),...R.keys(),...B.keys()]).forEach(id=>{
+    const bi=B.get(id),li=L.get(id),ri=R.get(id);let v;
+    if(!bi)v=ri||li;/* sin historia común (aparato recién conectado): manda lo que ya está en GitHub */
+    else{const lc=!li||J(li)!==J(bi),rc=!ri||J(ri)!==J(bi);v=!lc?ri:!rc?li:(li&&ri&&both?both(bi,li,ri):(li||ri))}
+    if(v)out.push(v);
+  });
+  return out;
+}
+const noteBoth=(b,l,r)=>({...l,items:merge3(b.items,l.items,r.items),labels:merge3(b.labels,l.labels,r.labels),updated:Math.max(l.updated||0,r.updated||0)});
+const mergeAll=(b,l,r)=>({folders:merge3(b.folders,l.folders,r.folders),notes:merge3(b.notes,l.notes,r.notes,noteBoth)});
+const snapS=()=>JSON.parse(JSON.stringify({folders:S.folders,notes:S.notes}));
+async function sync(){
+  if(!ghOk())return;
+  if(syncing){syncAgain=true;return}
+  if(!navigator.onLine){setGh('off');return}
+  syncing=true;setGh('sync');clearTimeout(syncT);
+  const file=ghDir()+'data.json',ref='?ref='+encodeURIComponent(gh.branch),J=JSON.stringify;
+  try{
+    for(let tries=0;tries<3;tries++){
+      const loc=snapS();
+      const r=await ghApi('/contents/'+file+ref);
+      if(r.status===401)throw new Error('llave');
+      if(!r.ok&&r.status!==404)throw new Error('lectura '+r.status);
+      let rem={folders:[],notes:[]},sha;
+      if(r.ok){const j=await r.json();sha=j.sha;let txt=j.content?b64dec(j.content):'';
+        if(!txt){const rr=await ghApi('/contents/'+file+ref,{raw:true});txt=await rr.text()}
+        const o=JSON.parse(txt);if(Array.isArray(o.folders)&&Array.isArray(o.notes))rem=clean(o)}
+      const base=loadBase()||{folders:[],notes:[]},m=mergeAll(base,loc,{folders:rem.folders,notes:rem.notes});
+      if(J(m)!==J({folders:rem.folders,notes:rem.notes})){
+        const body={message:'Notas: '+new Date().toLocaleString('es-ES'),content:b64enc(JSON.stringify({app:'notas',version:1,folders:m.folders,notes:m.notes},null,1)),branch:gh.branch};
+        if(sha)body.sha=sha;
+        const p=await ghApi('/contents/'+file,{method:'PUT',body});
+        if(p.status===409||p.status===422)continue;/* otro aparato guardó justo antes: se vuelve a juntar */
+        if(!p.ok)throw new Error('escritura '+p.status);
+      }
+      /* lo que se haya tocado aquí mientras tanto se junta también */
+      const now=snapS(),fin=J(now)===J(loc)?m:mergeAll(loc,now,m),changed=J(fin)!==J(now);
+      saveBase(m);lastSync=Date.now();
+      if(changed){S={folders:fin.folders,notes:fin.notes};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}redraw()}
+      if(J(fin)!==J(m))syncAgain=true;
+      setGh('ok');return;
+    }
+    throw new Error('conflicto');
+  }catch(e){
+    const msg=String(e&&e.message||e);
+    setGh(!navigator.onLine?'off':'err',msg==='llave'?'la llave no es válida o ha caducado':msg);
+  }finally{
+    syncing=false;
+    if(syncAgain){syncAgain=false;scheduleSync(300)}
+  }
+}
+/* repintar lo que vino de otro aparato sin pisar lo que estás escribiendo */
+function redraw(){
+  const a=document.activeElement,editing=a&&(a.isContentEditable||a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.id!=='q';
+  if($('#sheet').innerHTML||editing){pendingRedraw=true;renderList();return}
+  pendingRedraw=false;
+  if(cur&&!F(cur))cur=null;
+  renderNav();
+  if(openId){if(N(openId))renderNote();else closeNote()}
+}
+document.addEventListener('focusout',()=>{if(pendingRedraw)setTimeout(()=>{if(pendingRedraw)redraw()},250)});
+addEventListener('online',()=>scheduleSync(200));
+addEventListener('offline',()=>{if(ghOk())setGh('off')});
+/* traer lo nuevo al volver a la app, y cada poco mientras está abierta */
+document.addEventListener('visibilitychange',()=>{
+  if(!ghOk())return;
+  if(document.visibilityState==='visible'){if(Date.now()-lastSync>5000)sync()}
+  else if(ghState==='pending'){clearTimeout(syncT);sync()}/* al salir de la app: subir ya lo pendiente */
+});
+addEventListener('pagehide',()=>{if(ghOk()&&ghState==='pending'){clearTimeout(syncT);sync()}});
+setInterval(()=>{if(ghOk()&&document.visibilityState==='visible'&&!syncing&&ghState!=='pending'&&Date.now()-lastSync>30000)sync()},10000);
+
+/* ---------- ajustes: conectar con GitHub ---------- */
+function openGh(msg){
+  const g=Object.assign(guessFromUrl(),gh||{});
+  sheet(`<h2>Guardar en GitHub</h2>
+    <p class="ghp">${ghOk()?'Conectado. <span id="gh-state"></span>':'Pega tu llave de GitHub y pulsa Conectar. Lo demás ya viene puesto si abres la app desde tu web.'}</p>
+    <label class="ghl" for="g-token">Llave (token)</label><input class="in" id="g-token" type="password" value="${esc(g.token||'')}" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    <label class="ghl" for="g-owner">Usuario de GitHub</label><input class="in" id="g-owner" value="${esc(g.owner||'')}" placeholder="tu-usuario" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <label class="ghl" for="g-repo">Repositorio</label><input class="in" id="g-repo" value="${esc(g.repo||'')}" placeholder="nombre-del-repositorio" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <label class="ghl" for="g-dir">Carpeta dentro del repositorio (si está en la raíz, vacío)</label><input class="in" id="g-dir" value="${esc(g.dir||'')}" placeholder="vacío" autocomplete="off" spellcheck="false" autocapitalize="off">
+    ${msg?`<p class="ghp err" style="margin-top:10px">${esc(msg)}</p>`:''}
+    <button class="btn pri" data-g="connect" style="width:100%;margin-top:14px">${ghOk()?'Guardar':'Conectar'}</button>
+    ${ghOk()?'<button class="sa" data-g="now">Sincronizar ahora</button><button class="sa red" data-g="off">Desconectar este aparato</button>':''}`,
+  el=>el.addEventListener('click',async e=>{
+    const t=e.target.closest('[data-g]');if(!t)return;const a=t.dataset.g;
+    if(a==='now'){close();sync();return}
+    if(a==='off'){gh=null;try{localStorage.removeItem('notas_gh');localStorage.removeItem(BK)}catch(err){}close();setGh('off');setSt(where());toast('Este aparato ya no guarda en GitHub');return}
+    if(a==='connect'){
+      const v=id=>el.querySelector(id).value.trim();
+      const cand={token:v('#g-token'),owner:v('#g-owner'),repo:v('#g-repo').replace(/\.git$/,''),dir:v('#g-dir').replace(/^\/+|\/+$/g,'')};
+      if(!cand.token||!cand.owner||!cand.repo)return openGh('Faltan la llave, el usuario o el repositorio.');
+      t.textContent='Comprobando…';t.disabled=true;
+      try{
+        const r=await fetch(`https://api.github.com/repos/${cand.owner}/${cand.repo}`,{headers:{Authorization:'Bearer '+cand.token,Accept:'application/vnd.github+json'},cache:'no-store'});
+        if(r.status===401)return openGh('La llave no es válida. Cópiala otra vez entera (empieza por github_pat_).');
+        if(r.status===404)return openGh('No encuentro ese repositorio, o la llave no tiene acceso a él. Revisa el usuario, el nombre del repositorio y que lo elegiste al crear la llave.');
+        if(!r.ok)return openGh('GitHub ha respondido con un error ('+r.status+'). Prueba otra vez en un momento.');
+        const j=await r.json();
+        if(j.permissions&&!j.permissions.push)return openGh('La llave puede leer pero no escribir. En la llave, el permiso «Contents» tiene que estar en «Read and write».');
+        const same=gh&&gh.owner===cand.owner&&gh.repo===cand.repo&&(gh.dir||'')===cand.dir;
+        gh={...cand,branch:j.default_branch||'main'};
+        localStorage.setItem('notas_gh',JSON.stringify(gh));
+        if(!same)try{localStorage.removeItem(BK)}catch(err){}
+        close();toast('Conectado con GitHub');renderNav();sync();
+      }catch(err){openGh('No hay conexión con GitHub. Comprueba internet y vuelve a probar.')}
+    }
+  }));
+  setGh(ghState);
+}
+
 /* ---------- arranque ---------- */
 async function startLocal(note){
   mode='local';let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}
   if(!d||!Array.isArray(d.folders)){d=null;try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j.folders)&&Array.isArray(j.notes))d=j}}catch(e){}if(d)S=clean(d),saveLS();else{S=clean(SEED);saveLS()}}
   else S=clean(d);
   loaded=true;setSt(note||where());renderNav();
+  setGh(ghOk()?'pending':'off');if(ghOk())sync();
 }
 async function boot(){
   renderNav();
@@ -362,6 +523,7 @@ async function boot(){
   }catch(err){if(!done){done=true;clearTimeout(tm);startLocal('No se pudo conectar con tu cuenta: guardando solo en este navegador')}}
 }
 boot();
+if(!window.claude&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
 </body>

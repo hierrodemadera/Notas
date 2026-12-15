@@ -1946,7 +1946,7 @@
    "title": "Fantasía",
    "type": "list",
    "num": true,
-   "view": "g",
+   "view": "",
    "mig": 1,
    "labels": [
     {
@@ -2793,7 +2793,7 @@
     }
    ],
    "text": "",
-   "updated": 1797346448247
+   "updated": 1797346503579
   }
  ]
 }

@@ -71,6 +71,8 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .ic.sync.s-none .slash{display:inline}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.ic.sync.s-sync{animation:none}}
+.sa.hv{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;min-height:56px}.hv span{font-size:13px;color:var(--mut)}
+.hl{max-height:34vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.7}.hl .new{font-size:11px;color:#fff;background:var(--acc);border-radius:6px;padding:1px 6px}
 .ghl{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 4px 2px}
 .ghp{font-size:14px;color:var(--mut);line-height:1.5;margin:0 0 4px}.ghp.err{color:#d93a3a}
 .emp{color:var(--mut);padding:20px 0}
@@ -582,9 +584,12 @@ function ghApi(path,opt){opt=opt||{};return fetch(`https://api.github.com/repos/
   headers:{Authorization:'Bearer '+gh.token,Accept:opt.raw?'application/vnd.github.raw':'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})},body:opt.body?JSON.stringify(opt.body):undefined})}
 const b64enc=s=>btoa(unescape(encodeURIComponent(s)));
 const b64dec=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,''))));
-const BK='notas_gh_base';
-function loadBase(){try{return JSON.parse(localStorage.getItem(BK)||'null')}catch(e){return null}}
-function saveBase(o){try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}}
+/* Tus datos van en su propio archivo, mis-notas.json. data.json es solo la lista de inicio: subir uno nuevo ya no pisa nada. */
+const SYNCFILE='mis-notas.json',OLDFILE='data.json';
+const BK=()=>'notas_gh_base:'+(gh?gh.owner+'/'+gh.repo+'/'+ghDir()+SYNCFILE:'');
+function loadBase(){try{return JSON.parse(localStorage.getItem(BK())||'null')}catch(e){return null}}
+function saveBase(o){try{localStorage.setItem(BK(),JSON.stringify(o))}catch(e){}}
+function dropBase(){try{localStorage.removeItem(BK());localStorage.removeItem('notas_gh_base')}catch(e){}}
 /* fusión a tres bandas: lo que cambió aquí, lo que cambió fuera, y lo último que ambos compartían */
 function merge3(b,l,r,both){
   const J=JSON.stringify,B=new Map((b||[]).map(x=>[x.id,x])),L=new Map((l||[]).map(x=>[x.id,x])),R=new Map((r||[]).map(x=>[x.id,x])),out=[];
@@ -604,7 +609,7 @@ async function sync(){
   if(syncing){syncAgain=true;return}
   if(!navigator.onLine){setGh('off');return}
   syncing=true;setGh('sync');clearTimeout(syncT);
-  const file=ghDir()+'data.json',ref='?ref='+encodeURIComponent(gh.branch),J=JSON.stringify;
+  const file=ghDir()+SYNCFILE,ref='?ref='+encodeURIComponent(gh.branch),J=JSON.stringify;
   try{
     for(let tries=0;tries<3;tries++){
       const loc=snapS();
@@ -660,6 +665,56 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>{if(ghOk()&&ghState==='pending'){clearTimeout(syncT);sync()}});
 setInterval(()=>{if(ghOk()&&document.visibilityState==='visible'&&!syncing&&ghState!=='pending'&&Date.now()-lastSync>30000)sync()},10000);
 
+
+/* ---------- recuperar una versión anterior desde el historial de GitHub ----------
+   Cada vez que la app guarda en GitHub queda una versión. Aquí se pueden ver y traer de vuelta. */
+const fmtDate=s=>{try{return new Date(s).toLocaleString('es-ES',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s}};
+async function openHistory(){
+  if(!ghOk())return;
+  sheet('<h2>Versiones guardadas</h2><p>Cargando el historial de GitHub…</p>');
+  try{
+    const list=[];
+    for(const f of [SYNCFILE,OLDFILE]){
+      const r=await ghApi('/commits?per_page=40&sha='+encodeURIComponent(gh.branch)+'&path='+encodeURIComponent(ghDir()+f));
+      if(!r.ok)continue;(await r.json()).forEach(c=>list.push({sha:c.sha,date:c.commit.author.date,msg:c.commit.message,file:f}));
+    }
+    list.sort((a,b)=>b.date.localeCompare(a.date));
+    if(!list.length){sheet('<h2>Versiones guardadas</h2><p>No hay versiones guardadas todavía.</p>');return}
+    sheet(`<h2>Versiones guardadas</h2><p>Elige la de antes de que se borrara lo que quieres recuperar. Antes de hacer nada verás qué contiene.</p>${list.map((c,i)=>`<button class="sa hv" data-h="${i}"><b>${esc(fmtDate(c.date))}</b><span>${esc(c.file===OLDFILE?'Archivo antiguo (data.json)':'Guardado por la app')} · ${esc(c.msg.split('\n')[0]).slice(0,60)}</span></button>`).join('')}`,
+      el=>el.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){close();previewVersion(list[+b.dataset.h])}}));
+  }catch(err){sheet('<h2>Versiones guardadas</h2><p>No se pudo cargar el historial. Comprueba la conexión.</p>')}
+}
+async function previewVersion(c){
+  sheet('<h2>Cargando versión…</h2>');
+  let d;
+  try{
+    const r=await ghApi('/contents/'+ghDir()+c.file+'?ref='+c.sha,{raw:true});if(!r.ok)throw 0;
+    const o=JSON.parse(await r.text());if(!Array.isArray(o.folders)||!Array.isArray(o.notes))throw 0;d=clean(o);
+  }catch(err){sheet('<h2>Esa versión no se pudo leer</h2><p>Prueba con otra.</p>');return}
+  const have=new Set(S.notes.map(n=>n.id)),miss=d.notes.filter(n=>!have.has(n.id));
+  const items=d.notes.reduce((a,n)=>a+n.items.filter(i=>!i.k).length,0),done=d.notes.reduce((a,n)=>a+n.items.filter(i=>!i.k&&i.d).length,0);
+  sheet(`<h2>${esc(fmtDate(c.date))}</h2><p>${d.folders.length} carpeta${d.folders.length===1?'':'s'} · ${d.notes.length} nota${d.notes.length===1?'':'s'} · ${done} de ${items} casillas hechas</p>
+    <div class="hl">${d.notes.slice(0,30).map(n=>`<div>${have.has(n.id)?'':'<b class="new">Falta ahora</b> '}${esc(n.title||'Sin título')}</div>`).join('')}${d.notes.length>30?'<div>…</div>':''}</div>
+    <button class="btn pri" data-r="add" style="width:100%;margin-top:12px">Añadir lo que falta${miss.length?` (${miss.length} nota${miss.length===1?'':'s'})`:''}</button>
+    <p style="margin:8px 2px 0;font-size:13px">Trae las carpetas, notas y líneas que ya no tienes, sin tocar nada de lo actual.</p>
+    <button class="sa" data-r="all" style="margin-top:8px">Volver entero a esta versión</button>
+    <p style="margin:0 2px;font-size:13px">Todo queda exactamente como estaba ese día, también las casillas. Lo que hayas hecho después se pierde.</p>`,
+  el=>el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;
+    if(b.dataset.r==='all')confirmIt('¿Volver entero a esta versión?','Lo que hayas hecho después de '+fmtDate(c.date)+' se perderá.',()=>{replaceAll(d);migrate();toast('Versión recuperada')},'Volver a esta versión');
+    else{close();addMissing(d);migrate();toast('Recuperado lo que faltaba')}
+  }));
+}
+function addMissing(d){
+  const F0=new Set(S.folders.map(f=>f.id));d.folders.forEach(f=>{if(!F0.has(f.id)){S.folders.push(f);persist(f)}});
+  d.notes.forEach(o=>{const n=N(o.id);
+    if(!n){S.notes.push(o);persist(o);return}
+    if(n.type!=='list'||o.type!=='list')return;
+    const have=new Set(n.items.map(i=>i.id)),add=o.items.filter(i=>!have.has(i.id));
+    if(add.length){n.items.push(...add);persist(n)}
+  });
+  renderNav();if(openId)renderNote();
+}
+
 /* ---------- ajustes: conectar con GitHub ---------- */
 function openGh(msg){
   const g=Object.assign(guessFromUrl(),gh||{});
@@ -671,11 +726,12 @@ function openGh(msg){
     <label class="ghl" for="g-dir">Carpeta dentro del repositorio (si está en la raíz, vacío)</label><input class="in" id="g-dir" value="${esc(g.dir||'')}" placeholder="vacío" autocomplete="off" spellcheck="false" autocapitalize="off">
     ${msg?`<p class="ghp err" style="margin-top:10px">${esc(msg)}</p>`:''}
     <button class="btn pri" data-g="connect" style="width:100%;margin-top:14px">${ghOk()?'Guardar':'Conectar'}</button>
-    ${ghOk()?'<button class="sa" data-g="now">Sincronizar ahora</button><button class="sa red" data-g="off">Desconectar este aparato</button>':''}`,
+    ${ghOk()?'<button class="sa" data-g="now">Sincronizar ahora</button><button class="sa" data-g="hist">Recuperar una versión anterior…</button><button class="sa red" data-g="off">Desconectar este aparato</button>':''}`,
   el=>el.addEventListener('click',async e=>{
     const t=e.target.closest('[data-g]');if(!t)return;const a=t.dataset.g;
     if(a==='now'){close();sync();return}
-    if(a==='off'){gh=null;try{localStorage.removeItem('notas_gh');localStorage.removeItem(BK)}catch(err){}close();setGh('off');setSt(where());toast('Este aparato ya no guarda en GitHub');return}
+    if(a==='hist'){close();openHistory();return}
+    if(a==='off'){dropBase();gh=null;try{localStorage.removeItem('notas_gh')}catch(err){}close();setGh('off');setSt(where());toast('Este aparato ya no guarda en GitHub');return}
     if(a==='connect'){
       const v=id=>el.querySelector(id).value.trim();
       const cand={token:v('#g-token'),owner:v('#g-owner'),repo:v('#g-repo').replace(/\.git$/,''),dir:v('#g-dir').replace(/^\/+|\/+$/g,'')};
@@ -691,7 +747,7 @@ function openGh(msg){
         const same=gh&&gh.owner===cand.owner&&gh.repo===cand.repo&&(gh.dir||'')===cand.dir;
         gh={...cand,branch:j.default_branch||'main'};
         localStorage.setItem('notas_gh',JSON.stringify(gh));
-        if(!same)try{localStorage.removeItem(BK)}catch(err){}
+        if(!same)dropBase();
         close();toast('Conectado con GitHub');renderNav();sync();
       }catch(err){openGh('No hay conexión con GitHub. Comprueba internet y vuelve a probar.')}
     }

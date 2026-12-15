@@ -120,7 +120,10 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 .t{flex:1;outline:none;overflow-wrap:anywhere}
 .r2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 7px}
 .r2:empty{padding:0}
-.m{color:var(--mut);font-size:14px;outline:none;overflow-wrap:anywhere}
+.m{color:var(--mut);font-size:14px;outline:none;overflow-wrap:anywhere;white-space:pre-line}
+/* detalle largo: se ven 2 líneas; al tocarlo se ve entero y se puede editar */
+.m:not(:focus){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m:empty:not(.show):not(:focus){display:none}
 .m:empty:not(.show){display:none}.m.show:empty::before{content:"Detalle";opacity:.5}
 .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;min-height:24px}
 li.done .t{color:var(--mut);text-decoration:line-through}
@@ -254,7 +257,13 @@ $('#file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   let d;try{d=JSON.parse(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsText(f)}))}catch(err){return toast('Ese archivo no es un JSON válido')}
   if(!Array.isArray(d.folders)||!Array.isArray(d.notes))return toast('El JSON no tiene carpetas y notas');
-  confirmIt('¿Reemplazar todo?',`Se cargarán ${d.folders.length} carpetas y ${d.notes.length} notas en lugar de lo que hay ahora.`,()=>replaceAll(d),'Reemplazar');
+  const dd=clean(d);
+  sheet(`<h2>Importar</h2><p>El archivo trae ${dd.folders.length} carpeta${dd.folders.length===1?'':'s'} y ${dd.notes.length} nota${dd.notes.length===1?'':'s'}: ${esc(dd.notes.map(n=>n.title||'Sin título').slice(0,6).join(', '))}${dd.notes.length>6?'…':''}</p>
+    <button class="btn pri" data-im="add" style="width:100%">Añadir a lo que tengo</button>
+    <p style="margin:8px 2px 12px;font-size:13px">Suma las carpetas, notas y líneas nuevas. No borra ni cambia nada de lo tuyo.</p>
+    <button class="sa red" data-im="all">Reemplazar todo</button>`,el=>el.addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(!b)return;
+      if(b.dataset.im==='add'){close();addMissing(dd);toast('Importado')}
+      else confirmIt('¿Reemplazar todo?',`Se borrará lo que tienes ahora y quedarán solo las ${dd.notes.length} notas del archivo.`,()=>replaceAll(d),'Reemplazar')}));
 });
 function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:'',updated:+f.updated||0})),
   notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,view:['g','l','az'].indexOf(n.view)>=0?n.view:'',mig:+n.mig||0,

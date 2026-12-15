@@ -96,6 +96,13 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .tw{width:22px;min-height:24px;margin-left:-4px;color:var(--mut);font-size:13px;flex:none}
 .sub{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 li.child .t{font-size:16px}
+#items li.hd1{border-bottom:0;padding-top:14px}#items li.hd1 .t{font-size:21px;font-weight:700;letter-spacing:-.01em}
+#items li.hd2{border-bottom:0;padding-top:8px}#items li.hd2 .t{font-size:17px;font-weight:650;color:var(--mut)}
+#items li.hd1 .r1,#items li.hd2 .r1{padding-top:6px}
+#items li.hd1,#items li.hd2{grid-template-columns:8px minmax(0,1fr) 40px}
+.seg3{display:flex;gap:4px;background:var(--bg2);border-radius:10px;padding:3px;margin-bottom:8px}
+.seg3 button{flex:1;min-height:40px;border-radius:8px;font-size:15px}
+.seg3 button.on{background:var(--bg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .n{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px;min-width:1.6em;text-align:right}
 .t{flex:1;outline:none;overflow-wrap:anywhere}
 .r2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 7px}
@@ -172,7 +179,7 @@ function renderNav(){
   <p class="st" id="st">${esc(status)}</p>`;
   renderList();if(mode!=='db')setGh(ghState);
 }
-function count(n){if(n.type!=='list')return'';const d=n.items.filter(i=>i.d).length;return d+'/'+n.items.length}
+function count(n){if(n.type!=='list')return'';const C=n.items.filter(i=>!i.k),d=C.filter(i=>i.d).length;return d+'/'+C.length}
 function inside(fid){let c=S.notes.filter(n=>n.folder===fid).length;for(const f of S.folders)if(f.parent===fid)c+=inside(f.id);return c}
 function renderList(){
   const L=$('#list');if(!L)return;
@@ -238,7 +245,7 @@ $('#file').addEventListener('change',async e=>{
 });
 function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:'',updated:+f.updated||0})),
   notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,
-    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c})),text:String(n.text||''),updated:+n.updated||0}))}}
+    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c,k:i.k==='h1'||i.k==='h2'?i.k:''})),text:String(n.text||''),updated:+n.updated||0}))}}
 function replaceAll(d){
   const old=[...S.folders,...S.notes].map(o=>o.id);S=clean(d);
   const now=new Set([...S.folders,...S.notes].map(o=>o.id));
@@ -261,31 +268,36 @@ function renderNote(){
     <button class="chip" data-a="hide" aria-pressed="${hide}">Ocultar hechos</button>
     ${n.labels.length?`<button class="chip" data-lf="" aria-pressed="${!lf}">Todas</button>`+n.labels.map(l=>`<button class="chip" data-lf="${esc(l.id)}" aria-pressed="${lf===l.id}"><span class="dot" style="background:${COL[l.c]}"></span>${esc(l.n)}</button>`).join(''):''}</div>
     <ul id="items"></ul>
-    <form class="add" id="af"><input class="in" id="ai" placeholder="Añadir a la lista…" autocomplete="off" aria-label="Añadir"><button class="btn pri">Añadir</button></form>`;
+    <form class="add" id="af"><input class="in" id="ai" placeholder="Añadir… (# título, ## subtítulo)" autocomplete="off" aria-label="Añadir"><button class="btn pri">Añadir</button></form>`;
   }else h+=`<textarea id="tx" placeholder="Escribe aquí…" aria-label="Texto">${esc(n.text)}</textarea>`;
   $('#note').innerHTML=h+'</div>';
   if(n.type==='list')renderItems();else grow();
 }
 function grow(){const t=$('#tx');if(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight,window.innerHeight*.6)+'px'}}
-function prog(n){const d=n.items.filter(i=>i.d).length,p=n.items.length?d/n.items.length*100:0;const e=$('#pg');if(e)e.innerHTML=`<span>${d} de ${n.items.length} hechos</span><b><i style="width:${p}%"></i></b>`}
+function prog(n){const C=checks(n.items),d=C.filter(i=>i.d).length,p=C.length?d/C.length*100:0;const e=$('#pg');if(e)e.innerHTML=`<span>${d} de ${C.length} hechos</span><b><i style="width:${p}%"></i></b>`}
 /* Subpuntos: la lista sigue siendo plana; cada línea lleva su nivel (lv). Un punto y todo lo que cuelga de él forman un bloque. */
 const lvl=i=>i&&i.lv||0;
-const blockEnd=(L,k)=>{let e=k+1;while(e<L.length&&lvl(L[e])>lvl(L[k]))e++;return e};
-const hasKids=(L,k)=>k+1<L.length&&lvl(L[k+1])>lvl(L[k]);
+const isH=i=>!!(i&&i.k);
+const rank=i=>i.k==='h1'?1:i.k==='h2'?2:3;
+const blockEnd=(L,k)=>{const v=lvl(L[k]),h=isH(L[k]),r=rank(L[k]);let e=k+1;
+  while(e<L.length){const x=L[e],w=lvl(x);if(w<v)break;if(w===v&&!(h&&rank(x)>r))break;e++}return e};
+const checks=I=>I.filter(i=>!isH(i));
+const hasKids=(L,k)=>blockEnd(L,k)>k+1;
 function renderItems(focusId){
   const n=N(openId),L=$('#items');if(!L)return;
   const s=nq.toLowerCase(),lab=n.labels.reduce((o,l)=>(o[l.id]=l,o),{}),I=n.items,filt=!!(s||lf);
-  const cnt=[],nums=[];I.forEach((it,i)=>{const v=lvl(it);cnt.length=v+1;cnt[v]=(cnt[v]||0)+1;for(let j=0;j<v;j++)if(!cnt[j])cnt[j]=1;nums[i]=cnt.join('.')});
+  const cnt=[],nums=[];I.forEach((it,i)=>{const v=lvl(it);if(isH(it)){cnt.length=v;nums[i]='';return}cnt.length=v+1;cnt[v]=(cnt[v]||0)+1;for(let j=0;j<v;j++)if(!cnt[j])cnt[j]=1;nums[i]=cnt.join('.')});
   const vis=[];let skip=-1;
   I.forEach((it,i)=>{
     const v=lvl(it);if(skip>=0){if(v>skip)return;skip=-1}
-    if(!filt&&hide&&it.d){skip=v;return}
-    if(filt){if((!lf||it.l===lf)&&(!s||(it.t+' '+it.m).toLowerCase().indexOf(s)>=0)&&!(hide&&it.d))vis.push(i);return}
+    if(!filt&&hide&&it.d&&!isH(it)){skip=v;return}
+    if(filt){if(isH(it))return;if((!lf||it.l===lf)&&(!s||(it.t+' '+it.m).toLowerCase().indexOf(s)>=0)&&!(hide&&it.d))vis.push(i);return}
     vis.push(i);if(it.c&&hasKids(I,i))skip=v;
   });
   L.innerHTML=vis.map(i=>{const it=I[i],l=lab[it.l],v=lvl(it),kids=hasKids(I,i);
-    let sub='';if(kids){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){c++;if(I[j].d)d++}sub=`<span class="sub">${d}/${c}</span>`}
-    return `<li data-i="${esc(it.id)}" class="${it.d?'done':''}${v?' child':''}" style="padding-left:${Math.min(v,8)*22}px"><input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}><div><div class="r1">${kids&&!filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num?`<span class="n">${nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.c?sub:''}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`}).join('')||`<li style="display:block" class="emp">${I.length?'Nada que mostrar con este filtro.':'Lista vacía: añade la primera línea abajo.'}</li>`;
+    let sub='';if(kids){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){if(isH(I[j]))continue;c++;if(I[j].d)d++}sub=c?`<span class="sub">${d}/${c}</span>`:''}
+    const H=isH(it);
+    return `<li data-i="${esc(it.id)}" class="${!H&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.c?sub:''}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`}).join('')||`<li style="display:block" class="emp">${I.length?'Nada que mostrar con este filtro.':'Lista vacía: añade la primera línea abajo.'}</li>`;
   prog(n);
   if(focusId)focusItem(focusId);
 }
@@ -297,8 +309,8 @@ const item=el=>{const li=el.closest('li[data-i]');return li&&N(openId).items.fin
 /* operaciones sobre bloques (un punto con sus subpuntos) */
 function shiftBlock(I,k,d){const e=blockEnd(I,k);for(let j=k;j<e;j++)I[j].lv=Math.max(0,lvl(I[j])+d)}
 function canIndent(I,k){return k>0&&lvl(I[k])<=lvl(I[k-1])&&lvl(I[k])<20}
-function prevSib(I,k){let p=k-1;while(p>=0&&lvl(I[p])>lvl(I[k]))p--;return p>=0&&lvl(I[p])===lvl(I[k])?p:-1}
-function nextSib(I,k){const e=blockEnd(I,k);return e<I.length&&lvl(I[e])===lvl(I[k])?e:-1}
+function prevSib(I,k){for(let p=k-1;p>=0;p--){if(lvl(I[p])<lvl(I[k]))return -1;if(lvl(I[p])===lvl(I[k])&&rank(I[p])===rank(I[k])&&blockEnd(I,p)===k)return p}return -1}
+function nextSib(I,k){const e=blockEnd(I,k);return e<I.length&&lvl(I[e])===lvl(I[k])&&rank(I[e])===rank(I[k])?e:-1}
 function swapBlocks(I,a,b){const ea=blockEnd(I,a),eb=blockEnd(I,b);const A=I.slice(a,ea),B=I.slice(b,eb);I.splice(a,eb-a,...B,...A)}
 function addAfter(n,k,lv){const it={id:nid('i'),t:'',m:'',l:'',d:false,lv:lv};const at=k<0?n.items.length:blockEnd(n.items,k);if(k>=0&&lv>lvl(n.items[k]))n.items[k].c=false;n.items.splice(at,0,it);persist(n);renderItems(it.id);return it}
 const P=$('#note');
@@ -307,12 +319,14 @@ P.addEventListener('input',e=>{
   if(t.id==='ti'){n.title=t.value;persist(n);clearTimeout(P.tt);P.tt=setTimeout(renderList,400)}
   else if(t.id==='tx'){n.text=t.value;persist(n);grow()}
   else if(t.id==='nq'){nq=t.value.trim();renderItems()}
-  else if(t.classList.contains('t')||t.classList.contains('m')){const it=item(t);if(it){it[t.classList.contains('t')?'t':'m']=t.textContent;persist(n)}}
+  else if(t.classList.contains('t')||t.classList.contains('m')){const it=item(t);if(it){it[t.classList.contains('t')?'t':'m']=t.textContent;
+    if(t.classList.contains('t')){const mm=/^(#{1,2}) /.exec(it.t);if(mm){it.k=mm[1].length===1?'h1':'h2';it.t=it.t.slice(mm[0].length);persist(n);renderItems(it.id);return}}
+    persist(n)}}
 });
 P.addEventListener('change',e=>{
   if(!e.target.classList.contains('ck'))return;const n=N(openId),it=item(e.target),I=n.items,k=I.indexOf(it);
   /* marcar un punto marca también sus subpuntos */
-  const e2=blockEnd(I,k);for(let j=k;j<e2;j++)I[j].d=e.target.checked;
+  const e2=blockEnd(I,k);for(let j=k;j<e2;j++)if(!isH(I[j]))I[j].d=e.target.checked;
   persist(n);renderList();
   if(e2-k>1||hide)setTimeout(renderItems,hide?350:0);else{e.target.closest('li').classList.toggle('done',it.d);prog(n)}
 });
@@ -322,7 +336,7 @@ P.addEventListener('keydown',e=>{
   const n=N(openId),it=item(t);if(!n||!it)return;const I=n.items,k=I.indexOf(it);
   if(e.key==='Enter'){e.preventDefault();
     if(!it.t.trim()&&!hasKids(I,k)){if(lvl(it)>0){shiftBlock(I,k,-1);persist(n);renderItems(it.id)}else t.blur();return}
-    addAfter(n,k,lvl(it));return}
+    if(isH(it)){const at=k+1,x={id:nid('i'),t:'',m:'',l:'',d:false,lv:lvl(it),k:''};it.c=false;I.splice(at,0,x);persist(n);renderItems(x.id)}else addAfter(n,k,lvl(it));return}
   if(e.key==='Tab'){e.preventDefault();
     if(e.shiftKey){if(lvl(it)>0){shiftBlock(I,k,-1);persist(n);renderItems(it.id)}}
     else if(canIndent(I,k)){shiftBlock(I,k,1);I[k-1].c=false;persist(n);renderItems(it.id)}return}
@@ -337,7 +351,7 @@ P.addEventListener('focusout',e=>{
 });
 P.addEventListener('submit',e=>{
   e.preventDefault();const n=N(openId),i=$('#ai'),v=i.value.trim();if(!v)return;
-  n.items.push({id:nid('i'),t:v,m:'',l:lf||'',d:false,lv:0});i.value='';persist(n);renderItems();renderList();i.focus();
+  const mm=/^(#{1,2}) +/.exec(v);n.items.push({id:nid('i'),t:mm?v.slice(mm[0].length):v,m:'',l:mm?'':lf||'',d:false,lv:0,k:mm?(mm[1].length===1?'h1':'h2'):''});i.value='';persist(n);renderItems();renderList();i.focus();
   const L=$('#items');L.lastElementChild&&L.lastElementChild.scrollIntoView({block:'nearest'});
 });
 P.addEventListener('click',e=>{
@@ -355,15 +369,17 @@ function itemMenu(n,it,b){
   const I=n.items,k=I.indexOf(it),v=lvl(it),ps=prevSib(I,k),ns=nextSib(I,k),kids=hasKids(I,k),off=c=>c?'':' disabled style="opacity:.4"';
   const tops=I.map((x,i)=>i).filter(i=>!lvl(I[i])),tpos=tops.indexOf(k);
   sheet(`<h2>${esc(it.t||'Línea')}</h2>
-    <button class="sa" data-x="sub">Añadir subpunto</button>
+    <div class="seg3"><button class="${!it.k?'on':''}" data-x="k0">☐ Casilla</button><button class="${it.k==='h1'?'on':''}" data-x="kh1">Título</button><button class="${it.k==='h2'?'on':''}" data-x="kh2">Subtítulo</button></div>
+    <button class="sa" data-x="sub">Añadir ${isH(it)?'línea debajo':'subpunto'}</button>
     <button class="sa" data-x="in"${off(canIndent(I,k))}>Convertir en subpunto →</button>
     <button class="sa" data-x="out"${off(v>0)}>← Sacar un nivel</button>
     ${n.labels.length?`<button class="sa" data-x="lab">Etiqueta…</button>`:''}<button class="sa" data-x="det">${it.m?'Editar':'Añadir'} detalle</button>
     <button class="sa" data-x="up"${off(ps>=0)}>Subir</button><button class="sa" data-x="dn"${off(ns>=0)}>Bajar</button>
     ${v===0?`<button class="sa" data-x="pos">Mover a la posición…</button>`:''}
-    <button class="sa red" data-x="del">Borrar${kids?' (con sus subpuntos)':''}</button>`,el=>el.addEventListener('click',e=>{
+    <button class="sa red" data-x="del">Borrar${kids?(isH(it)?' (con todo lo de debajo)':' (con sus subpuntos)'):''}</button>`,el=>el.addEventListener('click',e=>{
     const x=(e.target.closest('[data-x]')||{dataset:{}}).dataset.x;if(!x)return;close();
-    if(x==='sub')addAfter(n,k,v+1);
+    if(x==='k0'||x==='kh1'||x==='kh2'){it.k=x==='k0'?'':x.slice(1);if(it.k)it.d=false;persist(n);renderItems();renderList();return}
+    if(x==='sub'){if(isH(it)){const nx={id:nid('i'),t:'',m:'',l:'',d:false,lv:v,k:''};it.c=false;I.splice(k+1,0,nx);persist(n);renderItems(nx.id)}else addAfter(n,k,v+1)}
     if(x==='in'&&canIndent(I,k)){shiftBlock(I,k,1);I[k-1].c=false;persist(n);renderItems()}
     if(x==='out'&&v>0){shiftBlock(I,k,-1);persist(n);renderItems()}
     if(x==='lab')sheet(`<h2>Etiqueta</h2>${n.labels.map(l=>`<button class="sa" data-l="${esc(l.id)}"><span class="pill" style="${pillCss(l.c)}">${esc(l.n)}</span></button>`).join('')}<button class="sa" data-l="">Sin etiqueta</button>`,el2=>el2.addEventListener('click',ev=>{const l=ev.target.closest('[data-l]');if(!l)return;close();it.l=l.dataset.l;persist(n);renderItems()}));
@@ -381,7 +397,7 @@ function noteMenu(n){
     if(x==='num'){n.num=!n.num;persist(n);renderItems()}
     if(x==='clr')confirmIt('¿Desmarcar todo?','Todas las casillas volverán a estar vacías.',()=>{n.items.forEach(i=>i.d=false);persist(n);renderItems();renderList()},'Desmarcar');
     if(x==='typ')confirmIt(`¿Convertir en ${n.type==='list'?'texto':'lista'}?`,n.type==='list'?'Cada línea pasa a ser una línea de texto. Se pierden las casillas y las etiquetas.':'Cada línea del texto pasa a ser una línea de la lista.',()=>{
-      if(n.type==='list'){n.text=n.items.map(i=>'    '.repeat(lvl(i))+'- '+(i.d?'✓ ':'')+i.t+(i.m?' — '+i.m:'')).join('\n');n.items=[];n.type='text'}else{n.items=n.text.split('\n').filter(s=>s.trim()).map(s=>{const w=s.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length;let x=s.trim().replace(/^[-*•]\s+/,'');const d=/^✓\s/.test(x);if(d)x=x.replace(/^✓\s+/,'');return{id:nid('i'),t:x,m:'',l:'',d,lv:Math.min(20,Math.floor(w/2))}});n.text='';n.type='list'}
+      if(n.type==='list'){n.text=n.items.map(i=>'    '.repeat(lvl(i))+(i.k==='h1'?'# ':i.k==='h2'?'## ':'- '+(i.d?'✓ ':''))+i.t+(i.m?' — '+i.m:'')).join('\n');n.items=[];n.type='text'}else{n.items=n.text.split('\n').filter(s=>s.trim()).map(s=>{const w=s.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length;let x=s.trim();const hm=/^(#{1,2})\s+/.exec(x);if(hm)x=x.slice(hm[0].length);x=x.replace(/^[-*•]\s+/,'');const d=!hm&&/^✓\s/.test(x);if(d)x=x.replace(/^✓\s+/,'');return{id:nid('i'),t:x,m:'',l:'',d,lv:Math.min(20,Math.floor(w/2)),k:hm?(hm[1].length===1?'h1':'h2'):''}});n.text='';n.type='list'}
       persist(n);renderNote();renderList()},'Convertir');
     if(x==='mov')pickFolder(null,p=>{n.folder=p;persist(n);renderNav();renderNote()});
     if(x==='del')confirmIt(`¿Borrar «${n.title||'Sin título'}»?`,'No se puede deshacer.',()=>{S.notes=S.notes.filter(o=>o!==n);gone(n.id);closeNote()},'Borrar');

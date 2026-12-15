@@ -17,6 +17,14 @@
    "parent": null,
    "color": "morado",
    "updated": 0
+  },
+  {
+   "id": "fmxns2c1ub2jh",
+   "kind": "folder",
+   "name": "Varios",
+   "parent": null,
+   "color": "",
+   "updated": 1797336276722
   }
  ],
  "notes": [
@@ -1672,6 +1680,256 @@
    ],
    "text": "",
    "updated": 1797336237207
+  },
+  {
+   "id": "nmxn9aqjcgwlj",
+   "kind": "note",
+   "folder": "f_juegos",
+   "title": "Juegos en pareja",
+   "type": "list",
+   "num": false,
+   "view": "",
+   "mig": 0,
+   "labels": [],
+   "items": [
+    {
+     "id": "imxn9d5mzda9b",
+     "t": "It takes two",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9dqdds39m",
+     "t": "Lego (recomendado los de star wars)",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9e14mevmy",
+     "t": "Gears of war?",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9eh5fk6ip",
+     "t": "Cuphead",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9fhh9x9cc",
+     "t": "Súper Mario wonder",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9jnftbo06",
+     "t": "Bread and fred",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9l0tt73rw",
+     "t": "Dark pictures antology",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9m2nb0i1d",
+     "t": "A way out",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9ns7s7pvr",
+     "t": "Sackboy: a big adventure",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9p8h01oaq",
+     "t": "Diablo 4",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9qm1205j6",
+     "t": "Earth defense force",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9rjjxxwr7",
+     "t": "TMNT shredder revenge",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9s9vg4136",
+     "t": "Unravel 2",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9snznfh6r",
+     "t": "Portal 2",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9va0yefbc",
+     "t": "Rayman legends",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxn9vyziintj",
+     "t": "Split fiction",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    }
+   ],
+   "text": "",
+   "updated": 1797336276722
+  },
+  {
+   "id": "nmxnrt4zcuj8m",
+   "kind": "note",
+   "folder": "fmxns2c1ub2jh",
+   "title": "Tareas trabajo",
+   "type": "list",
+   "num": false,
+   "view": "",
+   "mig": 0,
+   "labels": [],
+   "items": [
+    {
+     "id": "imxnrwsrome2e",
+     "t": "Rutina ejercicios en casa: linfáticos y tal y espalda y pino",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxnrzd7hzi4m",
+     "t": "Plano de instrumento",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxnrznreujcp",
+     "t": "Lista discos",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
+     "g": ""
+    },
+    {
+     "id": "imxnt0fibvh05",
+     "t": "",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 1,
+     "c": false,
+     "k": "",
+     "g": ""
+    }
+   ],
+   "text": "",
+   "updated": 1797336276722
   }
  ]
 }

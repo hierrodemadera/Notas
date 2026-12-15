@@ -7,14 +7,16 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul"
+   "color": "azul",
+   "updated": 0
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado"
+   "color": "morado",
+   "updated": 0
   }
  ],
  "notes": [
@@ -25,6 +27,8 @@
    "title": "Lista de juegos",
    "type": "list",
    "num": true,
+   "view": "",
+   "mig": 1,
    "labels": [
     {
      "id": "l1",
@@ -54,6 +58,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Castelvania"
     },
     {
@@ -62,6 +69,9 @@
      "m": "Seguido de Rondo of Blood: empieza justo donde acaba.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Castelvania"
     },
     {
@@ -70,6 +80,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -78,6 +91,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Final fantasy"
     },
     {
@@ -86,6 +102,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -94,6 +113,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -102,6 +124,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Metroid"
     },
     {
@@ -110,6 +135,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -118,6 +146,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Doom"
     },
     {
@@ -126,6 +157,9 @@
      "m": "Seguido de DOOM (2016): continúa la historia.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Doom"
     },
     {
@@ -134,6 +168,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -142,6 +179,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hades"
     },
     {
@@ -150,6 +190,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "The last of us"
     },
     {
@@ -158,6 +201,9 @@
      "m": "Seguido de la Parte 1: depende totalmente de ella.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "The last of us"
     },
     {
@@ -166,6 +212,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -174,6 +223,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -182,6 +234,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -190,6 +245,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Portal"
     },
     {
@@ -198,6 +256,9 @@
      "m": "Seguido de Portal 1.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Portal"
     },
     {
@@ -206,6 +267,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Ori"
     },
     {
@@ -214,6 +278,9 @@
      "m": "Seguido de Ori and the Blind Forest.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Ori"
     },
     {
@@ -222,6 +289,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Dark souls"
     },
     {
@@ -230,6 +300,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -238,6 +311,9 @@
      "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -246,6 +322,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Silent hill"
     },
     {
@@ -254,6 +333,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -262,6 +344,9 @@
      "m": "Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Silent hill"
     },
     {
@@ -270,6 +355,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mega man"
     },
     {
@@ -278,6 +366,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -286,6 +377,9 @@
      "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -294,6 +388,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Astrobot"
     },
     {
@@ -302,6 +399,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hollow night"
     },
     {
@@ -310,6 +410,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -318,6 +421,9 @@
      "m": "Lleno de guiños a Dark Souls 1, por eso va poco después.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Dark souls"
     },
     {
@@ -326,6 +432,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -334,6 +443,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -342,6 +454,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -350,6 +465,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -358,6 +476,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hotline miami"
     },
     {
@@ -366,6 +487,9 @@
      "m": "Seguido de Hotline Miami (2012).",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hotline miami"
     },
     {
@@ -374,6 +498,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Half life"
     },
     {
@@ -382,6 +509,9 @@
      "m": "Seguido de Black Mesa: es la misma historia.",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Half life"
     },
     {
@@ -390,6 +520,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -398,6 +531,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Death Stranding"
     },
     {
@@ -406,6 +542,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -414,6 +553,9 @@
      "m": "Secuela directa de Death Stranding. Firewatch va en medio como respiro.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Death Stranding"
     },
     {
@@ -422,6 +564,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Spelunky"
     },
     {
@@ -430,6 +575,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -438,6 +586,9 @@
      "m": "Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hollow night"
     },
     {
@@ -446,6 +597,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -454,6 +608,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -462,6 +619,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -470,6 +630,9 @@
      "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -478,6 +641,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Bayoneta"
     },
     {
@@ -486,6 +652,9 @@
      "m": "Seguido de Bayonetta.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Bayoneta"
     },
     {
@@ -494,6 +663,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -502,6 +674,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -510,6 +685,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mega man"
     },
     {
@@ -518,6 +696,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Bioshock"
     },
     {
@@ -526,6 +707,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -534,6 +718,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Final fantasy"
     },
     {
@@ -542,6 +729,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -550,6 +740,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Blasphemous"
     },
     {
@@ -558,6 +751,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -566,6 +762,9 @@
      "m": "Continúa la historia de Blasphemous 1, con un juego corto en medio.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Blasphemous"
     },
     {
@@ -574,6 +773,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Resident evil"
     },
     {
@@ -582,6 +784,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -590,6 +795,9 @@
      "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -598,6 +806,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -606,6 +817,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Metal gear solid"
     },
     {
@@ -614,6 +828,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -622,6 +839,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -630,6 +850,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -638,6 +861,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Fallout"
     },
     {
@@ -646,6 +872,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -654,6 +883,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -662,6 +894,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Trap adventure"
     },
     {
@@ -670,6 +905,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -678,6 +916,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -686,6 +927,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -694,6 +938,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Amnesia"
     },
     {
@@ -702,6 +949,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -710,6 +960,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -718,6 +971,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Shovel knight"
     },
     {
@@ -726,6 +982,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Metroid"
     },
     {
@@ -734,6 +993,9 @@
      "m": "",
      "l": "l4",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -742,6 +1004,9 @@
      "m": "Independiente de la historia del 1 y el 3: se juega cuando quieras.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Silent hill"
     },
     {
@@ -750,6 +1015,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -758,6 +1026,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -766,6 +1037,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -774,6 +1048,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Final fantasy"
     },
     {
@@ -782,6 +1059,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -790,6 +1070,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -798,6 +1081,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -806,6 +1092,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Astrobot"
     },
     {
@@ -814,6 +1103,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -822,6 +1114,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -830,6 +1125,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -838,6 +1136,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Resident evil"
     },
     {
@@ -846,6 +1147,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mega man"
     },
     {
@@ -854,6 +1158,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -862,6 +1169,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -870,6 +1180,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -878,6 +1191,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -886,6 +1202,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Bioshock"
     },
     {
@@ -894,6 +1213,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -902,6 +1224,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Tomb rider"
     },
     {
@@ -910,6 +1235,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -918,6 +1246,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Fallout"
     },
     {
@@ -926,6 +1257,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Shovel knight"
     },
     {
@@ -934,6 +1268,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -942,6 +1279,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -950,6 +1290,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -958,6 +1301,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -966,6 +1312,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -974,6 +1323,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Trap adventure"
     },
     {
@@ -982,6 +1334,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Metal gear solid"
     },
     {
@@ -990,6 +1345,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -998,6 +1356,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1006,6 +1367,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Amnesia"
     },
     {
@@ -1014,6 +1378,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Spelunky"
     },
     {
@@ -1022,6 +1389,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1030,6 +1400,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1038,6 +1411,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -1046,6 +1422,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1054,6 +1433,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1062,6 +1444,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Resident evil"
     },
     {
@@ -1070,6 +1455,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1078,6 +1466,9 @@
      "m": "Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Tomb rider"
     },
     {
@@ -1086,6 +1477,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1094,6 +1488,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Fallout"
     },
     {
@@ -1102,6 +1499,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1110,6 +1510,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1118,6 +1521,9 @@
      "m": "Roguelike táctico: bueno como juego de fondo.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1126,6 +1532,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1134,6 +1543,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1142,6 +1554,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1150,6 +1565,9 @@
      "m": "",
      "l": "l4",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1158,6 +1576,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Mario bros"
     },
     {
@@ -1166,6 +1587,9 @@
      "m": "",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Doom"
     },
     {
@@ -1174,6 +1598,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1182,6 +1609,9 @@
      "m": "",
      "l": "l2",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1190,6 +1620,9 @@
      "m": "",
      "l": "l1",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1198,6 +1631,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": "Hades"
     },
     {
@@ -1206,6 +1642,9 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1214,6 +1653,9 @@
      "m": "Sin final: juégalo a ratos cuando quieras.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     },
     {
@@ -1222,11 +1664,14 @@
      "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.",
      "l": "l3",
      "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "",
      "g": ""
     }
    ],
    "text": "",
-   "mig": 1
+   "updated": 1797335864242
   }
  ]
 }

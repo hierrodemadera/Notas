@@ -7,24 +7,14 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul",
-   "updated": 0
+   "color": "azul"
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado",
-   "updated": 0
-  },
-  {
-   "id": "fmxns2c1ub2jh",
-   "kind": "folder",
-   "name": "Varios",
-   "parent": null,
-   "color": "",
-   "updated": 1797283287426
+   "color": "morado"
   }
  ],
  "notes": [
@@ -61,22 +51,18 @@
     {
      "id": "i1",
      "t": "Castlevania: Rondo of Blood (1993)",
-     "m": "Castelvania",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Castelvania"
     },
     {
      "id": "i2",
      "t": "Castlevania: Symphony of the Night (exploración, ambientación insupera",
-     "m": "Castelvania · Seguido de Rondo of Blood: empieza justo donde acaba.",
+     "m": "Seguido de Rondo of Blood: empieza justo donde acaba.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Castelvania"
     },
     {
      "id": "i3",
@@ -84,19 +70,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i4",
      "t": "Final Fantasy VII (1997)",
-     "m": "Final fantasy",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Final fantasy"
     },
     {
      "id": "i5",
@@ -104,29 +86,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i6",
      "t": "Super Mario Bros. 3 (el 2D más arcade y directo).",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i7",
      "t": "Super Metroid (1994)",
-     "m": "Metroid",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Metroid"
     },
     {
      "id": "i8",
@@ -134,29 +110,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i9",
      "t": "DOOM (2016)",
-     "m": "Doom",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Doom"
     },
     {
      "id": "i10",
      "t": "DOOM Eternal (2020 — con sus dos DLCs The Ancient Gods)",
-     "m": "Doom · Seguido de DOOM (2016): continúa la historia.",
+     "m": "Seguido de DOOM (2016): continúa la historia.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Doom"
     },
     {
      "id": "i11",
@@ -164,39 +134,31 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i12",
      "t": "Hades",
-     "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hades"
     },
     {
      "id": "i13",
      "t": "The last of us parte 1",
-     "m": "The last of us",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "The last of us"
     },
     {
      "id": "i14",
      "t": "The last of us parte 2",
-     "m": "The last of us · Seguido de la Parte 1: depende totalmente de ella.",
+     "m": "Seguido de la Parte 1: depende totalmente de ella.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "The last of us"
     },
     {
      "id": "i15",
@@ -204,9 +166,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i16",
@@ -214,9 +174,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i17",
@@ -224,59 +182,47 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i18",
      "t": "Portal 1",
-     "m": "Portal",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Portal"
     },
     {
      "id": "i19",
      "t": "Portal 2",
-     "m": "Portal · Seguido de Portal 1.",
+     "m": "Seguido de Portal 1.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Portal"
     },
     {
      "id": "i20",
      "t": "Ori and the Blind Forest (2015)",
-     "m": "Ori",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Ori"
     },
     {
      "id": "i21",
      "t": "Ori and the Will of the Wisps (2020)",
-     "m": "Ori · Seguido de Ori and the Blind Forest.",
+     "m": "Seguido de Ori and the Blind Forest.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Ori"
     },
     {
      "id": "i22",
      "t": "Dark Souls: Remastered",
-     "m": "Dark souls",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Dark souls"
     },
     {
      "id": "i23",
@@ -284,9 +230,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i24",
@@ -294,19 +238,15 @@
      "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i25",
      "t": "Silent Hill (1999)",
-     "m": "Silent hill",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Silent hill"
     },
     {
      "id": "i26",
@@ -314,29 +254,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i27",
      "t": "Silent Hill 3 (2003)",
-     "m": "Silent hill · Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.",
+     "m": "Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Silent hill"
     },
     {
      "id": "i28",
      "t": "Mega Man 2 (1988)",
-     "m": "Mega man",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mega man"
     },
     {
      "id": "i29",
@@ -344,9 +278,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i30",
@@ -354,29 +286,23 @@
      "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i31",
      "t": "Astro's Playroom (2020)",
-     "m": "Astrobot",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Astrobot"
     },
     {
      "id": "i32",
      "t": "Hollow Knight (2017)",
-     "m": "Hollow night",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hollow night"
     },
     {
      "id": "i33",
@@ -384,19 +310,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i34",
      "t": "Dark Souls III (mejor con sus dos DLCs",
-     "m": "Dark souls · Lleno de guiños a Dark Souls 1, por eso va poco después.",
+     "m": "Lleno de guiños a Dark Souls 1, por eso va poco después.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Dark souls"
     },
     {
      "id": "i35",
@@ -404,9 +326,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i36",
@@ -414,9 +334,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i37",
@@ -424,9 +342,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i38",
@@ -434,69 +350,55 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i39",
      "t": "Hotline Miami (2012)",
-     "m": "Hotline miami",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hotline miami"
     },
     {
      "id": "i40",
      "t": "Hotline Miami 2: Wrong Number (2015)",
-     "m": "Hotline miami · Seguido de Hotline Miami (2012).",
+     "m": "Seguido de Hotline Miami (2012).",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hotline miami"
     },
     {
      "id": "i41",
      "t": "Black Mesa (2020) (es el half life 1 remasterizado)",
-     "m": "Half life",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Half life"
     },
     {
      "id": "i42",
      "t": "Half-Life 2 (2004 — incluyendo Episode One y Episode Two)",
-     "m": "Half life · Seguido de Black Mesa: es la misma historia.",
+     "m": "Seguido de Black Mesa: es la misma historia.",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Half life"
     },
     {
      "id": "i43",
      "t": "Super Mario World",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i44",
      "t": "Death Stranding: Director's Cut (ignorando por completo la edición base de 2019)",
-     "m": "Death Stranding",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Death Stranding"
     },
     {
      "id": "i45",
@@ -504,29 +406,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i46",
      "t": "Death Stranding 2: On the Beach",
-     "m": "Death Stranding · Secuela directa de Death Stranding. Firewatch va en medio como respiro.",
+     "m": "Secuela directa de Death Stranding. Firewatch va en medio como respiro.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Death Stranding"
     },
     {
      "id": "i47",
      "t": "Spelunky",
-     "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Spelunky"
     },
     {
      "id": "i48",
@@ -534,19 +430,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i49",
      "t": "Hollow Knight: Silksong (2025)",
-     "m": "Hollow night · Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.",
+     "m": "Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hollow night"
     },
     {
      "id": "i50",
@@ -554,9 +446,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i51",
@@ -564,9 +454,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i52",
@@ -574,9 +462,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i53",
@@ -584,29 +470,23 @@
      "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i54",
      "t": "Bayonetta (Playstation 3 - 2009)",
-     "m": "Bayoneta",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Bayoneta"
     },
     {
      "id": "i55",
      "t": "Bayonetta 2 (2014)",
-     "m": "Bayoneta · Seguido de Bayonetta.",
+     "m": "Seguido de Bayonetta.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Bayoneta"
     },
     {
      "id": "i56",
@@ -614,9 +494,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i57",
@@ -624,29 +502,23 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i58",
      "t": "Mega man 3 (1990)",
-     "m": "Mega man",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mega man"
     },
     {
      "id": "i59",
      "t": "BioShock 1",
-     "m": "Bioshock",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Bioshock"
     },
     {
      "id": "i60",
@@ -654,19 +526,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i61",
      "t": "Final Fantasy VI (1994)",
-     "m": "Final fantasy",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Final fantasy"
     },
     {
      "id": "i62",
@@ -674,19 +542,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i63",
      "t": "Blasphemous",
-     "m": "Blasphemous",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Blasphemous"
     },
     {
      "id": "i64",
@@ -694,29 +558,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i65",
      "t": "Blasphemous 2",
-     "m": "Blasphemous · Continúa la historia de Blasphemous 1, con un juego corto en medio.",
+     "m": "Continúa la historia de Blasphemous 1, con un juego corto en medio.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Blasphemous"
     },
     {
      "id": "i66",
      "t": "Resident Evil HD Remaster, 2002",
-     "m": "Resident evil",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Resident evil"
     },
     {
      "id": "i67",
@@ -724,9 +582,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i68",
@@ -734,9 +590,7 @@
      "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i69",
@@ -744,19 +598,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i70",
      "t": "Metal Gear Solid (1998)",
-     "m": "Metal gear solid",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Metal gear solid"
     },
     {
      "id": "i71",
@@ -764,19 +614,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i72",
      "t": "Super Mario Galaxy",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i73",
@@ -784,19 +630,15 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i74",
      "t": "Fallout (1997)",
-     "m": "Fallout",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Fallout"
     },
     {
      "id": "i75",
@@ -804,9 +646,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i76",
@@ -814,19 +654,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i77",
      "t": "Trap adventure",
-     "m": "Trap adventure",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Trap adventure"
     },
     {
      "id": "i78",
@@ -834,9 +670,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i79",
@@ -844,9 +678,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i80",
@@ -854,19 +686,15 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i81",
      "t": "Amnesia: The Dark Descent (2010)",
-     "m": "Amnesia",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Amnesia"
     },
     {
      "id": "i82",
@@ -874,9 +702,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i83",
@@ -884,29 +710,23 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i84",
      "t": "Shovel of Hope (La campaña principal)",
-     "m": "Shovel knight",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Shovel knight"
     },
     {
      "id": "i85",
      "t": "Metroid Prime (2002",
-     "m": "Metroid",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Metroid"
     },
     {
      "id": "i86",
@@ -914,19 +734,15 @@
      "m": "",
      "l": "l4",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i87",
      "t": "Silent Hill 2 (2001 o su Remake de 2024)",
-     "m": "Silent hill · Independiente de la historia del 1 y el 3: se juega cuando quieras.",
+     "m": "Independiente de la historia del 1 y el 3: se juega cuando quieras.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Silent hill"
     },
     {
      "id": "i88",
@@ -934,9 +750,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i89",
@@ -944,9 +758,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i90",
@@ -954,19 +766,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i91",
      "t": "Final Fantasy X",
-     "m": "Final fantasy",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Final fantasy"
     },
     {
      "id": "i92",
@@ -974,9 +782,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i93",
@@ -984,9 +790,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i94",
@@ -994,19 +798,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i95",
      "t": "Astro Bot (2024)",
-     "m": "Astrobot",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Astrobot"
     },
     {
      "id": "i96",
@@ -1014,9 +814,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i97",
@@ -1024,9 +822,7 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i98",
@@ -1034,29 +830,23 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i99",
      "t": "Resident Evil 2 Remake (2019)",
-     "m": "Resident evil",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Resident evil"
     },
     {
      "id": "i100",
      "t": "Mega Man X (1993)",
-     "m": "Mega man",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mega man"
     },
     {
      "id": "i101",
@@ -1064,9 +854,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i102",
@@ -1074,9 +862,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i103",
@@ -1084,9 +870,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i104",
@@ -1094,19 +878,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i105",
      "t": "BioShock Infinite (2013)",
-     "m": "Bioshock",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Bioshock"
     },
     {
      "id": "i106",
@@ -1114,49 +894,39 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i107",
      "t": "Tomb Raider (1996)",
-     "m": "Tomb rider",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Tomb rider"
     },
     {
      "id": "i108",
      "t": "Super Mario Bros: The Lost Levels (1986)",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i109",
      "t": "Fallout 2 (1998)",
-     "m": "Fallout",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Fallout"
     },
     {
      "id": "i110",
      "t": "Specter of Torment",
-     "m": "Shovel knight",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Shovel knight"
     },
     {
      "id": "i111",
@@ -1164,9 +934,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i112",
@@ -1174,9 +942,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i113",
@@ -1184,9 +950,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i114",
@@ -1194,9 +958,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i115",
@@ -1204,29 +966,23 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i116",
      "t": "Trap adventure 2",
-     "m": "Trap adventure",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Trap adventure"
     },
     {
      "id": "i117",
      "t": "Metal Gear Solid 3: Snake Eater (2004)",
-     "m": "Metal gear solid",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Metal gear solid"
     },
     {
      "id": "i118",
@@ -1234,9 +990,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i119",
@@ -1244,29 +998,23 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i120",
      "t": "Amnesia: The Bunker (2023)",
-     "m": "Amnesia",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Amnesia"
     },
     {
      "id": "i121",
      "t": "Spelunky 2",
-     "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Spelunky"
     },
     {
      "id": "i122",
@@ -1274,9 +1022,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i123",
@@ -1284,19 +1030,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i124",
      "t": "Super Mario Galaxy 2",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i125",
@@ -1304,9 +1046,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i126",
@@ -1314,19 +1054,15 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i127",
      "t": "Resident Evil 4 Remake (2023)",
-     "m": "Resident evil",
+     "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Resident evil"
     },
     {
      "id": "i128",
@@ -1334,19 +1070,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i129",
      "t": "Rise of the Tomb Raider (2015)",
-     "m": "Tomb rider · Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.",
+     "m": "Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Tomb rider"
     },
     {
      "id": "i130",
@@ -1354,19 +1086,15 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i131",
      "t": "Fallout: New Vegas (2010)",
-     "m": "Fallout",
+     "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Fallout"
     },
     {
      "id": "i132",
@@ -1374,9 +1102,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i133",
@@ -1384,9 +1110,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i134",
@@ -1394,9 +1118,7 @@
      "m": "Roguelike táctico: bueno como juego de fondo.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i135",
@@ -1404,9 +1126,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i136",
@@ -1414,9 +1134,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i137",
@@ -1424,9 +1142,7 @@
      "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i138",
@@ -1434,29 +1150,23 @@
      "m": "",
      "l": "l4",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i139",
      "t": "Super mario odyssey",
-     "m": "Mario bros",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Mario bros"
     },
     {
      "id": "i140",
      "t": "DOOM + DOOM II (relanzamiento definitivo de 2024)",
-     "m": "Doom",
+     "m": "",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Doom"
     },
     {
      "id": "i141",
@@ -1464,9 +1174,7 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i142",
@@ -1474,9 +1182,7 @@
      "m": "",
      "l": "l2",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i143",
@@ -1484,19 +1190,15 @@
      "m": "",
      "l": "l1",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i144",
      "t": "Hades 2",
-     "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.",
+     "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": "Hades"
     },
     {
      "id": "i145",
@@ -1504,9 +1206,7 @@
      "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i146",
@@ -1514,9 +1214,7 @@
      "m": "Sin final: juégalo a ratos cuando quieras.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     },
     {
      "id": "i147",
@@ -1524,238 +1222,11 @@
      "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.",
      "l": "l3",
      "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
+     "g": ""
     }
    ],
    "text": "",
-   "updated": 0
-  },
-  {
-   "id": "nmxn9aqjcgwlj",
-   "kind": "note",
-   "folder": "f_juegos",
-   "title": "Juegos en pareja",
-   "type": "list",
-   "num": false,
-   "labels": [],
-   "items": [
-    {
-     "id": "imxn9d5mzda9b",
-     "t": "It takes two",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9dqdds39m",
-     "t": "Lego (recomendado los de star wars)",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9e14mevmy",
-     "t": "Gears of war?",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9eh5fk6ip",
-     "t": "Cuphead",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9fhh9x9cc",
-     "t": "Súper Mario wonder",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9jnftbo06",
-     "t": "Bread and fred",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9l0tt73rw",
-     "t": "Dark pictures antology",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9m2nb0i1d",
-     "t": "A way out",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9ns7s7pvr",
-     "t": "Sackboy: a big adventure",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9p8h01oaq",
-     "t": "Diablo 4",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9qm1205j6",
-     "t": "Earth defense force",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9rjjxxwr7",
-     "t": "TMNT shredder revenge",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9s9vg4136",
-     "t": "Unravel 2",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9snznfh6r",
-     "t": "Portal 2",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9va0yefbc",
-     "t": "Rayman legends",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxn9vyziintj",
-     "t": "Split fiction",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    }
-   ],
-   "text": "",
-   "updated": 1797335261062
-  },
-  {
-   "id": "nmxnrt4zcuj8m",
-   "kind": "note",
-   "folder": "fmxns2c1ub2jh",
-   "title": "Tareas trabajo",
-   "type": "list",
-   "num": false,
-   "labels": [],
-   "items": [
-    {
-     "id": "imxnrwsrome2e",
-     "t": "Rutina ejercicios en casa: linfáticos y tal y espalda y pino",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxnrzd7hzi4m",
-     "t": "Plano de instrumento",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxnrznreujcp",
-     "t": "Lista discos",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": ""
-    },
-    {
-     "id": "imxon3gc4ouzh",
-     "t": "Lista libros",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "k": ""
-    }
-   ],
-   "text": "",
-   "updated": 1797335407732
+   "mig": 1
   }
  ]
 }

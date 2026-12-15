@@ -87,8 +87,8 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-#items{list-style:none;margin:0;padding:0}
-#items li{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}
 .ck{appearance:none;width:22px;height:22px;margin:11px 7px;border:1.5px solid var(--mut);border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .ck:checked{background:var(--acc);border-color:var(--acc)}
 .ck:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
@@ -96,10 +96,21 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .tw{width:22px;min-height:24px;margin-left:-4px;color:var(--mut);font-size:13px;flex:none}
 .sub{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 li.child .t{font-size:16px}
-#items li.hd1{border-bottom:0;padding-top:14px}#items li.hd1 .t{font-size:21px;font-weight:700;letter-spacing:-.01em}
-#items li.hd2{border-bottom:0;padding-top:8px}#items li.hd2 .t{font-size:17px;font-weight:650;color:var(--mut)}
-#items li.hd1 .r1,#items li.hd2 .r1{padding-top:6px}
-#items li.hd1,#items li.hd2{grid-template-columns:8px minmax(0,1fr) 40px}
+.items li.hd1{border-bottom:0;padding-top:14px}.items li.hd1 .t{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.items li.hd2{border-bottom:0;padding-top:8px}.items li.hd2 .t{font-size:17px;font-weight:650;color:var(--mut)}
+.items li.hd1 .r1,.items li.hd2 .r1{padding-top:6px}
+.items li.hd1,.items li.hd2{grid-template-columns:8px minmax(0,1fr) 40px}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 100%}.views>span{font-size:13px;color:var(--mut);margin-right:2px}
+.gr{font-size:12px;font-weight:600;color:var(--ink);opacity:.75;background:var(--bg2);border-radius:6px;padding:2px 7px}
+.items li.gh{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0;margin-top:10px}
+.ghb{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;text-align:left}
+.tw2{width:22px;color:var(--mut);font-size:13px;text-align:center}.ghn{font-weight:700;font-size:18px}.ghc{color:var(--mut);font-size:14px;margin-left:auto;padding-right:4px}
+.dsrc{opacity:.3}
+body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:grabbing}
+.items li{-webkit-touch-callout:none}
+.ghost{position:fixed;z-index:30;margin:0;padding:0 4px;background:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.22);border-radius:10px;pointer-events:none;list-style:none;opacity:.96;transform:scale(1.02)}
+.gcount{position:absolute;right:46px;top:12px;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 8px}
+.dline{position:fixed;z-index:29;height:3px;border-radius:2px;background:var(--acc);pointer-events:none}
 .seg3{display:flex;gap:4px;background:var(--bg2);border-radius:10px;padding:3px;margin-bottom:8px}
 .seg3 button{flex:1;min-height:40px;border-radius:8px;font-size:15px}
 .seg3 button.on{background:var(--bg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -137,7 +148,7 @@ window.onerror=function(m){var n=document.getElementById('nav');if(n&&!window.__
 </script>
 <script>
 {
-const SEED={"app": "notas", "version": 1, "folders": [{"id": "f_juegos", "kind": "folder", "name": "Videojuegos", "parent": null, "color": "azul"}, {"id": "f_musica", "kind": "folder", "name": "Música", "parent": null, "color": "morado"}], "notes": [{"id": "n_juegos", "kind": "note", "folder": "f_juegos", "title": "Lista de juegos", "type": "list", "num": true, "labels": [{"id": "l1", "n": "Guía", "c": "azul"}, {"id": "l2", "n": "Sin guía", "c": "verde"}, {"id": "l3", "n": "A tu ritmo", "c": "naranja"}, {"id": "l4", "n": "¿?", "c": "gris"}], "items": [{"id": "i1", "t": "Castlevania: Rondo of Blood (1993)", "m": "Castelvania", "l": "l3", "d": false}, {"id": "i2", "t": "Castlevania: Symphony of the Night (exploración, ambientación insupera", "m": "Castelvania · Seguido de Rondo of Blood: empieza justo donde acaba.", "l": "l1", "d": false}, {"id": "i3", "t": "Untitled Goose Game", "m": "", "l": "l2", "d": false}, {"id": "i4", "t": "Final Fantasy VII (1997)", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i5", "t": "Journey (Playstation 3 - 2012)", "m": "", "l": "l2", "d": false}, {"id": "i6", "t": "Super Mario Bros. 3 (el 2D más arcade y directo).", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i7", "t": "Super Metroid (1994)", "m": "Metroid", "l": "l1", "d": false}, {"id": "i8", "t": "What Remains of Edith Finch", "m": "", "l": "l2", "d": false}, {"id": "i9", "t": "DOOM (2016)", "m": "Doom", "l": "l2", "d": false}, {"id": "i10", "t": "DOOM Eternal (2020 — con sus dos DLCs The Ancient Gods)", "m": "Doom · Seguido de DOOM (2016): continúa la historia.", "l": "l2", "d": false}, {"id": "i11", "t": "Papers, please", "m": "", "l": "l2", "d": false}, {"id": "i12", "t": "Hades", "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i13", "t": "The last of us parte 1", "m": "The last of us", "l": "l2", "d": false}, {"id": "i14", "t": "The last of us parte 2", "m": "The last of us · Seguido de la Parte 1: depende totalmente de ella.", "l": "l2", "d": false}, {"id": "i15", "t": "Limbo", "m": "", "l": "l2", "d": false}, {"id": "i16", "t": "The Witcher 3: Wild Hunt (Windows, PlayStation 4, Xbox One, 2015)", "m": "", "l": "l1", "d": false}, {"id": "i17", "t": "Donkey Kong (Recreativa - 1981)", "m": "", "l": "l3", "d": false}, {"id": "i18", "t": "Portal 1", "m": "Portal", "l": "l2", "d": false}, {"id": "i19", "t": "Portal 2", "m": "Portal · Seguido de Portal 1.", "l": "l2", "d": false}, {"id": "i20", "t": "Ori and the Blind Forest (2015)", "m": "Ori", "l": "l1", "d": false}, {"id": "i21", "t": "Ori and the Will of the Wisps (2020)", "m": "Ori · Seguido de Ori and the Blind Forest.", "l": "l1", "d": false}, {"id": "i22", "t": "Dark Souls: Remastered", "m": "Dark souls", "l": "l1", "d": false}, {"id": "i23", "t": "Braid (Xbox 360 - 2008)", "m": "", "l": "l2", "d": false}, {"id": "i24", "t": "Braid", "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.", "l": "l2", "d": false}, {"id": "i25", "t": "Silent Hill (1999)", "m": "Silent hill", "l": "l1", "d": false}, {"id": "i26", "t": "The Stanley Parable ultra deluxe", "m": "", "l": "l2", "d": false}, {"id": "i27", "t": "Silent Hill 3 (2003)", "m": "Silent hill · Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.", "l": "l1", "d": false}, {"id": "i28", "t": "Mega Man 2 (1988)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i29", "t": "Disco Elysium - The Final Cut (2021)", "m": "", "l": "l2", "d": false}, {"id": "i30", "t": "Disco elysium", "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.", "l": "l2", "d": false}, {"id": "i31", "t": "Astro's Playroom (2020)", "m": "Astrobot", "l": "l3", "d": false}, {"id": "i32", "t": "Hollow Knight (2017)", "m": "Hollow night", "l": "l1", "d": false}, {"id": "i33", "t": "Gone home", "m": "", "l": "l2", "d": false}, {"id": "i34", "t": "Dark Souls III (mejor con sus dos DLCs", "m": "Dark souls · Lleno de guiños a Dark Souls 1, por eso va poco después.", "l": "l1", "d": false}, {"id": "i35", "t": "Castle of Illusion (Mega Drive - 1990)", "m": "", "l": "l3", "d": false}, {"id": "i36", "t": "The Secret of Monkey Island (PC - 1990)", "m": "", "l": "l2", "d": false}, {"id": "i37", "t": "Baldur's Gate 3", "m": "", "l": "l1", "d": false}, {"id": "i38", "t": "Ikaruga (GameCube - 2001)", "m": "", "l": "l3", "d": false}, {"id": "i39", "t": "Hotline Miami (2012)", "m": "Hotline miami", "l": "l3", "d": false}, {"id": "i40", "t": "Hotline Miami 2: Wrong Number (2015)", "m": "Hotline miami · Seguido de Hotline Miami (2012).", "l": "l3", "d": false}, {"id": "i41", "t": "Black Mesa (2020) (es el half life 1 remasterizado)", "m": "Half life", "l": "l2", "d": false}, {"id": "i42", "t": "Half-Life 2 (2004 — incluyendo Episode One y Episode Two)", "m": "Half life · Seguido de Black Mesa: es la misma historia.", "l": "l2", "d": false}, {"id": "i43", "t": "Super Mario World", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i44", "t": "Death Stranding: Director's Cut (ignorando por completo la edición base de 2019)", "m": "Death Stranding", "l": "l1", "d": false}, {"id": "i45", "t": "Firewatch", "m": "", "l": "l2", "d": false}, {"id": "i46", "t": "Death Stranding 2: On the Beach", "m": "Death Stranding · Secuela directa de Death Stranding. Firewatch va en medio como respiro.", "l": "l1", "d": false}, {"id": "i47", "t": "Spelunky", "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i48", "t": "Return of the obra din", "m": "", "l": "l2", "d": false}, {"id": "i49", "t": "Hollow Knight: Silksong (2025)", "m": "Hollow night · Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.", "l": "l1", "d": false}, {"id": "i50", "t": "Inside", "m": "", "l": "l2", "d": false}, {"id": "i51", "t": "Persona 5 Royal", "m": "", "l": "l1", "d": false}, {"id": "i52", "t": "R-Type (Arcade - 1987)", "m": "", "l": "l3", "d": false}, {"id": "i53", "t": "R-Type (1987)", "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.", "l": "l3", "d": false}, {"id": "i54", "t": "Bayonetta (Playstation 3 - 2009)", "m": "Bayoneta", "l": "l3", "d": false}, {"id": "i55", "t": "Bayonetta 2 (2014)", "m": "Bayoneta · Seguido de Bayonetta.", "l": "l3", "d": false}, {"id": "i56", "t": "The Red Strings Club", "m": "", "l": "l2", "d": false}, {"id": "i57", "t": "Bloodborne", "m": "", "l": "l1", "d": false}, {"id": "i58", "t": "Mega man 3 (1990)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i59", "t": "BioShock 1", "m": "Bioshock", "l": "l2", "d": false}, {"id": "i60", "t": "Fez", "m": "", "l": "l2", "d": false}, {"id": "i61", "t": "Final Fantasy VI (1994)", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i62", "t": "Popeye (Recreativa - 1982)", "m": "", "l": "l3", "d": false}, {"id": "i63", "t": "Blasphemous", "m": "Blasphemous", "l": "l1", "d": false}, {"id": "i64", "t": "Night in the woods", "m": "", "l": "l2", "d": false}, {"id": "i65", "t": "Blasphemous 2", "m": "Blasphemous · Continúa la historia de Blasphemous 1, con un juego corto en medio.", "l": "l1", "d": false}, {"id": "i66", "t": "Resident Evil HD Remaster, 2002", "m": "Resident evil", "l": "l1", "d": false}, {"id": "i67", "t": "Flat Heroes (2016)", "m": "", "l": "l3", "d": false}, {"id": "i68", "t": "Mass Effect 2 (Xbox 360 - 2010)", "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).", "l": "l1", "d": false}, {"id": "i69", "t": "Pitfall! (Atari 2600 - 1982)", "m": "", "l": "l3", "d": false}, {"id": "i70", "t": "Metal Gear Solid (1998)", "m": "Metal gear solid", "l": "l1", "d": false}, {"id": "i71", "t": "Bramble: The Mountain King (2023)", "m": "", "l": "l2", "d": false}, {"id": "i72", "t": "Super Mario Galaxy", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i73", "t": "The Binding of Isaac: Rebirth completo hasta Repentance (en PC además tienes el mod gratuito External Item Descriptions en Steam Workshop, que te explica qué hace cada objeto al recogerlo y te ahorra tener una wiki abierta al lado).", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i74", "t": "Fallout (1997)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i75", "t": "Teenage Mutant Ninja Turtles (1989)", "m": "", "l": "l3", "d": false}, {"id": "i76", "t": "The Witness", "m": "", "l": "l2", "d": false}, {"id": "i77", "t": "Trap adventure", "m": "Trap adventure", "l": "l3", "d": false}, {"id": "i78", "t": "Batman: Arkham City (Playstation 3 - 2011)", "m": "", "l": "l1", "d": false}, {"id": "i79", "t": "Psychonauts (Xbox - 2005)", "m": "", "l": "l1", "d": false}, {"id": "i80", "t": "Sekiro", "m": "", "l": "l1", "d": false}, {"id": "i81", "t": "Amnesia: The Dark Descent (2010)", "m": "Amnesia", "l": "l2", "d": false}, {"id": "i82", "t": "Chrono Trigger (Super Nintendo - 1995)", "m": "", "l": "l1", "d": false}, {"id": "i83", "t": "Battletoads (1991)", "m": "", "l": "l3", "d": false}, {"id": "i84", "t": "Shovel of Hope (La campaña principal)", "m": "Shovel knight", "l": "l3", "d": false}, {"id": "i85", "t": "Metroid Prime (2002", "m": "Metroid", "l": "l1", "d": false}, {"id": "i86", "t": "Callejero (2022)", "m": "", "l": "l4", "d": false}, {"id": "i87", "t": "Silent Hill 2 (2001 o su Remake de 2024)", "m": "Silent hill · Independiente de la historia del 1 y el 3: se juega cuando quieras.", "l": "l1", "d": false}, {"id": "i88", "t": "Neon white", "m": "", "l": "l3", "d": false}, {"id": "i89", "t": "Dishonored (Playstation 3 - 2013)", "m": "", "l": "l2", "d": false}, {"id": "i90", "t": "Arkanoid: Revenge of Doh (Recreativa - 1987)", "m": "", "l": "l3", "d": false}, {"id": "i91", "t": "Final Fantasy X", "m": "Final fantasy", "l": "l1", "d": false}, {"id": "i92", "t": "Shadow of the Beast (Amiga - 1989)", "m": "", "l": "l3", "d": false}, {"id": "i93", "t": "Bloodstained: Ritual of the Night (2019)", "m": "", "l": "l1", "d": false}, {"id": "i94", "t": "Grim Fandango", "m": "", "l": "l2", "d": false}, {"id": "i95", "t": "Astro Bot (2024)", "m": "Astrobot", "l": "l3", "d": false}, {"id": "i96", "t": "Diablo II (PC - 2000)", "m": "", "l": "l1", "d": false}, {"id": "i97", "t": "Dead Cells: Medley of Pain Bundle (o juego base + todos sus DLCs)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i98", "t": "Kentucky Route Zero", "m": "", "l": "l2", "d": false}, {"id": "i99", "t": "Resident Evil 2 Remake (2019)", "m": "Resident evil", "l": "l2", "d": false}, {"id": "i100", "t": "Mega Man X (1993)", "m": "Mega man", "l": "l3", "d": false}, {"id": "i101", "t": "Uncharted 2: El reino de los ladrones (2009)", "m": "", "l": "l2", "d": false}, {"id": "i102", "t": "Lemmings (Amiga - 1991)", "m": "", "l": "l3", "d": false}, {"id": "i103", "t": "Elden ring", "m": "", "l": "l1", "d": false}, {"id": "i104", "t": "Metal Slug (Recreativa - 1996)", "m": "", "l": "l3", "d": false}, {"id": "i105", "t": "BioShock Infinite (2013)", "m": "Bioshock", "l": "l2", "d": false}, {"id": "i106", "t": "Undertale", "m": "", "l": "l2", "d": false}, {"id": "i107", "t": "Tomb Raider (1996)", "m": "Tomb rider", "l": "l1", "d": false}, {"id": "i108", "t": "Super Mario Bros: The Lost Levels (1986)", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i109", "t": "Fallout 2 (1998)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i110", "t": "Specter of Torment", "m": "Shovel knight", "l": "l3", "d": false}, {"id": "i111", "t": "Shadow of the Colossus (Playstation 2 - 2005)", "m": "", "l": "l1", "d": false}, {"id": "i112", "t": "Cave story", "m": "", "l": "l1", "d": false}, {"id": "i113", "t": "Borderlands 2 (preferiblemente en la edición Handsome Collection, que ya trae todos sus DLCs)", "m": "", "l": "l1", "d": false}, {"id": "i114", "t": "Panzer Dragoon (Sega Saturn - 1995)", "m": "", "l": "l3", "d": false}, {"id": "i115", "t": "Shenmue (Dreamcast - 1999)", "m": "", "l": "l1", "d": false}, {"id": "i116", "t": "Trap adventure 2", "m": "Trap adventure", "l": "l3", "d": false}, {"id": "i117", "t": "Metal Gear Solid 3: Snake Eater (2004)", "m": "Metal gear solid", "l": "l1", "d": false}, {"id": "i118", "t": "Cuphead", "m": "", "l": "l3", "d": false}, {"id": "i119", "t": "Okami", "m": "", "l": "l1", "d": false}, {"id": "i120", "t": "Amnesia: The Bunker (2023)", "m": "Amnesia", "l": "l2", "d": false}, {"id": "i121", "t": "Spelunky 2", "m": "Spelunky · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i122", "t": "Deus Ex (PC – 2000)", "m": "", "l": "l1", "d": false}, {"id": "i123", "t": "Ghosts’n Goblins (Recreativa - 1985)", "m": "", "l": "l3", "d": false}, {"id": "i124", "t": "Super Mario Galaxy 2", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i125", "t": "Manhunt (Playstation 2 - 2003)", "m": "", "l": "l2", "d": false}, {"id": "i126", "t": "Inscryption (2021)", "m": "", "l": "l2", "d": false}, {"id": "i127", "t": "Resident Evil 4 Remake (2023)", "m": "Resident evil", "l": "l2", "d": false}, {"id": "i128", "t": "Abu Simbel Profanation", "m": "", "l": "l3", "d": false}, {"id": "i129", "t": "Rise of the Tomb Raider (2015)", "m": "Tomb rider · Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.", "l": "l1", "d": false}, {"id": "i130", "t": "Super meat boy", "m": "", "l": "l3", "d": false}, {"id": "i131", "t": "Fallout: New Vegas (2010)", "m": "Fallout", "l": "l1", "d": false}, {"id": "i132", "t": "La Abadía del Crimen (Spectrum - 1987)", "m": "", "l": "l1", "d": false}, {"id": "i133", "t": "Halo", "m": "", "l": "l2", "d": false}, {"id": "i134", "t": "In to the breach", "m": "Roguelike táctico: bueno como juego de fondo.", "l": "l3", "d": false}, {"id": "i135", "t": "Just Cause 3 (2015)", "m": "", "l": "l2", "d": false}, {"id": "i136", "t": "Animal well", "m": "", "l": "l2", "d": false}, {"id": "i137", "t": "Ninja gaiden (2004)", "m": "", "l": "l3", "d": false}, {"id": "i138", "t": "El principe azul", "m": "", "l": "l4", "d": false}, {"id": "i139", "t": "Super mario odyssey", "m": "Mario bros", "l": "l3", "d": false}, {"id": "i140", "t": "DOOM + DOOM II (relanzamiento definitivo de 2024)", "m": "Doom", "l": "l3", "d": false}, {"id": "i141", "t": "UFO: Enemy Unknown (PC – 1994)", "m": "", "l": "l1", "d": false}, {"id": "i142", "t": "StarCraft II: Wings of Liberty", "m": "", "l": "l2", "d": false}, {"id": "i143", "t": "Sunless sea", "m": "", "l": "l1", "d": false}, {"id": "i144", "t": "Hades 2", "m": "Hades · Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i145", "t": "Vampire survivors (2021)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false}, {"id": "i146", "t": "Dwarf fortress", "m": "Sin final: juégalo a ratos cuando quieras.", "l": "l3", "d": false}, {"id": "i147", "t": "Project zombie (2013)", "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.", "l": "l3", "d": false}], "text": ""}]};
+const SEED={"app": "notas", "version": 1, "folders": [{"id": "f_juegos", "kind": "folder", "name": "Videojuegos", "parent": null, "color": "azul"}, {"id": "f_musica", "kind": "folder", "name": "Música", "parent": null, "color": "morado"}], "notes": [{"id": "n_juegos", "kind": "note", "folder": "f_juegos", "title": "Lista de juegos", "type": "list", "num": true, "labels": [{"id": "l1", "n": "Guía", "c": "azul"}, {"id": "l2", "n": "Sin guía", "c": "verde"}, {"id": "l3", "n": "A tu ritmo", "c": "naranja"}, {"id": "l4", "n": "¿?", "c": "gris"}], "items": [{"id": "i1", "t": "Castlevania: Rondo of Blood (1993)", "m": "", "l": "l3", "d": false, "g": "Castelvania"}, {"id": "i2", "t": "Castlevania: Symphony of the Night (exploración, ambientación insupera", "m": "Seguido de Rondo of Blood: empieza justo donde acaba.", "l": "l1", "d": false, "g": "Castelvania"}, {"id": "i3", "t": "Untitled Goose Game", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i4", "t": "Final Fantasy VII (1997)", "m": "", "l": "l1", "d": false, "g": "Final fantasy"}, {"id": "i5", "t": "Journey (Playstation 3 - 2012)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i6", "t": "Super Mario Bros. 3 (el 2D más arcade y directo).", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i7", "t": "Super Metroid (1994)", "m": "", "l": "l1", "d": false, "g": "Metroid"}, {"id": "i8", "t": "What Remains of Edith Finch", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i9", "t": "DOOM (2016)", "m": "", "l": "l2", "d": false, "g": "Doom"}, {"id": "i10", "t": "DOOM Eternal (2020 — con sus dos DLCs The Ancient Gods)", "m": "Seguido de DOOM (2016): continúa la historia.", "l": "l2", "d": false, "g": "Doom"}, {"id": "i11", "t": "Papers, please", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i12", "t": "Hades", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": "Hades"}, {"id": "i13", "t": "The last of us parte 1", "m": "", "l": "l2", "d": false, "g": "The last of us"}, {"id": "i14", "t": "The last of us parte 2", "m": "Seguido de la Parte 1: depende totalmente de ella.", "l": "l2", "d": false, "g": "The last of us"}, {"id": "i15", "t": "Limbo", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i16", "t": "The Witcher 3: Wild Hunt (Windows, PlayStation 4, Xbox One, 2015)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i17", "t": "Donkey Kong (Recreativa - 1981)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i18", "t": "Portal 1", "m": "", "l": "l2", "d": false, "g": "Portal"}, {"id": "i19", "t": "Portal 2", "m": "Seguido de Portal 1.", "l": "l2", "d": false, "g": "Portal"}, {"id": "i20", "t": "Ori and the Blind Forest (2015)", "m": "", "l": "l1", "d": false, "g": "Ori"}, {"id": "i21", "t": "Ori and the Will of the Wisps (2020)", "m": "Seguido de Ori and the Blind Forest.", "l": "l1", "d": false, "g": "Ori"}, {"id": "i22", "t": "Dark Souls: Remastered", "m": "", "l": "l1", "d": false, "g": "Dark souls"}, {"id": "i23", "t": "Braid (Xbox 360 - 2008)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i24", "t": "Braid", "m": "REPETIDO en tu lista (también aparece como 'Braid (Xbox 360 - 2008)'). Márcalo junto al anterior.", "l": "l2", "d": false, "g": ""}, {"id": "i25", "t": "Silent Hill (1999)", "m": "", "l": "l1", "d": false, "g": "Silent hill"}, {"id": "i26", "t": "The Stanley Parable ultra deluxe", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i27", "t": "Silent Hill 3 (2003)", "m": "Secuela directa de Silent Hill (1999). Stanley Parable va en medio como respiro.", "l": "l1", "d": false, "g": "Silent hill"}, {"id": "i28", "t": "Mega Man 2 (1988)", "m": "", "l": "l3", "d": false, "g": "Mega man"}, {"id": "i29", "t": "Disco Elysium - The Final Cut (2021)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i30", "t": "Disco elysium", "m": "REPETIDO en tu lista (también aparece como 'Disco Elysium - The Final Cut'). Márcalo junto al anterior.", "l": "l2", "d": false, "g": ""}, {"id": "i31", "t": "Astro's Playroom (2020)", "m": "", "l": "l3", "d": false, "g": "Astrobot"}, {"id": "i32", "t": "Hollow Knight (2017)", "m": "", "l": "l1", "d": false, "g": "Hollow night"}, {"id": "i33", "t": "Gone home", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i34", "t": "Dark Souls III (mejor con sus dos DLCs", "m": "Lleno de guiños a Dark Souls 1, por eso va poco después.", "l": "l1", "d": false, "g": "Dark souls"}, {"id": "i35", "t": "Castle of Illusion (Mega Drive - 1990)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i36", "t": "The Secret of Monkey Island (PC - 1990)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i37", "t": "Baldur's Gate 3", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i38", "t": "Ikaruga (GameCube - 2001)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i39", "t": "Hotline Miami (2012)", "m": "", "l": "l3", "d": false, "g": "Hotline miami"}, {"id": "i40", "t": "Hotline Miami 2: Wrong Number (2015)", "m": "Seguido de Hotline Miami (2012).", "l": "l3", "d": false, "g": "Hotline miami"}, {"id": "i41", "t": "Black Mesa (2020) (es el half life 1 remasterizado)", "m": "", "l": "l2", "d": false, "g": "Half life"}, {"id": "i42", "t": "Half-Life 2 (2004 — incluyendo Episode One y Episode Two)", "m": "Seguido de Black Mesa: es la misma historia.", "l": "l2", "d": false, "g": "Half life"}, {"id": "i43", "t": "Super Mario World", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i44", "t": "Death Stranding: Director's Cut (ignorando por completo la edición base de 2019)", "m": "", "l": "l1", "d": false, "g": "Death Stranding"}, {"id": "i45", "t": "Firewatch", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i46", "t": "Death Stranding 2: On the Beach", "m": "Secuela directa de Death Stranding. Firewatch va en medio como respiro.", "l": "l1", "d": false, "g": "Death Stranding"}, {"id": "i47", "t": "Spelunky", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": "Spelunky"}, {"id": "i48", "t": "Return of the obra din", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i49", "t": "Hollow Knight: Silksong (2025)", "m": "Continúa el mundo de Hollow Knight, con un poco de espacio entre medias.", "l": "l1", "d": false, "g": "Hollow night"}, {"id": "i50", "t": "Inside", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i51", "t": "Persona 5 Royal", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i52", "t": "R-Type (Arcade - 1987)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i53", "t": "R-Type (1987)", "m": "REPETIDO en tu lista (también aparece como 'R-Type (Arcade - 1987)'). Márcalo junto al anterior.", "l": "l3", "d": false, "g": ""}, {"id": "i54", "t": "Bayonetta (Playstation 3 - 2009)", "m": "", "l": "l3", "d": false, "g": "Bayoneta"}, {"id": "i55", "t": "Bayonetta 2 (2014)", "m": "Seguido de Bayonetta.", "l": "l3", "d": false, "g": "Bayoneta"}, {"id": "i56", "t": "The Red Strings Club", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i57", "t": "Bloodborne", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i58", "t": "Mega man 3 (1990)", "m": "", "l": "l3", "d": false, "g": "Mega man"}, {"id": "i59", "t": "BioShock 1", "m": "", "l": "l2", "d": false, "g": "Bioshock"}, {"id": "i60", "t": "Fez", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i61", "t": "Final Fantasy VI (1994)", "m": "", "l": "l1", "d": false, "g": "Final fantasy"}, {"id": "i62", "t": "Popeye (Recreativa - 1982)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i63", "t": "Blasphemous", "m": "", "l": "l1", "d": false, "g": "Blasphemous"}, {"id": "i64", "t": "Night in the woods", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i65", "t": "Blasphemous 2", "m": "Continúa la historia de Blasphemous 1, con un juego corto en medio.", "l": "l1", "d": false, "g": "Blasphemous"}, {"id": "i66", "t": "Resident Evil HD Remaster, 2002", "m": "", "l": "l1", "d": false, "g": "Resident evil"}, {"id": "i67", "t": "Flat Heroes (2016)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i68", "t": "Mass Effect 2 (Xbox 360 - 2010)", "m": "Continúa la historia de Mass Effect 1 (la Legendary Edition trae los tres).", "l": "l1", "d": false, "g": ""}, {"id": "i69", "t": "Pitfall! (Atari 2600 - 1982)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i70", "t": "Metal Gear Solid (1998)", "m": "", "l": "l1", "d": false, "g": "Metal gear solid"}, {"id": "i71", "t": "Bramble: The Mountain King (2023)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i72", "t": "Super Mario Galaxy", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i73", "t": "The Binding of Isaac: Rebirth completo hasta Repentance (en PC además tienes el mod gratuito External Item Descriptions en Steam Workshop, que te explica qué hace cada objeto al recogerlo y te ahorra tener una wiki abierta al lado).", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": ""}, {"id": "i74", "t": "Fallout (1997)", "m": "", "l": "l1", "d": false, "g": "Fallout"}, {"id": "i75", "t": "Teenage Mutant Ninja Turtles (1989)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i76", "t": "The Witness", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i77", "t": "Trap adventure", "m": "", "l": "l3", "d": false, "g": "Trap adventure"}, {"id": "i78", "t": "Batman: Arkham City (Playstation 3 - 2011)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i79", "t": "Psychonauts (Xbox - 2005)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i80", "t": "Sekiro", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i81", "t": "Amnesia: The Dark Descent (2010)", "m": "", "l": "l2", "d": false, "g": "Amnesia"}, {"id": "i82", "t": "Chrono Trigger (Super Nintendo - 1995)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i83", "t": "Battletoads (1991)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i84", "t": "Shovel of Hope (La campaña principal)", "m": "", "l": "l3", "d": false, "g": "Shovel knight"}, {"id": "i85", "t": "Metroid Prime (2002", "m": "", "l": "l1", "d": false, "g": "Metroid"}, {"id": "i86", "t": "Callejero (2022)", "m": "", "l": "l4", "d": false, "g": ""}, {"id": "i87", "t": "Silent Hill 2 (2001 o su Remake de 2024)", "m": "Independiente de la historia del 1 y el 3: se juega cuando quieras.", "l": "l1", "d": false, "g": "Silent hill"}, {"id": "i88", "t": "Neon white", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i89", "t": "Dishonored (Playstation 3 - 2013)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i90", "t": "Arkanoid: Revenge of Doh (Recreativa - 1987)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i91", "t": "Final Fantasy X", "m": "", "l": "l1", "d": false, "g": "Final fantasy"}, {"id": "i92", "t": "Shadow of the Beast (Amiga - 1989)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i93", "t": "Bloodstained: Ritual of the Night (2019)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i94", "t": "Grim Fandango", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i95", "t": "Astro Bot (2024)", "m": "", "l": "l3", "d": false, "g": "Astrobot"}, {"id": "i96", "t": "Diablo II (PC - 2000)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i97", "t": "Dead Cells: Medley of Pain Bundle (o juego base + todos sus DLCs)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": ""}, {"id": "i98", "t": "Kentucky Route Zero", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i99", "t": "Resident Evil 2 Remake (2019)", "m": "", "l": "l2", "d": false, "g": "Resident evil"}, {"id": "i100", "t": "Mega Man X (1993)", "m": "", "l": "l3", "d": false, "g": "Mega man"}, {"id": "i101", "t": "Uncharted 2: El reino de los ladrones (2009)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i102", "t": "Lemmings (Amiga - 1991)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i103", "t": "Elden ring", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i104", "t": "Metal Slug (Recreativa - 1996)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i105", "t": "BioShock Infinite (2013)", "m": "", "l": "l2", "d": false, "g": "Bioshock"}, {"id": "i106", "t": "Undertale", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i107", "t": "Tomb Raider (1996)", "m": "", "l": "l1", "d": false, "g": "Tomb rider"}, {"id": "i108", "t": "Super Mario Bros: The Lost Levels (1986)", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i109", "t": "Fallout 2 (1998)", "m": "", "l": "l1", "d": false, "g": "Fallout"}, {"id": "i110", "t": "Specter of Torment", "m": "", "l": "l3", "d": false, "g": "Shovel knight"}, {"id": "i111", "t": "Shadow of the Colossus (Playstation 2 - 2005)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i112", "t": "Cave story", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i113", "t": "Borderlands 2 (preferiblemente en la edición Handsome Collection, que ya trae todos sus DLCs)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i114", "t": "Panzer Dragoon (Sega Saturn - 1995)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i115", "t": "Shenmue (Dreamcast - 1999)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i116", "t": "Trap adventure 2", "m": "", "l": "l3", "d": false, "g": "Trap adventure"}, {"id": "i117", "t": "Metal Gear Solid 3: Snake Eater (2004)", "m": "", "l": "l1", "d": false, "g": "Metal gear solid"}, {"id": "i118", "t": "Cuphead", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i119", "t": "Okami", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i120", "t": "Amnesia: The Bunker (2023)", "m": "", "l": "l2", "d": false, "g": "Amnesia"}, {"id": "i121", "t": "Spelunky 2", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": "Spelunky"}, {"id": "i122", "t": "Deus Ex (PC – 2000)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i123", "t": "Ghosts’n Goblins (Recreativa - 1985)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i124", "t": "Super Mario Galaxy 2", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i125", "t": "Manhunt (Playstation 2 - 2003)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i126", "t": "Inscryption (2021)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i127", "t": "Resident Evil 4 Remake (2023)", "m": "", "l": "l2", "d": false, "g": "Resident evil"}, {"id": "i128", "t": "Abu Simbel Profanation", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i129", "t": "Rise of the Tomb Raider (2015)", "m": "Es la secuela de Tomb Raider (2013), que no está en tu lista. Se puede jugar sin él.", "l": "l1", "d": false, "g": "Tomb rider"}, {"id": "i130", "t": "Super meat boy", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i131", "t": "Fallout: New Vegas (2010)", "m": "", "l": "l1", "d": false, "g": "Fallout"}, {"id": "i132", "t": "La Abadía del Crimen (Spectrum - 1987)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i133", "t": "Halo", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i134", "t": "In to the breach", "m": "Roguelike táctico: bueno como juego de fondo.", "l": "l3", "d": false, "g": ""}, {"id": "i135", "t": "Just Cause 3 (2015)", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i136", "t": "Animal well", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i137", "t": "Ninja gaiden (2004)", "m": "", "l": "l3", "d": false, "g": ""}, {"id": "i138", "t": "El principe azul", "m": "", "l": "l4", "d": false, "g": ""}, {"id": "i139", "t": "Super mario odyssey", "m": "", "l": "l3", "d": false, "g": "Mario bros"}, {"id": "i140", "t": "DOOM + DOOM II (relanzamiento definitivo de 2024)", "m": "", "l": "l3", "d": false, "g": "Doom"}, {"id": "i141", "t": "UFO: Enemy Unknown (PC – 1994)", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i142", "t": "StarCraft II: Wings of Liberty", "m": "", "l": "l2", "d": false, "g": ""}, {"id": "i143", "t": "Sunless sea", "m": "", "l": "l1", "d": false, "g": ""}, {"id": "i144", "t": "Hades 2", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": "Hades"}, {"id": "i145", "t": "Vampire survivors (2021)", "m": "Roguelike: mejor como juego de fondo, en paralelo a los demás.", "l": "l3", "d": false, "g": ""}, {"id": "i146", "t": "Dwarf fortress", "m": "Sin final: juégalo a ratos cuando quieras.", "l": "l3", "d": false, "g": ""}, {"id": "i147", "t": "Project zombie (2013)", "m": "Sin final (supervivencia sandbox): juégalo a ratos cuando quieras.", "l": "l3", "d": false, "g": ""}], "text": "", "mig": 1}]};
 const COL={azul:'#2f6fed',verde:'#2a9d57',naranja:'#e0791a',rojo:'#d94141',morado:'#8456d6',gris:'#8a8a8a'};
 const CN=Object.keys(COL);
 const LS='notas-app-v1';
@@ -244,8 +255,8 @@ $('#file').addEventListener('change',async e=>{
   confirmIt('¿Reemplazar todo?',`Se cargarán ${d.folders.length} carpetas y ${d.notes.length} notas en lugar de lo que hay ahora.`,()=>replaceAll(d),'Reemplazar');
 });
 function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:'',updated:+f.updated||0})),
-  notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,
-    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c,k:i.k==='h1'||i.k==='h2'?i.k:''})),text:String(n.text||''),updated:+n.updated||0}))}}
+  notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,view:['g','l','az'].indexOf(n.view)>=0?n.view:'',mig:+n.mig||0,
+    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c,k:i.k==='h1'||i.k==='h2'?i.k:'',g:String(i.g||'')})),text:String(n.text||''),updated:+n.updated||0}))}}
 function replaceAll(d){
   const old=[...S.folders,...S.notes].map(o=>o.id);S=clean(d);
   const now=new Set([...S.folders,...S.notes].map(o=>o.id));
@@ -266,8 +277,9 @@ function renderNote(){
     h+=`<div class="tb"><div class="prog" id="pg"></div>
     <input type="search" id="nq" placeholder="Buscar en la lista" value="${esc(nq)}" aria-label="Buscar en la lista" style="flex:1 1 200px">
     <button class="chip" data-a="hide" aria-pressed="${hide}">Ocultar hechos</button>
+    <div class="views" role="group" aria-label="Ver la lista"><span>Ver</span>${[['','Orden'],['g','Grupos'],['l','Etiquetas'],['az','A–Z']].filter(v=>v[0]!=='l'||n.labels.length).map(v=>`<button class="chip" data-view="${v[0]}" aria-pressed="${(n.view||'')===v[0]}">${v[1]}</button>`).join('')}</div>
     ${n.labels.length?`<button class="chip" data-lf="" aria-pressed="${!lf}">Todas</button>`+n.labels.map(l=>`<button class="chip" data-lf="${esc(l.id)}" aria-pressed="${lf===l.id}"><span class="dot" style="background:${COL[l.c]}"></span>${esc(l.n)}</button>`).join(''):''}</div>
-    <ul id="items"></ul>
+    <ul id="items" class="items"></ul>
     <form class="add" id="af"><input class="in" id="ai" placeholder="Añadir… (# título, ## subtítulo)" autocomplete="off" aria-label="Añadir"><button class="btn pri">Añadir</button></form>`;
   }else h+=`<textarea id="tx" placeholder="Escribe aquí…" aria-label="Texto">${esc(n.text)}</textarea>`;
   $('#note').innerHTML=h+'</div>';
@@ -283,21 +295,50 @@ const blockEnd=(L,k)=>{const v=lvl(L[k]),h=isH(L[k]),r=rank(L[k]);let e=k+1;
   while(e<L.length){const x=L[e],w=lvl(x);if(w<v)break;if(w===v&&!(h&&rank(x)>r))break;e++}return e};
 const checks=I=>I.filter(i=>!isH(i));
 const hasKids=(L,k)=>blockEnd(L,k)>k+1;
+function numsOf(I){const cnt=[],nums=[];I.forEach((it,i)=>{const v=lvl(it);if(isH(it)){cnt.length=v;nums[i]='';return}cnt.length=v+1;cnt[v]=(cnt[v]||0)+1;for(let j=0;j<v;j++)if(!cnt[j])cnt[j]=1;nums[i]=cnt.join('.')});return nums}
+function rowHtml(n,it,i,o){
+  const l=o.lab[it.l],v=o.flat?0:lvl(it),kids=!o.flat&&hasKids(n.items,i),H=isH(it),I=n.items;
+  let sub='';if(kids&&it.c){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){if(isH(I[j]))continue;c++;if(I[j].d)d++}sub=c?`<span class="sub">${d}/${c}</span>`:''}
+  return `<li data-i="${esc(it.id)}" class="${!H&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!o.filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${o.nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.g&&o.showG?`<span class="gr">${esc(it.g)}</span>`:''}${sub}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`;
+}
+const folded=new Set();/* grupos plegados en la vista agrupada (solo mientras la app está abierta) */
 function renderItems(focusId){
   const n=N(openId),L=$('#items');if(!L)return;
-  const s=nq.toLowerCase(),lab=n.labels.reduce((o,l)=>(o[l.id]=l,o),{}),I=n.items,filt=!!(s||lf);
-  const cnt=[],nums=[];I.forEach((it,i)=>{const v=lvl(it);if(isH(it)){cnt.length=v;nums[i]='';return}cnt.length=v+1;cnt[v]=(cnt[v]||0)+1;for(let j=0;j<v;j++)if(!cnt[j])cnt[j]=1;nums[i]=cnt.join('.')});
-  const vis=[];let skip=-1;
-  I.forEach((it,i)=>{
-    const v=lvl(it);if(skip>=0){if(v>skip)return;skip=-1}
-    if(!filt&&hide&&it.d&&!isH(it)){skip=v;return}
-    if(filt){if(isH(it))return;if((!lf||it.l===lf)&&(!s||(it.t+' '+it.m).toLowerCase().indexOf(s)>=0)&&!(hide&&it.d))vis.push(i);return}
-    vis.push(i);if(it.c&&hasKids(I,i))skip=v;
-  });
-  L.innerHTML=vis.map(i=>{const it=I[i],l=lab[it.l],v=lvl(it),kids=hasKids(I,i);
-    let sub='';if(kids){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){if(isH(I[j]))continue;c++;if(I[j].d)d++}sub=c?`<span class="sub">${d}/${c}</span>`:''}
-    const H=isH(it);
-    return `<li data-i="${esc(it.id)}" class="${!H&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.c?sub:''}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`}).join('')||`<li style="display:block" class="emp">${I.length?'Nada que mostrar con este filtro.':'Lista vacía: añade la primera línea abajo.'}</li>`;
+  const s=nq.toLowerCase(),lab=n.labels.reduce((o,l)=>(o[l.id]=l,o),{}),I=n.items,filt=!!(s||lf),nums=numsOf(I),view=n.view||'';
+  const pass=it=>(!lf||it.l===lf)&&(!s||(it.t+' '+it.m+' '+(it.g||'')).toLowerCase().indexOf(s)>=0)&&!(hide&&it.d);
+  const o={lab,nums,filt,showG:true};
+  let html='';
+  if(!view){
+    const vis=[];let skip=-1;
+    I.forEach((it,i)=>{
+      const v=lvl(it);if(skip>=0){if(v>skip)return;skip=-1}
+      if(!filt&&hide&&it.d&&!isH(it)){skip=v;return}
+      if(filt){if(isH(it))return;if(pass(it))vis.push(i);return}
+      vis.push(i);if(it.c&&hasKids(I,i))skip=v;
+    });
+    html=vis.map(i=>rowHtml(n,I[i],i,o)).join('');
+  }else{
+    /* vistas para consultar: la lista se ve plana, sin títulos, y el orden de verdad no cambia */
+    const rows=I.map((it,i)=>i).filter(i=>!isH(I[i])&&pass(I[i]));
+    const fo=Object.assign({},o,{flat:true,filt:true});
+    if(view==='az'){rows.sort((a,b)=>I[a].t.localeCompare(I[b].t,'es',{numeric:true,sensitivity:'base'}));html=rows.map(i=>rowHtml(n,I[i],i,fo)).join('')}
+    else{
+      const key=i=>view==='g'?(I[i].g||'').trim():(lab[I[i].l]?I[i].l:'');
+      const groups=new Map();rows.forEach(i=>{const k=key(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
+      let keys=[...groups.keys()];
+      if(view==='g'){const named=keys.filter(k=>k).sort((a,b)=>a.localeCompare(b,'es',{numeric:true,sensitivity:'base'}));
+        /* primero los grupos con más de un juego, luego los sueltos */
+        keys=named.filter(k=>groups.get(k).length>1).concat(named.filter(k=>groups.get(k).length===1));if(groups.has(''))keys.push('')}
+      else{const ord=n.labels.map(l=>l.id);keys.sort((a,b)=>(a?ord.indexOf(a):1e9)-(b?ord.indexOf(b):1e9))}
+      if(view==='l')fo.showG=true;else fo.showG=false;
+      html=keys.map(k=>{const g=groups.get(k),fk=view+':'+k,shut=folded.has(fk),d=g.filter(i=>I[i].d).length;
+        const name=view==='g'?(k||'Sin grupo'):(k?lab[k].n:'Sin etiqueta');
+        const dot=view==='l'&&k?`<span class="dot" style="background:${COL[lab[k].c]}"></span>`:'';
+        return `<li class="gh"><button class="ghb" data-gk="${esc(fk)}" aria-expanded="${!shut}"><span class="tw2">${shut?'▸':'▾'}</span>${dot}<span class="ghn">${esc(name)}</span><span class="ghc">${g.length}${d?` · ${d} hecho${d>1?'s':''}`:''}</span></button>${view==='g'&&k?`<button class="ic" data-a="gm" data-g="${esc(k)}" aria-label="Renombrar grupo">⋯</button>`:''}</li>`+(shut?'':g.map(i=>rowHtml(n,I[i],i,fo)).join(''));
+      }).join('');
+    }
+  }
+  L.innerHTML=html||`<li style="display:block" class="emp">${I.length?'Nada que mostrar con este filtro.':'Lista vacía: añade la primera línea abajo.'}</li>`;
   prog(n);
   if(focusId)focusItem(focusId);
 }
@@ -334,6 +375,8 @@ P.addEventListener('keydown',e=>{
   const t=e.target;if(!t.isContentEditable)return;
   if(t.classList.contains('m')){if(e.key==='Enter'){e.preventDefault();t.blur()}return}
   const n=N(openId),it=item(t);if(!n||!it)return;const I=n.items,k=I.indexOf(it);
+  if(e.key==='Enter'&&n.view){e.preventDefault();t.blur();return}
+  if(e.key==='Tab'&&n.view){e.preventDefault();return}
   if(e.key==='Enter'){e.preventDefault();
     if(!it.t.trim()&&!hasKids(I,k)){if(lvl(it)>0){shiftBlock(I,k,-1);persist(n);renderItems(it.id)}else t.blur();return}
     if(isH(it)){const at=k+1,x={id:nid('i'),t:'',m:'',l:'',d:false,lv:lvl(it),k:''};it.c=false;I.splice(at,0,x);persist(n);renderItems(x.id)}else addAfter(n,k,lvl(it));return}
@@ -356,12 +399,15 @@ P.addEventListener('submit',e=>{
 });
 P.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const n=N(openId);
+  if(b.dataset.view!==undefined){n.view=b.dataset.view;persist(n);P.querySelectorAll('[data-view]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.view===n.view));renderItems();return}
+  if(b.dataset.gk!==undefined){const k=b.dataset.gk;folded.has(k)?folded.delete(k):folded.add(k);renderItems();return}
   if(b.dataset.lf!==undefined){lf=b.dataset.lf;P.querySelectorAll('[data-lf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.lf===lf));renderItems();return}
   const a=b.dataset.a;
   if(a==='back'){closeNote();return}
   if(a==='hide'){hide=!hide;b.setAttribute('aria-pressed',hide);renderItems()}
   if(a==='tw'){const it=item(b);it.c=!it.c;persist(n);renderItems()}
   if(a==='cyc'){const it=item(b),ids=n.labels.map(l=>l.id),k=ids.indexOf(it.l);it.l=k+1<ids.length?ids[k+1]:ids[0];persist(n);renderItems()}
+  if(a==='gm'){const old=b.dataset.g;ask('Renombrar grupo «'+old+'»',old,v=>{n.items.forEach(i=>{if(i.g===old)i.g=v});persist(n);renderItems()});return}
   if(a==='im')itemMenu(n,item(b),b);
   if(a==='nm')noteMenu(n);
 });
@@ -369,15 +415,17 @@ function itemMenu(n,it,b){
   const I=n.items,k=I.indexOf(it),v=lvl(it),ps=prevSib(I,k),ns=nextSib(I,k),kids=hasKids(I,k),off=c=>c?'':' disabled style="opacity:.4"';
   const tops=I.map((x,i)=>i).filter(i=>!lvl(I[i])),tpos=tops.indexOf(k);
   sheet(`<h2>${esc(it.t||'Línea')}</h2>
-    <div class="seg3"><button class="${!it.k?'on':''}" data-x="k0">☐ Casilla</button><button class="${it.k==='h1'?'on':''}" data-x="kh1">Título</button><button class="${it.k==='h2'?'on':''}" data-x="kh2">Subtítulo</button></div>
-    <button class="sa" data-x="sub">Añadir ${isH(it)?'línea debajo':'subpunto'}</button>
+    ${n.view?'':`<div class="seg3"><button class="${!it.k?'on':''}" data-x="k0">☐ Casilla</button><button class="${it.k==='h1'?'on':''}" data-x="kh1">Título</button><button class="${it.k==='h2'?'on':''}" data-x="kh2">Subtítulo</button></div>`}
+    ${n.view?'':`<button class="sa" data-x="sub">Añadir ${isH(it)?'línea debajo':'subpunto'}</button>
     <button class="sa" data-x="in"${off(canIndent(I,k))}>Convertir en subpunto →</button>
-    <button class="sa" data-x="out"${off(v>0)}>← Sacar un nivel</button>
+    <button class="sa" data-x="out"${off(v>0)}>← Sacar un nivel</button>`}
+    ${isH(it)?'':`<button class="sa" data-x="grp">Grupo${it.g?': '+esc(it.g):'…'}</button>`}
     ${n.labels.length?`<button class="sa" data-x="lab">Etiqueta…</button>`:''}<button class="sa" data-x="det">${it.m?'Editar':'Añadir'} detalle</button>
-    <button class="sa" data-x="up"${off(ps>=0)}>Subir</button><button class="sa" data-x="dn"${off(ns>=0)}>Bajar</button>
-    ${v===0?`<button class="sa" data-x="pos">Mover a la posición…</button>`:''}
+    ${n.view?'':`<button class="sa" data-x="up"${off(ps>=0)}>Subir</button><button class="sa" data-x="dn"${off(ns>=0)}>Bajar</button>
+    ${v===0?`<button class="sa" data-x="pos">Mover a la posición…</button>`:''}`}
     <button class="sa red" data-x="del">Borrar${kids?(isH(it)?' (con todo lo de debajo)':' (con sus subpuntos)'):''}</button>`,el=>el.addEventListener('click',e=>{
     const x=(e.target.closest('[data-x]')||{dataset:{}}).dataset.x;if(!x)return;close();
+    if(x==='grp'){groupPicker(n,it);return}
     if(x==='k0'||x==='kh1'||x==='kh2'){it.k=x==='k0'?'':x.slice(1);if(it.k)it.d=false;persist(n);renderItems();renderList();return}
     if(x==='sub'){if(isH(it)){const nx={id:nid('i'),t:'',m:'',l:'',d:false,lv:v,k:''};it.c=false;I.splice(k+1,0,nx);persist(n);renderItems(nx.id)}else addAfter(n,k,v+1)}
     if(x==='in'&&canIndent(I,k)){shiftBlock(I,k,1);I[k-1].c=false;persist(n);renderItems()}
@@ -389,6 +437,17 @@ function itemMenu(n,it,b){
     if(x==='pos')ask(`Nueva posición (1–${tops.length})`,String(tpos+1),val=>{const p=Math.max(1,Math.min(tops.length,parseInt(val)||tpos+1))-1;if(p===tpos)return;const blk=I.splice(k,blockEnd(I,k)-k);const t2=I.map((x,i)=>i).filter(i=>!lvl(I[i]));const at=p<t2.length?t2[p]:I.length;I.splice(at,0,...blk);persist(n);renderItems()},'numeric');
     if(x==='del'){const blk=I.splice(k,blockEnd(I,k)-k);persist(n);renderItems();renderList();toast(blk.length>1?'Borrado con '+(blk.length-1)+' subpunto'+(blk.length>2?'s':''):'Línea borrada',()=>{I.splice(k,0,...blk);persist(n);renderItems();renderList()})}
   }));
+}
+function groupPicker(n,it){
+  const all=[...new Set(n.items.map(i=>(i.g||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}));
+  const draw=f=>all.filter(g=>!f||g.toLowerCase().indexOf(f.toLowerCase())>=0).map(g=>`<button class="sa" data-gp="${esc(g)}">${esc(g)}<span class="ghc"> ${n.items.filter(i=>i.g===g).length}</span></button>`).join('');
+  sheet(`<h2>Grupo</h2><p>Para juntar lo que va junto: una saga, una serie, un artista…</p><form><input class="in" id="gp-in" value="${esc(it.g||'')}" placeholder="Escribe o elige uno" autocomplete="off"><button class="btn pri" style="width:100%;margin-top:10px">Guardar</button></form><div id="gp-list" style="margin-top:8px">${draw('')}</div>${it.g?'<button class="sa red" data-gp-x>Quitar del grupo</button>':''}`,el=>{
+    const inp=el.querySelector('#gp-in');setTimeout(()=>inp.focus(),30);
+    const set=v=>{close();it.g=v.trim();persist(n);renderItems()};
+    inp.addEventListener('input',()=>{el.querySelector('#gp-list').innerHTML=draw(inp.value.trim())});
+    el.querySelector('form').addEventListener('submit',e=>{e.preventDefault();set(inp.value)});
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(b)set(b.dataset.gp);if(e.target.closest('[data-gp-x]'))set('')});
+  });
 }
 function noteMenu(n){
   sheet(`<h2>${esc(n.title||'Nota')}</h2>${n.type==='list'?`<button class="sa" data-x="lab">Etiquetas de la lista…</button><button class="sa" data-x="num">${n.num?'Quitar':'Poner'} números</button><button class="sa" data-x="clr">Desmarcar todo</button>`:''}<button class="sa" data-x="typ">Convertir en ${n.type==='list'?'texto':'lista'}</button><button class="sa" data-x="mov">Mover a…</button><button class="sa red" data-x="del">Borrar nota</button>`,el=>el.addEventListener('click',e=>{
@@ -413,6 +472,73 @@ function labelEditor(n){
       if(e.target.closest('[data-add]')){n.labels.push({id:nid('l'),n:'Etiqueta',c:CN[n.labels.length%CN.length]});persist(n);el.querySelector('.sh').innerHTML=draw();(el.querySelector('.lb:last-of-type input')||{select(){}}).select()}
       if(e.target.closest('[data-ok]')){close();renderNote()}});
   },()=>renderNote());
+}
+
+
+/* ---------- mantener pulsado y arrastrar (solo en la vista Orden y sin filtros) ----------
+   Se mueve el bloque entero: un punto con sus subpuntos, o un título con toda su sección.
+   Arrastrar hacia la derecha lo mete un nivel más adentro; hacia la izquierda, lo saca. */
+let dg=null,press=null,noClick=0;
+const canDrag=()=>{const n=N(openId);return n&&n.type==='list'&&!n.view&&!nq&&!lf};
+P.addEventListener('pointerdown',e=>{
+  if(e.button>0||dg||!canDrag())return;
+  const li=e.target.closest('#items li[data-i]');if(!li||e.target.closest('.ck,.ic,.tw,.pill'))return;
+  if(document.activeElement&&document.activeElement.isContentEditable&&li.contains(document.activeElement))return;/* si estás escribiendo en esa línea, no */
+  press={li,x:e.clientX,y:e.clientY,id:e.pointerId,t:setTimeout(()=>startDrag(li,e.clientX,e.clientY),380)};
+});
+function endPress(){if(press){clearTimeout(press.t);press=null}}
+document.addEventListener('pointermove',e=>{
+  if(press&&!dg&&(Math.abs(e.clientX-press.x)>8||Math.abs(e.clientY-press.y)>8))endPress();
+  if(dg){dg.x=e.clientX;dg.y=e.clientY;dragMove()}
+});
+document.addEventListener('pointerup',()=>{endPress();if(dg)drop(true)});
+document.addEventListener('pointercancel',()=>{endPress();if(dg)drop(false)});
+document.addEventListener('touchmove',e=>{if(dg)e.preventDefault()},{passive:false});
+P.addEventListener('contextmenu',e=>{if(press||dg)e.preventDefault()});
+document.addEventListener('click',e=>{if(Date.now()<noClick){e.preventDefault();e.stopPropagation()}},true);
+function startDrag(li,x,y){
+  press=null;const n=N(openId),I=n.items,k=I.findIndex(i=>i.id===li.dataset.i);if(k<0)return;
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  const e=blockEnd(I,k),ids=new Set(I.slice(k,e).map(i=>i.id)),r=li.getBoundingClientRect(),list=$('#items').getBoundingClientRect();
+  const src=[...P.querySelectorAll('#items li[data-i]')].filter(x=>ids.has(x.dataset.i));src.forEach(x=>x.classList.add('dsrc'));
+  const gh=document.createElement('ul');gh.className='items ghost';const cl=li.cloneNode(true);cl.classList.remove('dsrc');cl.style.paddingLeft='0';gh.appendChild(cl);gh.style.width=list.width+'px';gh.style.left=list.left+'px';gh.style.top=r.top+'px';
+  gh.querySelectorAll('[contenteditable]').forEach(c=>c.removeAttribute('contenteditable'));
+  if(e-k>1){const b=document.createElement('span');b.className='gcount';b.textContent='+'+(e-k-1);gh.appendChild(b)}
+  document.body.appendChild(gh);
+  const line=document.createElement('div');line.className='dline';document.body.appendChild(line);
+  document.body.classList.add('dragging');
+  dg={n,k,len:e-k,ids,gh,line,src,x,y,x0:x,dy:y-r.top,lv0:lvl(I[k]),list,slot:null};
+  try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}
+  dragMove();scrollLoop();
+}
+function dragMove(){
+  const I=dg.n.items;dg.gh.style.top=(dg.y-dg.dy)+'px';
+  const rows=[...P.querySelectorAll('#items li[data-i]')].filter(x=>!dg.ids.has(x.dataset.i));
+  let s=rows.length;for(let j=0;j<rows.length;j++){const r=rows[j].getBoundingClientRect();if(dg.y<r.top+r.height/2){s=j;break}}
+  const above=s>0?I.find(i=>i.id===rows[s-1].dataset.i):null,next=s<rows.length?I.find(i=>i.id===rows[s].dataset.i):null;
+  const maxLv=above?lvl(above)+(isH(above)?0:1):0,minLv=next?Math.min(lvl(next),maxLv):0;
+  const want=dg.lv0+Math.round((dg.x-dg.x0)/34),lv=Math.max(minLv,Math.min(maxLv,want));
+  const ly=s<rows.length?rows[s].getBoundingClientRect().top:(rows.length?rows[rows.length-1].getBoundingClientRect().bottom:dg.list.top);
+  dg.slot={before:next?next.id:null,lv};
+  dg.line.style.top=(ly-1)+'px';dg.line.style.left=(dg.list.left+Math.min(lv,8)*22+6)+'px';dg.line.style.width=(dg.list.width-Math.min(lv,8)*22-12)+'px';
+}
+function scrollLoop(){
+  if(!dg)return;const pr=P.getBoundingClientRect();let v=0;
+  if(dg.y<pr.top+70)v=-Math.ceil((pr.top+70-dg.y)/6);else if(dg.y>pr.bottom-90)v=Math.ceil((dg.y-(pr.bottom-90))/6);
+  if(v){P.scrollTop+=v;dragMove()}
+  requestAnimationFrame(scrollLoop);
+}
+function drop(ok){
+  const d=dg;dg=null;noClick=Date.now()+400;
+  d.gh.remove();d.line.remove();document.body.classList.remove('dragging');d.src.forEach(x=>x.classList.remove('dsrc'));
+  if(!ok||!d.slot)return;
+  const n=d.n,I=n.items,k=I.findIndex(i=>i.id===[...d.ids][0]);if(k<0)return;
+  const blk=I.splice(k,d.len);
+  let at=d.slot.before?I.findIndex(i=>i.id===d.slot.before):I.length;if(at<0)at=I.length;
+  const delta=d.slot.lv-lvl(blk[0]);blk.forEach(i=>{i.lv=Math.max(0,Math.min(20,lvl(i)+delta))});
+  if(at>0&&d.slot.lv>lvl(I[at-1]))I[at-1].c=false;
+  I.splice(at,0,...blk);
+  persist(n);renderItems();renderList();
 }
 
 /* ---------- hojas (diálogos) ---------- */
@@ -573,12 +699,20 @@ function openGh(msg){
   setGh(ghState);
 }
 
+/* ---------- una sola vez: la lista de juegos pasa sus sagas al campo Grupo ---------- */
+const SAGAS={"i1": "Castelvania", "i2": "Castelvania", "i4": "Final fantasy", "i6": "Mario bros", "i7": "Metroid", "i9": "Doom", "i10": "Doom", "i12": "Hades", "i13": "The last of us", "i14": "The last of us", "i18": "Portal", "i19": "Portal", "i20": "Ori", "i21": "Ori", "i22": "Dark souls", "i25": "Silent hill", "i27": "Silent hill", "i28": "Mega man", "i31": "Astrobot", "i32": "Hollow night", "i34": "Dark souls", "i39": "Hotline miami", "i40": "Hotline miami", "i41": "Half life", "i42": "Half life", "i43": "Mario bros", "i44": "Death Stranding", "i46": "Death Stranding", "i47": "Spelunky", "i49": "Hollow night", "i54": "Bayoneta", "i55": "Bayoneta", "i58": "Mega man", "i59": "Bioshock", "i61": "Final fantasy", "i63": "Blasphemous", "i65": "Blasphemous", "i66": "Resident evil", "i70": "Metal gear solid", "i72": "Mario bros", "i74": "Fallout", "i77": "Trap adventure", "i81": "Amnesia", "i84": "Shovel knight", "i85": "Metroid", "i87": "Silent hill", "i91": "Final fantasy", "i95": "Astrobot", "i99": "Resident evil", "i100": "Mega man", "i105": "Bioshock", "i107": "Tomb rider", "i108": "Mario bros", "i109": "Fallout", "i110": "Shovel knight", "i116": "Trap adventure", "i117": "Metal gear solid", "i120": "Amnesia", "i121": "Spelunky", "i124": "Mario bros", "i127": "Resident evil", "i129": "Tomb rider", "i131": "Fallout", "i139": "Mario bros", "i140": "Doom", "i144": "Hades"};
+function migrate(){
+  const n=S.notes.find(x=>x.id==='n_juegos');if(!n||n.mig>=1)return;
+  n.items.forEach(it=>{const s=SAGAS[it.id];if(!s||it.g)return;it.g=s;
+    if(it.m===s)it.m='';else if(it.m.indexOf(s+' · ')===0)it.m=it.m.slice(s.length+3)});
+  n.mig=1;if(!n.view)n.view='';persist(n);
+}
 /* ---------- arranque ---------- */
 async function startLocal(note){
   mode='local';let d=null;try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}
   if(!d||!Array.isArray(d.folders)){d=null;try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j.folders)&&Array.isArray(j.notes))d=j}}catch(e){}if(d)S=clean(d),saveLS();else{S=clean(SEED);saveLS()}}
   else S=clean(d);
-  loaded=true;setSt(note||where());renderNav();
+  migrate();loaded=true;setSt(note||where());renderNav();
   setGh(ghOk()?'pending':'off');if(ghOk())sync();
 }
 async function boot(){
@@ -597,7 +731,7 @@ async function boot(){
     const docs=snap.docs.map(s=>s.data());
     if(!docs.length&&snap.metadata&&snap.metadata.fromCache){mode='local';return startLocal('No se pudo leer tu cuenta: guardando solo en este navegador')}
     S=clean({folders:docs.filter(o=>o.kind==='folder'),notes:docs.filter(o=>o.kind==='note')});
-    loaded=true;setSt(where());renderNav();
+    migrate();loaded=true;setSt(where());renderNav();
     c.use('downloads').then(x=>dl=x,()=>{});
   }catch(err){if(!done){done=true;clearTimeout(tm);startLocal('No se pudo conectar con tu cuenta: guardando solo en este navegador')}}
 }

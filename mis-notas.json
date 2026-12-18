@@ -2400,7 +2400,7 @@
      "t": "Olvidado rey Gudú",
      "m": "Ana María Matute · 1996 · 870 págs. (Muy largo) · Goodreads 4,07\nLa gran fantasía española: un reino medieval cruel y bellísimo.\nAvales: The Greatest Books (sin puesto visto)",
      "l": "d2",
-     "d": false,
+     "d": true,
      "lv": 0,
      "c": false,
      "k": "",
@@ -2892,7 +2892,7 @@
     }
    ],
    "text": "",
-   "updated": 1797360280456
+   "updated": 1797613564863
   },
   {
    "id": "n_grandes_libros_v2",

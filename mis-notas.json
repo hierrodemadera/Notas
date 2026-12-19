@@ -6311,7 +6311,7 @@
     },
     {
      "id": "r28",
-     "t": "Manual en parado",
+     "t": "MANUAL",
      "m": "Regular y goofy\nPor completar",
      "l": "",
      "d": false,
@@ -6359,7 +6359,7 @@
     }
    ],
    "text": "",
-   "updated": 1797702667558
+   "updated": 1797702674647
   }
  ]
 }

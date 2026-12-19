@@ -132,6 +132,7 @@ li.child .t{font-size:16px}
 .items li.hd1+li.pp,.items li.hd2+li.pp,.items li.hd3+li.pp{margin-top:4px}
 .bul{display:block;color:var(--mut);font-size:17px;line-height:1;padding:5px 0 0 2px}
 /* ---- barra de herramientas de la línea (aparece al tocar una línea, como en Notas o Notion) ---- */
+#etb.kb{padding-bottom:4px}
 #etb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -6px 18px rgba(0,0,0,.05)}
 .etr{display:flex;max-width:680px;margin:0 auto}
 .etb-b{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--mut);border-radius:10px;padding:0 2px}
@@ -155,6 +156,22 @@ body.editing #note .wrap{padding-bottom:140px}
 .dot[aria-pressed=true]{border-color:var(--ink)}
 .dot.d0 i{background:var(--ink)}
 .dot.c-rojo i{background:var(--c-rojo)}.dot.c-naranja i{background:var(--c-naranja)}.dot.c-verde i{background:var(--c-verde)}.dot.c-azul i{background:var(--c-azul)}.dot.c-morado i{background:var(--c-morado)}.dot.c-gris i{background:var(--c-gris)}
+/* barra de selección: aparece al seleccionar texto */
+#selb{position:fixed;left:50%;bottom:0;z-index:45;display:flex;gap:4px;padding:4px;background:var(--ink);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);transform:translateX(-50%)}
+#selb button{min-height:40px;padding:0 12px;border-radius:9px;color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
+#selb button:active{background:rgba(127,127,127,.35)}
+/* ---- columnas ---- */
+.items li.colwrap{display:block;border:0;padding:0;margin:10px 0 0}
+.cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px 0 -16px;padding:0 20px 14px 0;scroll-padding-left:0;overscroll-behavior-x:contain}
+.cols>.col{flex:1 0 min(80%,270px);min-width:0;scroll-snap-align:start;margin:0;padding:0 14px 0 16px;border-left:1px solid var(--line)}
+.cols>.col:first-child{border-left-color:transparent}
+.cols>.col>li:first-child{margin-top:0}
+.cols>.col>li.hd1:first-child,.cols>.col>li.hd2:first-child,.cols>.col>li.hd3:first-child{margin-top:2px}
+/* en el móvil, columnas dentro de otra columna se apilan (no caben dos desplazamientos laterales) */
+@media (max-width:700px){.col .cols{display:block;margin:0;padding:0;overflow:visible}.col .cols>.col{padding:0;border-left:0;border-top:1px solid var(--line);margin-top:14px;padding-top:6px}.col .cols>.col:first-child{border-top:0;margin-top:0;padding-top:0}}
+.cols::-webkit-scrollbar{height:4px}.cols::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.vseg{display:flex;align-items:center;gap:6px;max-width:680px;margin:0 auto;padding:2px 2px 6px}
+.vseg span{font-size:12px;color:var(--mut);margin-right:2px}
 .items li.gh{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0;margin-top:10px}
 .ghb{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;text-align:left}
 .tw2{width:22px;color:var(--mut);font-size:13px;text-align:center}.ghn{font-weight:700;font-size:18px}.ghc{color:var(--mut);font-size:14px;margin-left:auto;padding-right:4px}
@@ -344,8 +361,8 @@ $('#file').addEventListener('change',async e=>{
       else confirmIt('¿Reemplazar todo?',`Se borrará lo que tienes ahora y quedarán solo las ${dd.notes.length} notas del archivo.`,()=>replaceAll(d),'Reemplazar')}));
 });
 function clean(d){return{folders:d.folders.filter(f=>f&&f.id).map(f=>({id:String(f.id),kind:'folder',name:String(f.name||'Carpeta'),parent:f.parent?String(f.parent):null,color:CN.includes(f.color)?f.color:'',updated:+f.updated||0})),
-  notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,view:['g','l','az'].indexOf(n.view)>=0?n.view:'',mig:+n.mig||0,
-    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c,k:['h1','h2','h3','p'].indexOf(i.k)>=0?i.k:'',col:TC.indexOf(i.col)>=0?i.col:'',g:String(i.g||'')})),text:String(n.text||''),updated:+n.updated||0}))}}
+  notes:d.notes.filter(n=>n&&n.id).map(n=>({id:String(n.id),kind:'note',folder:n.folder?String(n.folder):null,title:String(n.title||''),type:n.type==='text'?'text':'list',num:!!n.num,cols:!!n.cols,view:['g','l','az'].indexOf(n.view)>=0?n.view:'',mig:+n.mig||0,
+    labels:(n.labels||[]).map(l=>({id:String(l.id),n:String(l.n||''),c:CN.includes(l.c)?l.c:'gris'})),items:(n.items||[]).map(i=>({id:String(i.id||nid('i')),t:String(i.t||''),m:String(i.m||''),l:i.l?String(i.l):'',d:!!i.d,lv:Math.max(0,Math.min(20,parseInt(i.lv)||0)),c:!!i.c,k:['h1','h2','h3','p'].indexOf(i.k)>=0?i.k:'',cols:!!i.cols,col:TC.indexOf(i.col)>=0?i.col:'',g:String(i.g||'')})),text:String(n.text||''),updated:+n.updated||0}))}}
 function replaceAll(d){
   const old=[...S.folders,...S.notes].map(o=>o.id);S=clean(d);
   const now=new Set([...S.folders,...S.notes].map(o=>o.id));
@@ -390,6 +407,21 @@ function rowHtml(n,it,i,o){
   let sub='';if(kids&&it.c){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){if(I[j].k)continue;c++;if(I[j].d)d++}sub=c?`<span class="sub">${d}/${c}</span>`:''}
   return `<li data-i="${esc(it.id)}" class="${!it.k&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}${it.k==='p'?' pp':''}${it.col?' c-'+it.col:''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':it.k==='p'?`<span class="bul">${n.num?'':'•'}</span>`:`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!o.filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${o.nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.g&&o.showG?`<span class="gr">${esc(it.g)}</span>`:''}${sub}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><span></span></li>`;
 }
+/* Columnas (como los tableros de Workflowy: cualquier título puede mostrar lo suyo «en columnas»; también la nota entera).
+   Cada apartado de dentro pasa a ser una columna; las líneas sueltas antes del primer apartado se quedan arriba, normales. */
+function rangeHtml(n,vis,a,b,o){
+  const I=n.items;let h='',p=a;
+  while(p<b){const i=vis[p],it=I[i];h+=rowHtml(n,it,i,o);p++;
+    if(isH(it)&&it.cols&&!it.c&&!o.filt){const e=blockEnd(I,i);let q=p;while(q<b&&vis[q]<e)q++;h+=colsHtml(n,vis,p,q,o);p=q}}
+  return h}
+function colsHtml(n,vis,a,b,o){
+  const I=n.items;let p=a;while(p<b&&!isH(I[vis[p]]))p++;
+  let h=rangeHtml(n,vis,a,p,o);if(p>=b)return h;
+  let cols='';
+  while(p<b){const i=vis[p];let q=p+1;if(isH(I[i])){const e=blockEnd(I,i);while(q<b&&vis[q]<e)q++}else{while(q<b&&!isH(I[vis[q]]))q++}
+    cols+=`<ul class="items col">${rangeHtml(n,vis,p,q,o)}</ul>`;p=q}
+  return h+`<li class="colwrap"><div class="cols">${cols}</div></li>`}
+const hasSubHeads=(I,k)=>{if(!isH(I[k]))return false;const e=blockEnd(I,k);for(let j=k+1;j<e;j++)if(isH(I[j]))return true;return false};
 const folded=new Set();/* grupos plegados en la vista agrupada (solo mientras la app está abierta) */
 function renderItems(focusId){
   const n=N(openId),L=$('#items');if(!L)return;
@@ -405,7 +437,7 @@ function renderItems(focusId){
       if(filt){if(isH(it))return;if(pass(it))vis.push(i);return}
       vis.push(i);if(it.c&&hasKids(I,i))skipTo=blockEnd(I,i);
     });
-    html=vis.map(i=>rowHtml(n,I[i],i,o)).join('');
+    html=(!filt&&n.cols)?colsHtml(n,vis,0,vis.length,o):rangeHtml(n,vis,0,vis.length,o);
   }else{
     /* vistas para consultar: la lista se ve plana, sin títulos, y el orden de verdad no cambia */
     const rows=I.map((it,i)=>i).filter(i=>!isH(I[i])&&pass(I[i]));
@@ -536,10 +568,11 @@ function groupPicker(n,it){
   });
 }
 function noteMenu(n){
-  sheet(`<h2>${esc(n.title||'Nota')}</h2>${n.type==='list'?`<button class="sa" data-x="lab">Etiquetas de la lista…</button><button class="sa" data-x="num">${n.num?'Quitar':'Poner'} números</button><button class="sa" data-x="clr">Desmarcar todo</button>`:''}<button class="sa" data-x="typ">Convertir en ${n.type==='list'?'texto':'lista'}</button><button class="sa" data-x="mov">Mover a…</button><button class="sa red" data-x="del">Borrar nota</button>`,el=>el.addEventListener('click',e=>{
+  sheet(`<h2>${esc(n.title||'Nota')}</h2>${n.type==='list'?`<button class="sa" data-x="lab">Etiquetas de la lista…</button><button class="sa" data-x="num">${n.num?'Quitar':'Poner'} números</button><button class="sa" data-x="cols">${n.cols?'Ver los títulos uno debajo de otro':'Ver los títulos en columnas'}</button><button class="sa" data-x="clr">Desmarcar todo</button>`:''}<button class="sa" data-x="typ">Convertir en ${n.type==='list'?'texto':'lista'}</button><button class="sa" data-x="mov">Mover a…</button><button class="sa red" data-x="del">Borrar nota</button>`,el=>el.addEventListener('click',e=>{
     const x=(e.target.closest('[data-x]')||{dataset:{}}).dataset.x;if(!x)return;close();
     if(x==='lab')labelEditor(n);
     if(x==='num'){n.num=!n.num;persist(n);renderItems()}
+    if(x==='cols'){n.cols=!n.cols;persist(n);renderItems()}
     if(x==='clr')confirmIt('¿Desmarcar todo?','Todas las casillas volverán a estar vacías.',()=>{n.items.forEach(i=>i.d=false);persist(n);renderItems();renderList()},'Desmarcar');
     if(x==='typ')confirmIt(`¿Convertir en ${n.type==='list'?'texto':'lista'}?`,n.type==='list'?'Cada línea pasa a ser una línea de texto. Se pierden las casillas y las etiquetas.':'Cada línea del texto pasa a ser una línea de la lista.',()=>{
       if(n.type==='list'){n.text=n.items.map(i=>'    '.repeat(lvl(i))+(i.k==='h1'?'# ':i.k==='h2'?'## ':i.k==='h3'?'### ':i.k==='p'?'- ':'- '+(i.d?'[x] ':'[ ] '))+i.t+(i.m?' — '+i.m:'')).join('\n');n.items=[];n.type='text'}else{n.items=n.text.split('\n').filter(s=>s.trim()).map(s=>{const w=s.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length;let x=s.trim();const hm=/^(#{1,3})\s+/.exec(x);if(hm)x=x.slice(hm[0].length);const bl=!hm&&/^[-*•]\s+/.test(x);x=x.replace(/^[-*•]\s+/,'');const cb=/^\[( |x)\]\s*/.exec(x);if(cb)x=x.slice(cb[0].length);const old=/^✓\s/.test(x);if(old)x=x.replace(/^✓\s+/,'');const d=!hm&&((cb&&cb[1]==='x')||old);return{id:nid('i'),t:x,m:'',l:'',d,lv:Math.min(20,Math.floor(w/2)),k:hm?'h'+hm[1].length:(bl&&!cb&&!old?'p':'')}});n.text='';n.type='list'}
@@ -592,15 +625,24 @@ function etShow(){
   const B=(x,ic,lab,on,cls)=>`<button type="button" class="etb-b${cls?' '+cls:''}" data-et="${x}"${on===false?' disabled':''}><b>${ic}</b>${lab}</button>`;
   const T=(kk,lab)=>`<button type="button" class="chip" data-et="t" data-k="${kk}" aria-pressed="${(it.k||'')===kk}">${lab}</button>`;
   const Cd=(c,lab)=>`<button type="button" class="dot ${c?'c-'+c:'d0'}" data-et="c" data-c="${c}" aria-label="${lab}" aria-pressed="${(it.col||'')===c}"><i></i></button>`;
-  ET().innerHTML=(typesOpen?(flat?'':`<div class="ett">${T('','☐ Casilla')}${T('p','• Texto')}${T('h1','Título')}${T('h2','Subtítulo')}${T('h3','Apartado')}</div>`)+`<div class="etc"><span>Color</span>${Cd('','Normal')}${Cd('rojo','Rojo')}${Cd('naranja','Naranja')}${Cd('verde','Verde')}${Cd('azul','Azul')}${Cd('morado','Morado')}${Cd('gris','Gris')}</div>`:'')+
+  ET().innerHTML=(typesOpen?(flat?'':`<div class="ett">${T('','☐ Casilla')}${T('p','• Texto')}${T('h1','Título')}${T('h2','Subtítulo')}${T('h3','Apartado')}</div>`)+(!flat&&hasSubHeads(I,k)?`<div class="vseg"><span>Lo de dentro</span><button type="button" class="chip" data-et="v" data-v="" aria-pressed="${!it.cols}">☰ Lista</button><button type="button" class="chip" data-et="v" data-v="1" aria-pressed="${!!it.cols}">▥ Columnas</button></div>`:'')+`<div class="etc"><span>Color</span>${Cd('','Normal')}${Cd('rojo','Rojo')}${Cd('naranja','Naranja')}${Cd('verde','Verde')}${Cd('azul','Azul')}${Cd('morado','Morado')}${Cd('gris','Gris')}</div>`:'')+
     `<div class="etr">${B('ty','Aa','Estilo',true,typesOpen?'on':'')}${flat?'':B('out','⇤','Sacar',v>0)+B('in','⇥','Meter',canIndent(I,k))+B('up','↑','Subir',prevSib(I,k)>=0)+B('dn','↓','Bajar',nextSib(I,k)>=0)}${B('det','✎','Detalle')}${B('more','⋯','Más')}${B('ok','✓','Listo',true,'ok')}</div>`;
-  ET().hidden=false;document.body.classList.add('editing');kbFit();
+  ET().hidden=false;document.body.classList.add('editing');kbLast='';kbFit();kbStart();
 }
 function etHide(){clearTimeout(etT);const e=ET();if(e)e.hidden=true;document.body.classList.remove('editing');curIt=null;typesOpen=false}
-function kbFit(){const e=ET();if(!e||e.hidden)return;const vv=window.visualViewport;const kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;e.style.transform=kb>40?'translateY('+(-kb)+'px)':'';
-  /* que la línea que escribes no quede tapada por la barra */
-  const a=document.activeElement,li=a&&a.closest&&a.closest('#items li[data-i]');if(!li)return;const r=li.getBoundingClientRect(),lim=(vv?vv.height+vv.offsetTop:window.innerHeight)-e.offsetHeight-8;if(r.bottom>lim){const pn=$('#note');pn.scrollTop+=r.bottom-lim}}
-if(window.visualViewport){visualViewport.addEventListener('resize',kbFit);visualViewport.addEventListener('scroll',kbFit)}
+/* Posición de la barra: se calcula contra la ventana VISIBLE (visualViewport), que en iOS es la que encoge con el teclado.
+   Se recalcula en cada fotograma mientras se edita, porque iOS no siempre avisa al abrir/cerrar el teclado (fallos conocidos de WebKit en apps de pantalla de inicio). */
+let kbLast='',kbRaf=0;
+function kbFit(){const e=ET();if(!e||e.hidden)return;const vv=window.visualViewport;
+  const vh=vv?vv.height:window.innerHeight,top=vv?vv.offsetTop:0,kbOpen=vv?window.innerHeight-vv.height>80:false;
+  e.classList.toggle('kb',kbOpen);
+  const y=Math.round(top+vh-e.offsetHeight),key=y+'|'+kbOpen;
+  if(key!==kbLast){kbLast=key;e.style.top=y+'px';e.style.bottom='auto';e.style.transform='';selPlace()}
+}
+function kbLoop(){kbRaf=0;const e=ET();if(!e||e.hidden){kbLast='';return}kbFit();kbRaf=requestAnimationFrame(kbLoop)}
+function kbStart(){if(!kbRaf)kbRaf=requestAnimationFrame(kbLoop)}
+function kbReveal(){const e=ET(),a=document.activeElement,li=a&&a.closest&&a.closest('#items li[data-i]');if(!e||e.hidden||!li)return;const r=li.getBoundingClientRect(),lim=e.getBoundingClientRect().top-8;if(r.bottom>lim){$('#note').scrollTop+=r.bottom-lim}}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbFit);visualViewport.addEventListener('scroll',kbFit)}addEventListener('resize',kbFit);addEventListener('orientationchange',()=>setTimeout(kbFit,300));
 function doItem(n,it,x){
   const I=n.items,k=I.indexOf(it),v=lvl(it),ps=prevSib(I,k),ns=nextSib(I,k);if(k<0)return;
   if(x==='in'){if(!canIndent(I,k))return;shiftBlock(I,k,1);I[k-1].c=false}
@@ -611,7 +653,7 @@ function doItem(n,it,x){
   else return;
   persist(n);const ed=document.activeElement&&document.activeElement.isContentEditable;renderItems(ed?it.id:undefined);if(ed)etShow();
 }
-P.addEventListener('focusin',e=>{const t=e.target;if(!t.isContentEditable)return;const li=t.closest('#items li[data-i]');if(!li)return;clearTimeout(etT);if(curIt!==li.dataset.i){curIt=li.dataset.i;typesOpen=false}etShow();setTimeout(kbFit,350)});
+P.addEventListener('focusin',e=>{const t=e.target;if(!t.isContentEditable)return;const li=t.closest('#items li[data-i]');if(!li)return;clearTimeout(etT);if(curIt!==li.dataset.i){curIt=li.dataset.i;typesOpen=false}etShow();setTimeout(kbReveal,450);setTimeout(kbReveal,900)});
 P.addEventListener('focusout',()=>{clearTimeout(etT);etT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.isContentEditable&&a.closest&&a.closest('#items li[data-i]')))etHide()},150)});
 ['pointerdown','mousedown'].forEach(ev=>ET().addEventListener(ev,e=>{if(e.target.closest('.ett')&&!e.target.closest('button'))return;e.preventDefault()}));/* tocar la barra no cierra el teclado */
 ET().addEventListener('click',e=>{
@@ -619,17 +661,48 @@ ET().addEventListener('click',e=>{
   if(x==='ty'){typesOpen=!typesOpen;etShow();return}
   if(x==='ok'){const a=document.activeElement;if(a&&a.blur)a.blur();etHide();return}
   if(x==='more'){const a=document.activeElement;if(a&&a.blur)a.blur();etHide();itemMenu(n,it);return}
+  if(x==='v'){it.cols=!!b.dataset.v;if(it.cols)it.c=false;persist(n);renderItems(it.id);etShow();return}
   if(x==='c'){it.col=b.dataset.c;persist(n);renderItems(it.id);etShow();return}
   if(x==='t'){const kk=b.dataset.k;it.k=kk;if(kk)it.d=false;persist(n);renderList();typesOpen=false;renderItems(it.id);etShow();return}
   doItem(n,it,x);
 });
 {const cN=closeNote;closeNote=function(){etHide();cN.apply(this,arguments)}}
 
+/* ---------- mayúsculas / minúsculas de lo seleccionado ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="selb" hidden role="toolbar" aria-label="Selección"><button type="button" data-cs="up">ABC Mayúsculas</button><button type="button" data-cs="lo">abc minúsculas</button></div>');
+let selInfo=null,selT=null;
+function editableOf(node){const e=node&&(node.nodeType===1?node:node.parentNode);return e&&e.closest?e.closest('#note [contenteditable]'):null}
+function readSel(){
+  const a=document.activeElement;
+  if(a&&(a.id==='tx'||a.id==='ti')&&$('#note').contains(a)){const s=a.selectionStart,e=a.selectionEnd;return s!=null&&e>s?{el:a,a:s,b:e,field:true}:null}
+  const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0),el=editableOf(r.commonAncestorContainer);if(!el)return null;
+  const pre=document.createRange();pre.selectNodeContents(el);pre.setEnd(r.startContainer,r.startOffset);const st=pre.toString().length;return{el,a:st,b:st+r.toString().length}
+}
+function setSel(el,a,b){
+  if(el.setSelectionRange){el.setSelectionRange(a,b);return}
+  const r=document.createRange();let pos=0,sN=null,sO=0,eN=null,eO=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;
+  while((nd=w.nextNode())){const L=nd.length;if(!sN&&a<=pos+L){sN=nd;sO=a-pos}if(b<=pos+L){eN=nd;eO=b-pos;break}pos+=L}
+  if(!sN||!eN)return;r.setStart(sN,sO);r.setEnd(eN,eO);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function selPlace(){const b=$('#selb');if(!b||b.hidden)return;const vv=window.visualViewport,et=ET();let y;if(et&&!et.hidden)y=et.getBoundingClientRect().top;else y=vv?vv.offsetTop+vv.height:window.innerHeight;b.style.bottom='auto';b.style.top=Math.round(y-b.offsetHeight-10)+'px'}
+function selUpdate(){const s=readSel();clearTimeout(selT);if(s){selInfo=s;$('#selb').hidden=false;selPlace()}else selT=setTimeout(()=>{selInfo=null;$('#selb').hidden=true},350)}
+document.addEventListener('selectionchange',selUpdate);P.addEventListener('select',selUpdate);P.addEventListener('keyup',selUpdate);P.addEventListener('mouseup',()=>setTimeout(selUpdate,0));
+if(window.visualViewport)visualViewport.addEventListener('resize',selPlace);
+['pointerdown','mousedown','touchstart'].forEach(ev=>$('#selb').addEventListener(ev,e=>{if(ev!=='touchstart')e.preventDefault()},{passive:ev==='touchstart'}));
+$('#selb').addEventListener('click',e=>{
+  const bt=e.target.closest('[data-cs]');if(!bt||!selInfo)return;const {el,a,b}=selInfo;if(!document.body.contains(el))return;
+  const val=el.value!=null&&el.setSelectionRange?el.value:el.textContent,txt=val.slice(a,b);
+  const nt=bt.dataset.cs==='up'?txt.toLocaleUpperCase('es'):txt.toLocaleLowerCase('es');if(nt===txt)return;
+  el.focus();setSel(el,a,b);
+  let ok=false;try{ok=document.execCommand('insertText',false,nt)}catch(er){}
+  if(!ok){if(el.setRangeText)el.setRangeText(nt,a,b,'end');else el.textContent=val.slice(0,a)+nt+val.slice(b);el.dispatchEvent(new Event('input',{bubbles:true}))}
+  setSel(el,a,a+nt.length);selInfo={el,a,b:a+nt.length};clearTimeout(selT);$('#selb').hidden=false;
+});
+
 /* ---------- deslizar una línea: → la mete dentro, ← la saca (como en Notas de Apple) ---------- */
 let sw=null;
 P.addEventListener('touchstart',e=>{
   sw=null;const n=N(openId);if(!n||n.type!=='list'||n.view||nq||lf||dg||e.touches.length>1)return;
-  const li=e.target.closest('#items li[data-i]');if(!li||e.target.closest('.ck,.tw,.pill'))return;
+  const li=e.target.closest('#items li[data-i]');if(!li||e.target.closest('.ck,.tw,.pill,.cols'))return;
   const t=e.touches[0];sw={li,x:t.clientX,y:t.clientY,dx:0,on:false};
 },{passive:true});
 P.addEventListener('touchmove',e=>{
@@ -651,7 +724,7 @@ document.addEventListener('click',e=>{if(Date.now()<noClick){e.preventDefault();
 function startDrag(li,x,y){
   press=null;const n=N(openId),I=n.items,k=I.findIndex(i=>i.id===li.dataset.i);if(k<0)return;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  const e=blockEnd(I,k),ids=new Set(I.slice(k,e).map(i=>i.id)),r=li.getBoundingClientRect(),list=$('#items').getBoundingClientRect();
+  const e=blockEnd(I,k),ids=new Set(I.slice(k,e).map(i=>i.id)),r=li.getBoundingClientRect(),c0=li.closest('ul.items'),list=c0.getBoundingClientRect();
   const src=[...P.querySelectorAll('#items li[data-i]')].filter(x=>ids.has(x.dataset.i));src.forEach(x=>x.classList.add('dsrc'));
   const gh=document.createElement('ul');gh.className='items ghost';const cl=li.cloneNode(true);cl.classList.remove('dsrc');cl.style.paddingLeft='0';gh.appendChild(cl);gh.style.width=list.width+'px';gh.style.left=list.left+'px';gh.style.top=r.top+'px';
   gh.querySelectorAll('[contenteditable]').forEach(c=>c.removeAttribute('contenteditable'));
@@ -659,20 +732,29 @@ function startDrag(li,x,y){
   document.body.appendChild(gh);
   const line=document.createElement('div');line.className='dline';document.body.appendChild(line);
   document.body.classList.add('dragging');
-  dg={n,k,len:e-k,ids,gh,line,src,x,y,x0:x,dy:y-r.top,lv0:lvl(I[k]),list,slot:null};
+  dg={n,k,len:e-k,ids,gh,line,src,x,y,x0:x,dy:y-r.top,lv0:lvl(I[k]),list,c0,slot:null};
   try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}
   dragMove();scrollLoop();
 }
+function dragBox(){/* la lista (o columna) que hay bajo el dedo */
+  let c=null;const els=document.elementsFromPoint?document.elementsFromPoint(dg.x,dg.y):[];
+  for(const el of els){if(el.closest('.ghost'))continue;const u=el.closest&&el.closest('#items ul.items.col, #items');if(u){c=u;break}}
+  return c||$('#items')}
 function dragMove(){
   const I=dg.n.items;dg.gh.style.top=(dg.y-dg.dy)+'px';
-  const rows=[...P.querySelectorAll('#items li[data-i]')].filter(x=>!dg.ids.has(x.dataset.i));
+  const box=dragBox(),br=box.getBoundingClientRect();
+  const rows=[...box.querySelectorAll(':scope > li[data-i]')].filter(x=>!dg.ids.has(x.dataset.i));
   let s=rows.length;for(let j=0;j<rows.length;j++){const r=rows[j].getBoundingClientRect();if(dg.y<r.top+r.height/2){s=j;break}}
-  const above=s>0?I.find(i=>i.id===rows[s-1].dataset.i):null,next=s<rows.length?I.find(i=>i.id===rows[s].dataset.i):null;
+  const idx=id=>I.findIndex(i=>i.id===id);
+  const above=s>0?I[idx(rows[s-1].dataset.i)]:null;
+  let next=s<rows.length?I[idx(rows[s].dataset.i)]:null;
+  if(!next&&rows.length&&box!==$('#items')){/* al final de una columna: justo antes de lo que viene detrás */
+    let j=idx(rows[rows.length-1].dataset.i)+1;while(j<I.length&&dg.ids.has(I[j].id))j++;next=I[j]||null}
   const maxLv=above?lvl(above)+(isH(above)?0:1):0,minLv=next?Math.min(lvl(next),maxLv):0;
-  const want=dg.lv0+Math.round((dg.x-dg.x0)/34),lv=Math.max(minLv,Math.min(maxLv,want));
-  const ly=s<rows.length?rows[s].getBoundingClientRect().top:(rows.length?rows[rows.length-1].getBoundingClientRect().bottom:dg.list.top);
+  const want=box===dg.c0?dg.lv0+Math.round((dg.x-dg.x0)/34):dg.lv0,lv=Math.max(minLv,Math.min(maxLv,want));
+  const ly=s<rows.length?rows[s].getBoundingClientRect().top:(rows.length?rows[rows.length-1].getBoundingClientRect().bottom:br.top);
   dg.slot={before:next?next.id:null,lv};
-  dg.line.style.top=(ly-1)+'px';dg.line.style.left=(dg.list.left+Math.min(lv,8)*22+6)+'px';dg.line.style.width=(dg.list.width-Math.min(lv,8)*22-12)+'px';
+  dg.line.style.top=(ly-1)+'px';dg.line.style.left=(br.left+Math.min(lv,8)*22+6)+'px';dg.line.style.width=Math.max(40,br.width-Math.min(lv,8)*22-12)+'px';
 }
 function scrollLoop(){
   if(!dg)return;const pr=P.getBoundingClientRect();let v=0;

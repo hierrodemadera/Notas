@@ -6469,7 +6469,7 @@
    "title": "Rutina",
    "type": "list",
    "num": false,
-   "cols": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [],
@@ -6879,7 +6879,7 @@
     }
    ],
    "text": "",
-   "updated": 1797703626537
+   "updated": 1797703638763
   }
  ]
 }

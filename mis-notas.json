@@ -43,7 +43,7 @@
    "title": "Lista de juegos",
    "type": "list",
    "num": true,
-   "view": "g",
+   "view": "",
    "mig": 1,
    "labels": [
     {
@@ -1687,7 +1687,7 @@
     }
    ],
    "text": "",
-   "updated": 1797336287969
+   "updated": 1797701798219
   },
   {
    "id": "nmxn9aqjcgwlj",

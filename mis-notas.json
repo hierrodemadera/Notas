@@ -6806,7 +6806,7 @@
      "l": "",
      "d": false,
      "lv": 0,
-     "c": false,
+     "c": true,
      "k": "h1",
      "cols": false,
      "col": "naranja",
@@ -6845,7 +6845,7 @@
      "l": "",
      "d": false,
      "lv": 0,
-     "c": false,
+     "c": true,
      "k": "h1",
      "cols": false,
      "col": "morado",
@@ -6879,7 +6879,7 @@
     }
    ],
    "text": "",
-   "updated": 1797703573983
+   "updated": 1797703576687
   }
  ]
 }

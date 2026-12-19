@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <style>
 #app{display:grid;grid-template-columns:minmax(0,1fr);height:100%}
 .pane{overflow-y:auto;overflow-x:hidden;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
-#nav{background:var(--bg)}#note{padding-bottom:0}
+#nav{background:var(--bg)}#note{padding-bottom:0;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 @media(min-width:900px){#app{grid-template-columns:330px minmax(0,1fr)}#nav{background:var(--bg2);border-right:1px solid var(--line)}#note .back{display:none}}
 @media(max-width:899px){body.open #nav{display:none}body:not(.open) #note{display:none}}
 .hd{display:flex;align-items:center;gap:8px;min-height:56px;position:sticky;top:0;background:inherit;z-index:2}
@@ -82,8 +82,8 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 <section class="pane" id="nav" aria-label="Carpetas"><p class="emp">Cargando…</p></section>
 <style>
 .back{color:var(--acc);font-size:17px;min-height:44px;padding-right:8px}
-.tin{display:block;width:100%;font:inherit;font-size:28px;font-weight:700;letter-spacing:-.01em;border:0;background:none;color:var(--ink);padding:4px 0;outline:none}
-.wrap{max-width:760px;margin:0 auto}
+.tin{display:block;width:100%;font:inherit;font-size:32px;font-weight:750;letter-spacing:-.02em;line-height:1.15;border:0;background:none;color:var(--ink);padding:4px 0;outline:none}
+.wrap{max-width:680px;margin:0 auto}
 .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
 .prog{flex:1 1 100%;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
 .prog b{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
@@ -91,7 +91,7 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .items{list-style:none;margin:0;padding:0}
-.items li{display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}
+.items li{display:grid;grid-template-columns:36px minmax(0,1fr) 8px;align-items:start;border-bottom:1px solid var(--line);padding:4px 0}
 .ck{appearance:none;width:22px;height:22px;margin:11px 7px;border:1.5px solid var(--mut);border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .ck:checked{background:var(--acc);border-color:var(--acc)}
 .ck:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
@@ -101,29 +101,50 @@ input[type=search],.in{width:100%;font:inherit;font-size:16px;padding:9px 12px;m
 li.child .t{font-size:16px}
 .views{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 100%}.views>span{font-size:13px;color:var(--mut);margin-right:2px}
 .gr{font-size:12px;font-weight:600;color:var(--ink);opacity:.75;background:var(--bg2);border-radius:6px;padding:2px 7px}
-.items li.hd1,.items li.hd2,.items li.hd3{grid-template-columns:0 minmax(0,1fr) 40px;border-bottom:0}
-.items li.hd1 .r1,.items li.hd2 .r1,.items li.hd3 .r1{align-items:center}
-.items li.hd1 .tw,.items li.hd2 .tw,.items li.hd3 .tw{order:2;margin:0 0 0 2px;font-size:12px;opacity:.6}
-.items li.hd1{margin-top:44px;padding:0 0 6px;border-bottom:2px solid var(--ink)}
-.items li.hd1:first-child{margin-top:6px}
-.items li.hd1 .t{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;flex:none;max-width:100%}
-.items li.hd2{margin-top:26px;padding:0}
-.items li.hd1+li.hd2{margin-top:14px}
-.items li.hd2 .t{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2;flex:none;max-width:100%}
-.items li.hd3{margin-top:14px;padding:0}
-.items li.hd2+li.hd3{margin-top:4px}
-.items li.hd3 .t{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);flex:none;max-width:100%}
-.items li.hd1 .r1,.items li.hd2 .r1,.items li.hd3 .r1{padding:6px 0 2px}
-.items li.hd1 .r2,.items li.hd2 .r2,.items li.hd3 .r2{padding-bottom:2px}
-.items li.hd1 .m,.items li.hd2 .m,.items li.hd3 .m{font-size:13px;font-style:italic}
-.items li.hd1 .ic,.items li.hd2 .ic,.items li.hd3 .ic,.items li.pp .ic{min-height:30px;opacity:.35}
-.items li.pp{grid-template-columns:22px minmax(0,1fr) 40px;border-bottom:0;padding:0}
-.items li.pp .r1{padding:3px 0 1px}.items li.pp .r2{padding-bottom:1px}
-.items li.pp .t{font-size:16px;line-height:1.35}
-.items li.hd1+li.pp,.items li.hd2+li.pp,.items li.hd3+li.pp{margin-top:6px}
-.items li.pp+li.pp{margin-top:0}
-.items li.hd1 .ic,.items li.hd2 .ic,.items li.hd3 .ic{align-self:center}
-.bul{display:block;color:var(--mut);font-size:14px;line-height:1;padding-top:6px;padding-left:2px}
+/* ---- jerarquía de la nota ----
+   Escala de tamaños (≈ tercera mayor, 1,25): texto 17 · subtítulo 20 · título 26 · nombre de la nota 32.
+   Espacio siempre mayor ARRIBA que abajo: cada título queda pegado a lo suyo y separado de lo anterior.
+   Pasos de espacio de 4/8 px: 4 · 8 · 12 · 20 · 28 · 40. */
+.items li.hd1,.items li.hd2,.items li.hd3{grid-template-columns:0 minmax(0,1fr) 8px;border-bottom:0;padding:0}
+.items li.hd1 .r1,.items li.hd2 .r1,.items li.hd3 .r1{align-items:baseline;padding:0}
+.items li.hd1 .r2,.items li.hd2 .r2,.items li.hd3 .r2{padding:2px 0 0}
+.items li.hd1 .t,.items li.hd2 .t,.items li.hd3 .t{flex:none;max-width:100%;color:var(--ink)}
+.items li.hd1 .tw,.items li.hd2 .tw,.items li.hd3 .tw{order:2;margin:0 0 0 4px;font-size:11px;opacity:.45;min-height:0;align-self:center}
+.items li.hd1 .ic,.items li.hd2 .ic,.items li.hd3 .ic,.items li.pp .ic{min-height:28px;opacity:.25;align-self:center}
+.items li.hd1 .m,.items li.hd2 .m,.items li.hd3 .m{font-size:14px;font-style:italic}
+/* título: bloque grande, mucho aire encima y una línea fina que cierra la cabecera del bloque */
+.items li.hd1{margin-top:40px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.items li.hd1:first-child{margin-top:20px}
+.items li.hd1 .t{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+/* subtítulo */
+.items li.hd2{margin-top:28px}
+.items li.hd1+li.hd2{margin-top:12px}
+.items li.hd2 .t{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+/* apartado: etiqueta corta en mayúsculas, gris (el azul se reserva para lo que se pulsa) */
+.items li.hd3{margin-top:20px}
+.items li.hd1+li.hd3,.items li.hd2+li.hd3{margin-top:8px}
+.items li.hd3 .t{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+/* texto con viñeta: la viñeta cuelga en el margen y el texto se alinea con los títulos */
+.items li.pp{grid-template-columns:16px minmax(0,1fr) 8px;margin-left:-16px;border-bottom:0;padding:0}
+.items li.pp.child{margin-left:0}
+.items li.pp .r1{padding:2px 0}.items li.pp .r2{padding:0 0 2px}
+.items li.pp .t{font-size:17px;line-height:1.4}
+.items li.hd1+li.pp,.items li.hd2+li.pp,.items li.hd3+li.pp{margin-top:4px}
+.bul{display:block;color:var(--mut);font-size:17px;line-height:1;padding:5px 0 0 2px}
+/* ---- barra de herramientas de la línea (aparece al tocar una línea, como en Notas o Notion) ---- */
+#etb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -6px 18px rgba(0,0,0,.05)}
+.etr{display:flex;max-width:680px;margin:0 auto}
+.etb-b{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--mut);border-radius:10px;padding:0 2px}
+.etb-b b{font-size:19px;line-height:1;font-weight:500;color:var(--ink)}
+.etb-b:disabled{opacity:.28}.etb-b.on{background:var(--bg2)}
+.etb-b.ok b{color:var(--acc)}.etb-b.ok{color:var(--acc)}
+.ett{display:flex;gap:6px;overflow-x:auto;max-width:680px;margin:0 auto;padding:6px 0 4px;-webkit-overflow-scrolling:touch}
+.ett .chip{flex:none}
+body.editing #af{visibility:hidden}
+body.editing #note .wrap{padding-bottom:140px}
+.items li{transition:transform .18s ease,background-color .15s}
+.items li.sw{transition:none}
+.items li.swok{background:var(--bg2);border-radius:8px}
 .items li.gh{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0;margin-top:10px}
 .ghb{flex:1;display:flex;align-items:center;gap:8px;min-height:46px;text-align:left}
 .tw2{width:22px;color:var(--mut);font-size:13px;text-align:center}.ghn{font-weight:700;font-size:18px}.ghc{color:var(--mut);font-size:14px;margin-left:auto;padding-right:4px}
@@ -163,6 +184,7 @@ li.done .t{color:var(--mut);text-decoration:line-through}
 .lb{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .lb .sw{width:44px;height:44px;border-radius:10px;flex:none}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:12px;display:flex;gap:8px;align-items:center;font-size:15px;z-index:20}
+body.editing .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));z-index:50}
 .toast button{min-height:36px;padding:0 10px;color:var(--tb);font-weight:600}
 </style>
 <div id="sheet"></div>
@@ -323,7 +345,7 @@ function replaceAll(d){
 function loadSeed(){const d=clean(SEED);for(const o of [...d.folders,...d.notes]){S[o.kind==='folder'?'folders':'notes'].push(o);persist(o)}renderNav()}
 
 /* ---------- nota ---------- */
-function openNote(id,search){openId=id;nq=search||'';lf='';hide=false;document.body.classList.add('open');renderNote();renderList();$('#note').scrollTop=0}
+function openNote(id,search){try{if(!localStorage.getItem('notas_tip_barra')){const nn=N(id);if(nn&&nn.type==='list'){localStorage.setItem('notas_tip_barra','1');setTimeout(()=>toast('Toca una línea: abajo salen sus herramientas. Desliza → para meterla dentro, ← para sacarla.'),600)}}}catch(e){}openId=id;nq=search||'';lf='';hide=false;document.body.classList.add('open');renderNote();renderList();$('#note').scrollTop=0}
 function closeNote(){openId=null;document.body.classList.remove('open');$('#note').innerHTML='<p class="emp" style="margin-top:80px;text-align:center">Elige una nota</p>';renderList()}
 function renderNote(){
   const n=N(openId);if(!n)return closeNote();
@@ -355,7 +377,7 @@ function numsOf(I){const cnt=[],nums=[];I.forEach((it,i)=>{const v=lvl(it);if(is
 function rowHtml(n,it,i,o){
   const l=o.lab[it.l],v=o.flat?0:lvl(it),kids=!o.flat&&hasKids(n.items,i),H=isH(it),I=n.items;
   let sub='';if(kids&&it.c){const e=blockEnd(I,i);let d=0,c=0;for(let j=i+1;j<e;j++){if(I[j].k)continue;c++;if(I[j].d)d++}sub=c?`<span class="sub">${d}/${c}</span>`:''}
-  return `<li data-i="${esc(it.id)}" class="${!it.k&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}${it.k==='p'?' pp':''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':it.k==='p'?`<span class="bul">${n.num?'':'•'}</span>`:`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!o.filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${o.nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.g&&o.showG?`<span class="gr">${esc(it.g)}</span>`:''}${sub}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><button class="ic" data-a="im" aria-label="Opciones">⋯</button></li>`;
+  return `<li data-i="${esc(it.id)}" class="${!it.k&&it.d?'done':''}${v?' child':''}${H?' hd'+it.k[1]:''}${it.k==='p'?' pp':''}" style="padding-left:${Math.min(v,8)*22}px">${H?'<span></span>':it.k==='p'?`<span class="bul">${n.num?'':'•'}</span>`:`<input type="checkbox" class="ck" aria-label="Hecho" ${it.d?'checked':''}>`}<div><div class="r1">${kids&&!o.filt?`<button class="tw" data-a="tw" aria-label="${it.c?'Desplegar':'Plegar'}" aria-expanded="${!it.c}">${it.c?'▸':'▾'}</button>`:''}${n.num&&!H?`<span class="n">${o.nums[i]}</span>`:''}<span class="t" contenteditable="plaintext-only" spellcheck="false">${esc(it.t)}</span></div><div class="r2">${l?`<button class="pill" style="${pillCss(l.c)}" data-a="cyc">${esc(l.n)}</button>`:''}${it.g&&o.showG?`<span class="gr">${esc(it.g)}</span>`:''}${sub}<span class="m" contenteditable="plaintext-only">${esc(it.m)}</span></div></div><span></span></li>`;
 }
 const folded=new Set();/* grupos plegados en la vista agrupada (solo mientras la app está abierta) */
 function renderItems(focusId){
@@ -365,12 +387,12 @@ function renderItems(focusId){
   const o={lab,nums,filt,showG:true};
   let html='';
   if(!view){
-    const vis=[];let skip=-1;
+    const vis=[];let skipTo=-1;
     I.forEach((it,i)=>{
-      const v=lvl(it);if(skip>=0){if(v>skip)return;skip=-1}
-      if(!filt&&hide&&it.d&&!isH(it)){skip=v;return}
+      if(i<skipTo)return;
+      if(!filt&&hide&&it.d&&!isH(it)){skipTo=blockEnd(I,i);return}
       if(filt){if(isH(it))return;if(pass(it))vis.push(i);return}
-      vis.push(i);if(it.c&&hasKids(I,i))skip=v;
+      vis.push(i);if(it.c&&hasKids(I,i))skipTo=blockEnd(I,i);
     });
     html=vis.map(i=>rowHtml(n,I[i],i,o)).join('');
   }else{
@@ -436,6 +458,7 @@ P.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();
     if(!it.t.trim()&&!hasKids(I,k)){if(lvl(it)>0){shiftBlock(I,k,-1);persist(n);renderItems(it.id)}else t.blur();return}
     if(isH(it)){const nx=I[k+1],at=k+1,x={id:nid('i'),t:'',m:'',l:'',d:false,lv:lvl(it),k:nx&&!isH(nx)&&lvl(nx)>=lvl(it)?nx.k:''};it.c=false;I.splice(at,0,x);persist(n);renderItems(x.id)}else addAfter(n,k,lvl(it),it.k==='p'?'p':'');return}
+  if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();doItem(n,it,e.key==='ArrowUp'?'up':'dn');return}
   if(e.key==='Tab'){e.preventDefault();
     if(e.shiftKey){if(lvl(it)>0){shiftBlock(I,k,-1);persist(n);renderItems(it.id)}}
     else if(canIndent(I,k)){shiftBlock(I,k,1);I[k-1].c=false;persist(n);renderItems(it.id)}return}
@@ -471,14 +494,10 @@ function itemMenu(n,it,b){
   const I=n.items,k=I.indexOf(it),v=lvl(it),ps=prevSib(I,k),ns=nextSib(I,k),kids=hasKids(I,k),off=c=>c?'':' disabled style="opacity:.4"';
   const tops=I.map((x,i)=>i).filter(i=>!lvl(I[i])),tpos=tops.indexOf(k);
   sheet(`<h2>${esc(it.t||'Línea')}</h2>
-    ${n.view?'':`<div class="seg3"><button class="${!it.k?'on':''}" data-x="k0">☐ Casilla</button><button class="${it.k==='p'?'on':''}" data-x="kp">• Texto</button></div><div class="seg3"><button class="${it.k==='h1'?'on':''}" data-x="kh1">Título</button><button class="${it.k==='h2'?'on':''}" data-x="kh2">Subtítulo</button><button class="${it.k==='h3'?'on':''}" data-x="kh3">Apartado</button></div>`}
-    ${n.view?'':`<button class="sa" data-x="sub">Añadir ${isH(it)?'línea debajo':'subpunto'}</button>
-    <button class="sa" data-x="in"${off(canIndent(I,k))}>Convertir en subpunto →</button>
-    <button class="sa" data-x="out"${off(v>0)}>← Sacar un nivel</button>`}
+    ${n.view?'':`<button class="sa" data-x="sub">Añadir ${isH(it)?'línea debajo':'subpunto'}</button>`}
     ${isH(it)?'':`<button class="sa" data-x="grp">Grupo${it.g?': '+esc(it.g):'…'}</button>`}
-    ${n.labels.length?`<button class="sa" data-x="lab">Etiqueta…</button>`:''}<button class="sa" data-x="det">${it.m?'Editar':'Añadir'} detalle</button>
-    ${n.view?'':`<button class="sa" data-x="up"${off(ps>=0)}>Subir</button><button class="sa" data-x="dn"${off(ns>=0)}>Bajar</button>
-    ${v===0?`<button class="sa" data-x="pos">Mover a la posición…</button>`:''}`}
+    ${n.labels.length?`<button class="sa" data-x="lab">Etiqueta…</button>`:''}
+    ${n.view||v!==0?'':`<button class="sa" data-x="pos">Mover a la posición…</button>`}
     <button class="sa red" data-x="del">Borrar${kids?(isH(it)?' (con todo lo de debajo)':' (con sus subpuntos)'):''}</button>`,el=>el.addEventListener('click',e=>{
     const x=(e.target.closest('[data-x]')||{dataset:{}}).dataset.x;if(!x)return;close();
     if(x==='grp'){groupPicker(n,it);return}
@@ -551,6 +570,70 @@ document.addEventListener('pointerup',()=>{endPress();if(dg)drop(true)});
 document.addEventListener('pointercancel',()=>{endPress();if(dg)drop(false)});
 document.addEventListener('touchmove',e=>{if(dg)e.preventDefault()},{passive:false});
 P.addEventListener('contextmenu',e=>{if(press||dg)e.preventDefault()});
+/* ---------- barra de la línea ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="etb" hidden role="toolbar" aria-label="Herramientas de la línea"></div>');
+let curIt=null,etT=null,typesOpen=false;
+const ET=()=>$('#etb');
+function etItem(){const n=N(openId);return n&&curIt?n.items.find(i=>i.id===curIt):null}
+function etShow(){
+  const n=N(openId),it=etItem();if(!it){etHide();return}
+  const I=n.items,k=I.indexOf(it),v=lvl(it),flat=!!(n.view||nq||lf);
+  const B=(x,ic,lab,on,cls)=>`<button type="button" class="etb-b${cls?' '+cls:''}" data-et="${x}"${on===false?' disabled':''}><b>${ic}</b>${lab}</button>`;
+  const T=(kk,lab)=>`<button type="button" class="chip" data-et="t" data-k="${kk}" aria-pressed="${(it.k||'')===kk}">${lab}</button>`;
+  ET().innerHTML=(typesOpen&&!flat?`<div class="ett">${T('','☐ Casilla')}${T('p','• Texto')}${T('h1','Título')}${T('h2','Subtítulo')}${T('h3','Apartado')}</div>`:'')+
+    `<div class="etr">${flat?'':B('ty','Aa','Tipo',true,typesOpen?'on':'')+B('out','⇤','Sacar',v>0)+B('in','⇥','Meter',canIndent(I,k))+B('up','↑','Subir',prevSib(I,k)>=0)+B('dn','↓','Bajar',nextSib(I,k)>=0)}${B('det','✎','Detalle')}${B('more','⋯','Más')}${B('ok','✓','Listo',true,'ok')}</div>`;
+  ET().hidden=false;document.body.classList.add('editing');kbFit();
+}
+function etHide(){clearTimeout(etT);const e=ET();if(e)e.hidden=true;document.body.classList.remove('editing');curIt=null;typesOpen=false}
+function kbFit(){const e=ET();if(!e||e.hidden)return;const vv=window.visualViewport;const kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;e.style.transform=kb>40?'translateY('+(-kb)+'px)':'';
+  /* que la línea que escribes no quede tapada por la barra */
+  const a=document.activeElement,li=a&&a.closest&&a.closest('#items li[data-i]');if(!li)return;const r=li.getBoundingClientRect(),lim=(vv?vv.height+vv.offsetTop:window.innerHeight)-e.offsetHeight-8;if(r.bottom>lim){const pn=$('#note');pn.scrollTop+=r.bottom-lim}}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbFit);visualViewport.addEventListener('scroll',kbFit)}
+function doItem(n,it,x){
+  const I=n.items,k=I.indexOf(it),v=lvl(it),ps=prevSib(I,k),ns=nextSib(I,k);if(k<0)return;
+  if(x==='in'){if(!canIndent(I,k))return;shiftBlock(I,k,1);I[k-1].c=false}
+  else if(x==='out'){if(v<=0)return;shiftBlock(I,k,-1)}
+  else if(x==='up'){if(ps<0)return;swapBlocks(I,ps,k)}
+  else if(x==='dn'){if(ns<0)return;swapBlocks(I,k,ns)}
+  else if(x==='det'){const m=P.querySelector(`li[data-i="${CSS.escape(it.id)}"] .m`);if(m){m.classList.add('show');m.focus()}return}
+  else return;
+  persist(n);const ed=document.activeElement&&document.activeElement.isContentEditable;renderItems(ed?it.id:undefined);if(ed)etShow();
+}
+P.addEventListener('focusin',e=>{const t=e.target;if(!t.isContentEditable)return;const li=t.closest('#items li[data-i]');if(!li)return;clearTimeout(etT);if(curIt!==li.dataset.i){curIt=li.dataset.i;typesOpen=false}etShow();setTimeout(kbFit,350)});
+P.addEventListener('focusout',()=>{clearTimeout(etT);etT=setTimeout(()=>{const a=document.activeElement;if(!(a&&a.isContentEditable&&a.closest&&a.closest('#items li[data-i]')))etHide()},150)});
+['pointerdown','mousedown'].forEach(ev=>ET().addEventListener(ev,e=>{if(e.target.closest('.ett'))return;e.preventDefault()}));/* tocar la barra no cierra el teclado */
+ET().addEventListener('click',e=>{
+  const b=e.target.closest('[data-et]');if(!b||b.disabled)return;const n=N(openId),it=etItem();if(!n||!it)return;const x=b.dataset.et;
+  if(x==='ty'){typesOpen=!typesOpen;etShow();return}
+  if(x==='ok'){const a=document.activeElement;if(a&&a.blur)a.blur();etHide();return}
+  if(x==='more'){const a=document.activeElement;if(a&&a.blur)a.blur();etHide();itemMenu(n,it);return}
+  if(x==='t'){const kk=b.dataset.k;it.k=kk;if(kk)it.d=false;persist(n);renderList();typesOpen=false;renderItems(it.id);etShow();return}
+  doItem(n,it,x);
+});
+{const cN=closeNote;closeNote=function(){etHide();cN.apply(this,arguments)}}
+
+/* ---------- deslizar una línea: → la mete dentro, ← la saca (como en Notas de Apple) ---------- */
+let sw=null;
+P.addEventListener('touchstart',e=>{
+  sw=null;const n=N(openId);if(!n||n.type!=='list'||n.view||nq||lf||dg||e.touches.length>1)return;
+  const li=e.target.closest('#items li[data-i]');if(!li||e.target.closest('.ck,.tw,.pill'))return;
+  const t=e.touches[0];sw={li,x:t.clientX,y:t.clientY,dx:0,on:false};
+},{passive:true});
+P.addEventListener('touchmove',e=>{
+  if(!sw||dg)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){sw=null;return}if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.6){sw.on=true;endPress();sw.li.classList.add('sw')}else return}
+  e.preventDefault();sw.dx=dx;sw.li.style.transform='translateX('+Math.max(-64,Math.min(64,dx))+'px)';sw.li.classList.toggle('swok',Math.abs(dx)>=56);
+},{passive:false});
+function swEnd(){
+  if(!sw)return;const s=sw;sw=null;if(!s.on)return;s.li.classList.remove('sw','swok');s.li.style.transform='';noClick=Date.now()+350;
+  if(Math.abs(s.dx)<56)return;
+  const n=N(openId),I=n.items,k=I.findIndex(i=>i.id===s.li.dataset.i);if(k<0)return;const it=I[k];
+  if(s.dx>0&&!canIndent(I,k)){toast('No se puede meter: necesita una línea encima de su mismo nivel');return}
+  if(s.dx<0&&lvl(it)<=0)return;
+  doItem(n,it,s.dx>0?'in':'out');
+}
+P.addEventListener('touchend',swEnd);P.addEventListener('touchcancel',()=>{if(sw&&sw.on){sw.li.classList.remove('sw','swok');sw.li.style.transform=''}sw=null});
+
 document.addEventListener('click',e=>{if(Date.now()<noClick){e.preventDefault();e.stopPropagation()}},true);
 function startDrag(li,x,y){
   press=null;const n=N(openId),I=n.items,k=I.findIndex(i=>i.id===li.dataset.i);if(k<0)return;

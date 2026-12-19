@@ -5981,7 +5981,7 @@
    "title": "Rutina",
    "type": "list",
    "num": false,
-   "view": "g",
+   "view": "",
    "mig": 1,
    "labels": [],
    "items": [
@@ -6359,7 +6359,7 @@
     }
    ],
    "text": "",
-   "updated": 1797702922204
+   "updated": 1797702924638
   }
  ]
 }

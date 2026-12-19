@@ -43,6 +43,7 @@
    "title": "Lista de juegos",
    "type": "list",
    "num": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [
@@ -77,6 +78,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Castelvania"
     },
@@ -89,6 +91,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Castelvania"
     },
@@ -101,6 +104,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -113,6 +117,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Final fantasy"
     },
@@ -125,6 +130,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -137,6 +143,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -149,6 +156,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Metroid"
     },
@@ -161,6 +169,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -173,6 +182,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Doom"
     },
@@ -185,6 +195,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Doom"
     },
@@ -197,6 +208,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -209,6 +221,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hades"
     },
@@ -221,6 +234,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "The last of us"
     },
@@ -233,6 +247,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "The last of us"
     },
@@ -245,6 +260,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -257,6 +273,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -269,6 +286,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -281,6 +299,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Portal"
     },
@@ -293,6 +312,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Portal"
     },
@@ -305,6 +325,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ori"
     },
@@ -317,6 +338,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ori"
     },
@@ -329,6 +351,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dark souls"
     },
@@ -341,6 +364,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -353,6 +377,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -365,6 +390,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Silent hill"
     },
@@ -377,6 +403,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -389,6 +416,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Silent hill"
     },
@@ -401,6 +429,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mega man"
     },
@@ -413,6 +442,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -425,6 +455,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -437,6 +468,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Astrobot"
     },
@@ -449,6 +481,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hollow night"
     },
@@ -461,6 +494,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -473,6 +507,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dark souls"
     },
@@ -485,6 +520,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -497,6 +533,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -509,6 +546,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -521,6 +559,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -533,6 +572,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hotline miami"
     },
@@ -545,6 +585,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hotline miami"
     },
@@ -557,6 +598,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Half life"
     },
@@ -569,6 +611,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Half life"
     },
@@ -581,6 +624,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -593,6 +637,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Death Stranding"
     },
@@ -605,6 +650,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -617,6 +663,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Death Stranding"
     },
@@ -629,6 +676,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Spelunky"
     },
@@ -641,6 +689,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -653,6 +702,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hollow night"
     },
@@ -665,6 +715,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -677,6 +728,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -689,6 +741,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -701,6 +754,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -713,6 +767,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bayoneta"
     },
@@ -725,6 +780,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bayoneta"
     },
@@ -737,6 +793,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -749,6 +806,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -761,6 +819,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mega man"
     },
@@ -773,6 +832,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bioshock"
     },
@@ -785,6 +845,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -797,6 +858,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Final fantasy"
     },
@@ -809,6 +871,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -821,6 +884,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Blasphemous"
     },
@@ -833,6 +897,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -845,6 +910,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Blasphemous"
     },
@@ -857,6 +923,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Resident evil"
     },
@@ -869,6 +936,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -881,6 +949,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -893,6 +962,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -905,6 +975,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Metal gear solid"
     },
@@ -917,6 +988,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -929,6 +1001,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -941,6 +1014,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -953,6 +1027,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fallout"
     },
@@ -965,6 +1040,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -977,6 +1053,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -989,6 +1066,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Trap adventure"
     },
@@ -1001,6 +1079,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1013,6 +1092,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1025,6 +1105,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1037,6 +1118,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Amnesia"
     },
@@ -1049,6 +1131,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1061,6 +1144,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1073,6 +1157,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Shovel knight"
     },
@@ -1085,6 +1170,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Metroid"
     },
@@ -1097,6 +1183,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1109,6 +1196,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Silent hill"
     },
@@ -1121,6 +1209,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1133,6 +1222,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1145,6 +1235,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1157,6 +1248,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Final fantasy"
     },
@@ -1169,6 +1261,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1181,6 +1274,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1193,6 +1287,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1205,6 +1300,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Astrobot"
     },
@@ -1217,6 +1313,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1229,6 +1326,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1241,6 +1339,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1253,6 +1352,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Resident evil"
     },
@@ -1265,6 +1365,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mega man"
     },
@@ -1277,6 +1378,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1289,6 +1391,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1301,6 +1404,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1313,6 +1417,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1325,6 +1430,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bioshock"
     },
@@ -1337,6 +1443,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1349,6 +1456,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tomb rider"
     },
@@ -1361,6 +1469,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -1373,6 +1482,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fallout"
     },
@@ -1385,6 +1495,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Shovel knight"
     },
@@ -1397,6 +1508,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1409,6 +1521,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1421,6 +1534,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1433,6 +1547,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1445,6 +1560,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1457,6 +1573,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Trap adventure"
     },
@@ -1469,6 +1586,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Metal gear solid"
     },
@@ -1481,6 +1599,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1493,6 +1612,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1505,6 +1625,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Amnesia"
     },
@@ -1517,6 +1638,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Spelunky"
     },
@@ -1529,6 +1651,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1541,6 +1664,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1553,6 +1677,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -1565,6 +1690,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1577,6 +1703,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1589,6 +1716,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Resident evil"
     },
@@ -1601,6 +1729,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1613,6 +1742,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tomb rider"
     },
@@ -1625,6 +1755,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1637,6 +1768,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fallout"
     },
@@ -1649,6 +1781,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1661,6 +1794,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1673,6 +1807,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1685,6 +1820,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1697,6 +1833,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1709,6 +1846,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1721,6 +1859,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1733,6 +1872,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario bros"
     },
@@ -1745,6 +1885,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Doom"
     },
@@ -1757,6 +1898,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1769,6 +1911,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1781,6 +1924,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1793,6 +1937,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hades"
     },
@@ -1805,6 +1950,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1817,6 +1963,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1829,6 +1976,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     }
@@ -1843,6 +1991,7 @@
    "title": "Juegos en pareja",
    "type": "list",
    "num": false,
+   "cols": false,
    "view": "",
    "mig": 0,
    "labels": [],
@@ -1856,6 +2005,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1868,6 +2018,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1880,6 +2031,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1892,6 +2044,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1904,6 +2057,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1916,6 +2070,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1928,6 +2083,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1940,6 +2096,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1952,6 +2109,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1964,6 +2122,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1976,6 +2135,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -1988,6 +2148,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2000,6 +2161,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2012,6 +2174,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2024,6 +2187,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2036,6 +2200,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     }
@@ -2050,6 +2215,7 @@
    "title": "Tareas trabajo",
    "type": "list",
    "num": false,
+   "cols": false,
    "view": "",
    "mig": 0,
    "labels": [],
@@ -2063,6 +2229,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2075,6 +2242,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2087,6 +2255,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2099,6 +2268,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     }
@@ -2113,6 +2283,7 @@
    "title": "Fantasía",
    "type": "list",
    "num": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [
@@ -2142,6 +2313,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2154,6 +2326,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tierra Media"
     },
@@ -2166,6 +2339,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tierra Media"
     },
@@ -2178,6 +2352,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Terramar"
     },
@@ -2190,6 +2365,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Crónicas de Ámbar"
     },
@@ -2202,6 +2378,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2214,6 +2391,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Saga de la Fractura"
     },
@@ -2226,6 +2404,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Añoranzas y pesares"
     },
@@ -2238,6 +2417,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Rueda del Tiempo"
     },
@@ -2250,6 +2430,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Trilogía del Vatídico"
     },
@@ -2262,6 +2443,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Canción de hielo y fuego"
     },
@@ -2274,6 +2456,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Malaz"
     },
@@ -2286,6 +2469,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Nacidos de la Bruma"
     },
@@ -2298,6 +2482,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Crónica del asesino de reyes"
     },
@@ -2310,6 +2495,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "El Archivo de las Tormentas"
     },
@@ -2322,6 +2508,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2334,6 +2521,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Tierra Fragmentada"
     },
@@ -2346,6 +2534,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Saga de los Huesos Verdes"
     },
@@ -2358,6 +2547,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hierarchy"
     },
@@ -2370,6 +2560,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2382,6 +2573,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Torre Oscura"
     },
@@ -2394,6 +2586,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Compañía Negra"
     },
@@ -2406,6 +2599,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Geralt de Rivia"
     },
@@ -2418,6 +2612,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Primera Ley"
     },
@@ -2430,6 +2625,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La guerra de la amapola"
     },
@@ -2442,6 +2638,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2454,6 +2651,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gormenghast"
     },
@@ -2466,6 +2664,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2478,6 +2677,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "El Libro del Sol Nuevo"
     },
@@ -2490,6 +2690,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bas-Lag"
     },
@@ -2502,6 +2703,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La Tumba Sellada"
     },
@@ -2514,6 +2716,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Shadow of the Leviathan"
     },
@@ -2526,6 +2729,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2538,6 +2742,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2550,6 +2755,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Alicia"
     },
@@ -2562,6 +2768,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2574,6 +2781,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2586,6 +2794,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2598,6 +2807,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2610,6 +2820,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2622,6 +2833,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2634,6 +2846,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2646,6 +2859,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Las crónicas de Narnia"
     },
@@ -2658,6 +2872,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Howl"
     },
@@ -2670,6 +2885,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "La materia oscura"
     },
@@ -2682,6 +2898,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Harry Potter"
     },
@@ -2694,6 +2911,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2706,6 +2924,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Memorias de Idhún"
     },
@@ -2718,6 +2937,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Seis de cuervos"
     },
@@ -2730,6 +2950,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2742,6 +2963,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2754,6 +2976,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Merlín"
     },
@@ -2766,6 +2989,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2778,6 +3002,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2790,6 +3015,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2802,6 +3028,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2814,6 +3041,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2826,6 +3054,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2838,6 +3067,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2850,6 +3080,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mundodisco"
     },
@@ -2862,6 +3093,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2874,6 +3106,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mundodisco"
     },
@@ -2886,6 +3119,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mundodisco"
     },
@@ -2898,6 +3132,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mundodisco"
     },
@@ -2910,6 +3145,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Carl el mazmorrero"
     },
@@ -2922,6 +3158,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2934,6 +3171,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2946,6 +3184,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2958,6 +3197,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Expedientes Dresden"
     },
@@ -2970,6 +3210,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ríos de Londres"
     },
@@ -2982,6 +3223,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -2994,6 +3236,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3006,6 +3249,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3018,6 +3262,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3030,6 +3275,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3042,6 +3288,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3054,6 +3301,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3066,6 +3314,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3078,6 +3327,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3090,6 +3340,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3102,6 +3353,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Conan"
     },
@@ -3114,6 +3366,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fafhrd y el Ratonero Gris"
     },
@@ -3126,6 +3379,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Elric"
     },
@@ -3138,6 +3392,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Los Caballeros Bastardos"
     }
@@ -3152,6 +3407,7 @@
    "title": "Grandes libros",
    "type": "list",
    "num": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [
@@ -3176,6 +3432,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3188,6 +3445,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Varios autores"
     },
@@ -3200,6 +3458,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Homero"
     },
@@ -3212,6 +3471,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Homero"
     },
@@ -3224,6 +3484,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dante Alighieri"
     },
@@ -3236,6 +3497,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "William Shakespeare"
     },
@@ -3248,6 +3510,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "William Shakespeare"
     },
@@ -3260,6 +3523,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gustavo Adolfo Bécquer"
     },
@@ -3272,6 +3536,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Pablo Neruda"
     },
@@ -3284,6 +3549,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Federico García Lorca"
     },
@@ -3296,6 +3562,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Samuel Beckett"
     },
@@ -3308,6 +3575,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3320,6 +3588,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Anónimo"
     },
@@ -3332,6 +3601,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Miguel de Cervantes"
     },
@@ -3344,6 +3614,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "John Bunyan"
     },
@@ -3356,6 +3627,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Charles Dickens"
     },
@@ -3368,6 +3640,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gustave Flaubert"
     },
@@ -3380,6 +3653,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Victor Hugo"
     },
@@ -3392,6 +3666,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fiódor Dostoyevski"
     },
@@ -3404,6 +3679,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "León Tolstói"
     },
@@ -3416,6 +3692,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "George Eliot"
     },
@@ -3428,6 +3705,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "León Tolstói"
     },
@@ -3440,6 +3718,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fiódor Dostoyevski"
     },
@@ -3452,6 +3731,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Leopoldo Alas «Clarín»"
     },
@@ -3464,6 +3744,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Oscar Wilde"
     },
@@ -3476,6 +3757,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Joseph Conrad"
     },
@@ -3488,6 +3770,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3500,6 +3783,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Marcel Proust"
     },
@@ -3512,6 +3796,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Natsume Sōseki"
     },
@@ -3524,6 +3809,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Franz Kafka"
     },
@@ -3536,6 +3822,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "James Joyce"
     },
@@ -3548,6 +3835,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Thomas Mann"
     },
@@ -3560,6 +3848,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "E. M. Forster"
     },
@@ -3572,6 +3861,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Franz Kafka"
     },
@@ -3584,6 +3874,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Virginia Woolf"
     },
@@ -3596,6 +3887,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "F. Scott Fitzgerald"
     },
@@ -3608,6 +3900,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Virginia Woolf"
     },
@@ -3620,6 +3913,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "William Faulkner"
     },
@@ -3632,6 +3926,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "William Faulkner"
     },
@@ -3644,6 +3939,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Louis-Ferdinand Céline"
     },
@@ -3656,6 +3952,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "John Steinbeck"
     },
@@ -3668,6 +3965,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ernest Hemingway"
     },
@@ -3680,6 +3978,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Carson McCullers"
     },
@@ -3692,6 +3991,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Albert Camus"
     },
@@ -3704,6 +4004,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Camilo José Cela"
     },
@@ -3716,6 +4017,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jorge Luis Borges"
     },
@@ -3728,6 +4030,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Carmen Laforet"
     },
@@ -3740,6 +4043,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "George Orwell"
     },
@@ -3752,6 +4056,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "J. D. Salinger"
     },
@@ -3764,6 +4069,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "William Golding"
     },
@@ -3776,6 +4082,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Vladimir Nabokov"
     },
@@ -3788,6 +4095,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Juan Rulfo"
     },
@@ -3800,6 +4108,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jack Kerouac"
     },
@@ -3812,6 +4121,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Chinua Achebe"
     },
@@ -3824,6 +4134,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Harper Lee"
     },
@@ -3836,6 +4147,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Julio Cortázar"
     },
@@ -3848,6 +4160,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gabriel García Márquez"
     },
@@ -3860,6 +4173,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario Vargas Llosa"
     },
@@ -3872,6 +4186,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gabriel García Márquez"
     },
@@ -3884,6 +4199,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Isabel Allende"
     },
@@ -3896,6 +4212,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gabriel García Márquez"
     },
@@ -3908,6 +4225,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Toni Morrison"
     },
@@ -3920,6 +4238,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "José Saramago"
     },
@@ -3932,6 +4251,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -3944,6 +4264,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Torcuato Luca de Tena"
     },
@@ -3956,6 +4277,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Haruki Murakami"
     },
@@ -3968,6 +4290,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Carlos Ruiz Zafón"
     },
@@ -3980,6 +4303,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Khaled Hosseini"
     },
@@ -3992,6 +4316,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Cormac McCarthy"
     },
@@ -4004,6 +4329,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Daína Chaviano"
     },
@@ -4016,6 +4342,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Khaled Hosseini"
     },
@@ -4028,6 +4355,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4040,6 +4368,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Robert Graves"
     },
@@ -4052,6 +4381,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Margaret Mitchell"
     },
@@ -4064,6 +4394,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Marguerite Yourcenar"
     },
@@ -4076,6 +4407,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Umberto Eco"
     },
@@ -4088,6 +4420,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Patrick Süskind"
     },
@@ -4100,6 +4433,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Noah Gordon"
     },
@@ -4112,6 +4446,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ken Follett"
     },
@@ -4124,6 +4459,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Arthur Golden"
     },
@@ -4136,6 +4472,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ildefonso Falcones"
     },
@@ -4148,6 +4485,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4160,6 +4498,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Daniel Defoe"
     },
@@ -4172,6 +4511,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jonathan Swift"
     },
@@ -4184,6 +4524,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Alejandro Dumas"
     },
@@ -4196,6 +4537,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Herman Melville"
     },
@@ -4208,6 +4550,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Julio Verne"
     },
@@ -4220,6 +4563,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Robert Louis Stevenson"
     },
@@ -4232,6 +4576,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mark Twain"
     },
@@ -4244,6 +4589,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4256,6 +4602,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jane Austen"
     },
@@ -4268,6 +4615,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jane Austen"
     },
@@ -4280,6 +4628,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Charlotte Brontë"
     },
@@ -4292,6 +4641,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Emily Brontë"
     },
@@ -4304,6 +4654,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Stephenie Meyer"
     },
@@ -4316,6 +4667,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "John Green"
     },
@@ -4328,6 +4680,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4340,6 +4693,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Arthur Conan Doyle"
     },
@@ -4352,6 +4706,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dashiell Hammett"
     },
@@ -4364,6 +4719,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Agatha Christie"
     },
@@ -4376,6 +4732,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Raymond Chandler"
     },
@@ -4388,6 +4745,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Truman Capote"
     },
@@ -4400,6 +4758,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "John Katzenbach"
     },
@@ -4412,6 +4771,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dan Brown"
     },
@@ -4424,6 +4784,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Stieg Larsson"
     },
@@ -4436,6 +4797,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gillian Flynn"
     },
@@ -4448,6 +4810,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4460,6 +4823,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mary Shelley"
     },
@@ -4472,6 +4836,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Edgar Allan Poe"
     },
@@ -4484,6 +4849,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Robert Louis Stevenson"
     },
@@ -4496,6 +4862,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Bram Stoker"
     },
@@ -4508,6 +4875,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "H. P. Lovecraft"
     },
@@ -4520,6 +4888,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Stephen King"
     },
@@ -4532,6 +4901,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4544,6 +4914,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Aldous Huxley"
     },
@@ -4556,6 +4927,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "George Orwell"
     },
@@ -4568,6 +4940,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Isaac Asimov"
     },
@@ -4580,6 +4953,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ray Bradbury"
     },
@@ -4592,6 +4966,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Frank Herbert"
     },
@@ -4604,6 +4979,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Orson Scott Card"
     },
@@ -4616,6 +4992,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Liu Cixin"
     },
@@ -4628,6 +5005,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Andy Weir"
     },
@@ -4640,6 +5018,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4652,6 +5031,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Laurence Sterne"
     },
@@ -4664,6 +5044,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Joseph Heller"
     },
@@ -4676,6 +5057,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Douglas Adams"
     },
@@ -4688,6 +5070,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "John Kennedy Toole"
     },
@@ -4700,6 +5083,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Eduardo Mendoza"
     },
@@ -4712,6 +5096,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4724,6 +5109,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Antoine de Saint-Exupéry"
     },
@@ -4736,6 +5122,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "E. B. White"
     },
@@ -4748,6 +5135,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Roald Dahl"
     },
@@ -4760,6 +5148,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Markus Zusak"
     },
@@ -4772,6 +5161,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Suzanne Collins"
     },
@@ -4784,6 +5174,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Suzanne Collins"
     },
@@ -4796,6 +5187,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4808,6 +5200,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Viktor Frankl"
     },
@@ -4820,6 +5213,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ana Frank"
     },
@@ -4832,6 +5226,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Stephen Hawking"
     },
@@ -4844,6 +5239,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Yuval Noah Harari"
     }
@@ -4858,6 +5254,7 @@
    "title": "Lo mejor del siglo XXI",
    "type": "list",
    "num": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [
@@ -4887,6 +5284,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -4899,6 +5297,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Elena Ferrante"
     },
@@ -4911,6 +5310,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hilary Mantel"
     },
@@ -4923,6 +5323,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Kazuo Ishiguro"
     },
@@ -4935,6 +5336,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Roberto Bolaño"
     },
@@ -4947,6 +5349,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "W. G. Sebald"
     },
@@ -4959,6 +5362,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Marilynne Robinson"
     },
@@ -4971,6 +5375,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ian McEwan"
     },
@@ -4983,6 +5388,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Junot Díaz"
     },
@@ -4995,6 +5401,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Edward P. Jones"
     },
@@ -5007,6 +5414,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jonathan Franzen"
     },
@@ -5019,6 +5427,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Zadie Smith"
     },
@@ -5031,6 +5440,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Colson Whitehead"
     },
@@ -5043,6 +5453,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Chimamanda Ngozi Adichie"
     },
@@ -5055,6 +5466,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Min Jin Lee"
     },
@@ -5067,6 +5479,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "David Mitchell"
     },
@@ -5079,6 +5492,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Michael Chabon"
     },
@@ -5091,6 +5505,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "George Saunders"
     },
@@ -5103,6 +5518,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Richard Powers"
     },
@@ -5115,6 +5531,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Donna Tartt"
     },
@@ -5127,6 +5544,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Barbara Kingsolver"
     },
@@ -5139,6 +5557,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Elizabeth Strout"
     },
@@ -5151,6 +5570,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gabrielle Zevin"
     },
@@ -5163,6 +5583,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Cormac McCarthy"
     },
@@ -5175,6 +5596,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5187,6 +5609,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Philip Roth"
     },
@@ -5199,6 +5622,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Han Kang"
     },
@@ -5211,6 +5635,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Annie Ernaux"
     },
@@ -5223,6 +5648,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Karl Ove Knausgård"
     },
@@ -5235,6 +5661,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Emmanuel Carrère"
     },
@@ -5247,6 +5674,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Lucia Berlin"
     },
@@ -5259,6 +5687,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Margaret Atwood"
     },
@@ -5271,6 +5700,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Claire Keegan"
     },
@@ -5283,6 +5713,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Samantha Harvey"
     },
@@ -5295,6 +5726,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Percival Everett"
     },
@@ -5307,6 +5739,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5319,6 +5752,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mario Vargas Llosa"
     },
@@ -5331,6 +5765,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Javier Cercas"
     },
@@ -5343,6 +5778,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Javier Marías"
     },
@@ -5355,6 +5791,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Rafael Chirbes"
     },
@@ -5367,6 +5804,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Leonardo Padura"
     },
@@ -5379,6 +5817,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "María Dueñas"
     },
@@ -5391,6 +5830,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Samanta Schweblin"
     },
@@ -5403,6 +5843,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fernando Aramburu"
     },
@@ -5415,6 +5856,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gabriela Cabezón Cámara"
     },
@@ -5427,6 +5869,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Fernanda Melchor"
     },
@@ -5439,6 +5882,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Cristina Morales"
     },
@@ -5451,6 +5895,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Manuel Vilas"
     },
@@ -5463,6 +5908,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Irene Vallejo"
     },
@@ -5475,6 +5921,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Mariana Enríquez"
     },
@@ -5487,6 +5934,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Marta Sanz"
     },
@@ -5499,6 +5947,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Benjamín Labatut"
     },
@@ -5511,6 +5960,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Cristina Rivera Garza"
     },
@@ -5523,6 +5973,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Almudena Grandes"
     },
@@ -5535,6 +5986,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5547,6 +5999,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Khaled Hosseini"
     },
@@ -5559,6 +6012,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Markus Zusak"
     },
@@ -5571,6 +6025,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Stephen King"
     },
@@ -5583,6 +6038,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Jojo Moyes"
     },
@@ -5595,6 +6051,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Anthony Doerr"
     },
@@ -5607,6 +6064,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Hanya Yanagihara"
     },
@@ -5619,6 +6077,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Amor Towles"
     },
@@ -5631,6 +6090,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Taylor Jenkins Reid"
     },
@@ -5643,6 +6103,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Delia Owens"
     },
@@ -5655,6 +6116,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Sally Rooney"
     },
@@ -5667,6 +6129,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Maggie O'Farrell"
     },
@@ -5679,6 +6142,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5691,6 +6155,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Dennis Lehane"
     },
@@ -5703,6 +6168,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tana French"
     },
@@ -5715,6 +6181,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Gillian Flynn"
     },
@@ -5727,6 +6194,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Paula Hawkins"
     },
@@ -5739,6 +6207,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Viet Thanh Nguyen"
     },
@@ -5751,6 +6220,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Oyinkan Braithwaite"
     },
@@ -5763,6 +6233,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Silvia Moreno-Garcia"
     },
@@ -5775,6 +6246,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5787,6 +6259,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Ann Leckie"
     },
@@ -5799,6 +6272,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Emily St. John Mandel"
     },
@@ -5811,6 +6285,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "N. K. Jemisin"
     },
@@ -5823,6 +6298,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Kazuo Ishiguro"
     },
@@ -5835,6 +6311,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Andy Weir"
     },
@@ -5847,6 +6324,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -5859,6 +6337,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Joan Didion"
     },
@@ -5871,6 +6350,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tony Judt"
     },
@@ -5883,6 +6363,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Isabel Wilkerson"
     },
@@ -5895,6 +6376,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Siddhartha Mukherjee"
     },
@@ -5907,6 +6389,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Daniel Kahneman"
     },
@@ -5919,6 +6402,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Yuval Noah Harari"
     },
@@ -5931,6 +6415,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Svetlana Alexiévich"
     },
@@ -5943,6 +6428,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Helen Macdonald"
     },
@@ -5955,6 +6441,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Tara Westover"
     },
@@ -5967,6 +6454,7 @@
      "lv": 0,
      "c": false,
      "k": "",
+     "cols": false,
      "col": "",
      "g": "Patrick Radden Keefe"
     }
@@ -5981,6 +6469,7 @@
    "title": "Rutina",
    "type": "list",
    "num": false,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [],
@@ -5992,8 +6481,9 @@
      "l": "",
      "d": false,
      "lv": 0,
-     "c": false,
+     "c": true,
      "k": "h1",
+     "cols": false,
      "col": "verde",
      "g": ""
     },
@@ -6006,6 +6496,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6018,6 +6509,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6030,6 +6522,7 @@
      "lv": 0,
      "c": false,
      "k": "h3",
+     "cols": false,
      "col": "rojo",
      "g": ""
     },
@@ -6042,6 +6535,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6054,6 +6548,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6066,6 +6561,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6078,6 +6574,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6090,6 +6587,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6102,6 +6600,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6114,6 +6613,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6126,6 +6626,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6138,6 +6639,7 @@
      "lv": 0,
      "c": false,
      "k": "h3",
+     "cols": false,
      "col": "rojo",
      "g": ""
     },
@@ -6150,6 +6652,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6162,6 +6665,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6174,6 +6678,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6186,6 +6691,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6198,6 +6704,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6210,6 +6717,7 @@
      "lv": 0,
      "c": false,
      "k": "h3",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6222,6 +6730,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6234,6 +6743,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6246,6 +6756,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6258,6 +6769,7 @@
      "lv": 0,
      "c": false,
      "k": "p",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6270,6 +6782,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6282,6 +6795,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6294,6 +6808,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "naranja",
      "g": ""
     },
@@ -6306,6 +6821,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6318,6 +6834,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6330,6 +6847,7 @@
      "lv": 0,
      "c": false,
      "k": "h1",
+     "cols": false,
      "col": "morado",
      "g": ""
     },
@@ -6342,6 +6860,7 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     },
@@ -6354,12 +6873,13 @@
      "lv": 0,
      "c": false,
      "k": "h2",
+     "cols": false,
      "col": "",
      "g": ""
     }
    ],
    "text": "",
-   "updated": 1797703287369
+   "updated": 1797703573983
   }
  ]
 }

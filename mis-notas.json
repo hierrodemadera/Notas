@@ -6489,7 +6489,7 @@
     },
     {
      "id": "r2",
-     "t": "Activación",
+     "t": "ACTIVACIO",
      "m": "Por completar",
      "l": "",
      "d": false,
@@ -6879,7 +6879,7 @@
     }
    ],
    "text": "",
-   "updated": 1797790764930
+   "updated": 1797790810153
   }
  ]
 }

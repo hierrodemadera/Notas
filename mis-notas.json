@@ -7,32 +7,28 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul",
-   "updated": 0
+   "color": "azul"
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado",
-   "updated": 0
+   "color": "morado"
   },
   {
    "id": "fmxns2c1ub2jh",
    "kind": "folder",
    "name": "Varios",
    "parent": null,
-   "color": "",
-   "updated": 0
+   "color": ""
   },
   {
    "id": "f_libros",
    "kind": "folder",
    "name": "Libros",
    "parent": null,
-   "color": "naranja",
-   "updated": 0
+   "color": "naranja"
   }
  ],
  "notes": [
@@ -2128,8 +2124,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxn9aqjcgwlj",
@@ -2368,8 +2363,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxnrt4zcuj8m",
@@ -2440,8 +2434,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_fantasia_v2",
@@ -3648,8 +3641,7 @@
      "g": "Los Caballeros Bastardos"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_grandes_libros_v2",
@@ -5635,8 +5627,7 @@
      "g": "Yuval Noah Harari"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_rutina",
@@ -5918,7 +5909,7 @@
     },
     {
      "id": "r20",
-     "t": "Mantener 30 secblob:https://hierrodemadera.github.io/3e4e3070-5d95-4c38-a5b5-0959e9c95955",
+     "t": "Mantener 30 sec",
      "m": "",
      "l": "",
      "d": false,
@@ -6123,7 +6114,7 @@
     }
    ],
    "text": "",
-   "updated": 1797860417263
+   "updated": 1797860420707
   },
   {
    "id": "n_siglo_xxi_v2",
@@ -7463,8 +7454,7 @@
      "g": "Patrick Radden Keefe"
     }
    ],
-   "text": "",
-   "updated": 1797843330069
+   "text": ""
   },
   {
    "id": "nmxxa5a1b0v6h",
@@ -7591,8 +7581,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797858006999
+   "text": ""
   }
  ]
 }

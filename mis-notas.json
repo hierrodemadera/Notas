@@ -2388,7 +2388,7 @@
      "t": "Rutina ejercicios en casa: linfáticos y tal y espalda y pino",
      "m": "",
      "l": "",
-     "d": false,
+     "d": true,
      "lv": 0,
      "c": false,
      "k": "",
@@ -2441,7 +2441,7 @@
     }
    ],
    "text": "",
-   "updated": 0
+   "updated": 1797841953931
   },
   {
    "id": "n_fantasia_v2",

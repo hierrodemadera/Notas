@@ -1,5 +1,5 @@
 // Guarda la app en el dispositivo para que funcione sin internet.
-const CACHE = 'notas-v23';
+const CACHE = 'notas-v24';
 const FILES = ['./', './index.html', './data.json', './icon.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {

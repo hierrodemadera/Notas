@@ -2430,7 +2430,7 @@
      "t": "Lista libros",
      "m": "",
      "l": "",
-     "d": false,
+     "d": true,
      "lv": 0,
      "c": false,
      "k": "",
@@ -2441,7 +2441,7 @@
     }
    ],
    "text": "",
-   "updated": 1797841955113
+   "updated": 1797841959929
   },
   {
    "id": "n_fantasia_v2",

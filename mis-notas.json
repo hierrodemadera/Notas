@@ -5700,7 +5700,7 @@
      "m": "2009\nNº 1 de The Guardian, nº 3 del NYT y de la BBC. Premio Booker.",
      "l": "a",
      "d": false,
-     "lv": 0,
+     "lv": 1,
      "c": false,
      "k": "",
      "cols": false,
@@ -6942,7 +6942,7 @@
     }
    ],
    "text": "",
-   "updated": 1797842017210
+   "updated": 1797842113817
   },
   {
    "id": "n_rutina",

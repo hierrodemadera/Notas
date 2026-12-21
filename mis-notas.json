@@ -7473,6 +7473,9 @@
    "title": "A-Z",
    "type": "list",
    "num": false,
+   "cols": false,
+   "view": "",
+   "mig": 0,
    "labels": [],
    "items": [
     {
@@ -7547,16 +7550,21 @@
     },
     {
      "id": "imxxa6n9wje34",
-     "t": "Juegis",
+     "t": "Juegos",
      "m": "",
      "l": "",
      "d": false,
      "lv": 0,
-     "k": ""
+     "c": false,
+     "k": "",
+     "cols": false,
+     "fs": 0,
+     "col": "",
+     "g": ""
     }
    ],
    "text": "",
-   "updated": 1797857917268
+   "updated": 1797857981204
   }
  ]
 }

@@ -5667,20 +5667,6 @@
    ],
    "items": [
     {
-     "id": "xh0",
-     "t": "Imprescindibles: donde coinciden las listas",
-     "m": "",
-     "l": "",
-     "d": false,
-     "lv": 0,
-     "c": false,
-     "k": "h1",
-     "cols": false,
-     "fs": 0,
-     "col": "",
-     "g": ""
-    },
-    {
      "id": "x1",
      "t": "La amiga estupenda",
      "m": "2011\nNº 1 del New York Times (crítica) y nº 8 de sus lectores. Primera de las 4 «Dos amigas».",
@@ -5693,6 +5679,20 @@
      "fs": 0,
      "col": "",
      "g": "Elena Ferrante"
+    },
+    {
+     "id": "xh0",
+     "t": "Imprescindibles: donde coinciden las listas",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "c": false,
+     "k": "h1",
+     "cols": false,
+     "fs": 0,
+     "col": "",
+     "g": ""
     },
     {
      "id": "x2",
@@ -6942,7 +6942,7 @@
     }
    ],
    "text": "",
-   "updated": 0
+   "updated": 1797841990627
   },
   {
    "id": "n_rutina",

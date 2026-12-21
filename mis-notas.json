@@ -5645,7 +5645,7 @@
    "title": "Rutina",
    "type": "list",
    "num": false,
-   "cols": true,
+   "cols": false,
    "view": "",
    "mig": 1,
    "labels": [],
@@ -6115,7 +6115,7 @@
     }
    ],
    "text": "",
-   "updated": 1797850509365
+   "updated": 1797850537325
   },
   {
    "id": "n_siglo_xxi_v2",

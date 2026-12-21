@@ -7482,11 +7482,25 @@
      "l": "",
      "d": false,
      "lv": 0,
+     "c": false,
+     "k": "",
+     "cols": false,
+     "fs": 0,
+     "col": "",
+     "g": ""
+    },
+    {
+     "id": "imxxa65l7cr01",
+     "t": "Pintar (gato, joan)",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
      "k": ""
     }
    ],
    "text": "",
-   "updated": 1797857875335
+   "updated": 1797857894348
   }
  ]
 }

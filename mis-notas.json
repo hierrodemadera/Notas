@@ -6054,7 +6054,7 @@
     {
      "id": "r27",
      "t": "PINO",
-     "m": "Calentamiento de muñecas\nPor completar",
+     "m": "Calentamiento de muñecas\n",
      "l": "",
      "d": false,
      "lv": 0,
@@ -6123,7 +6123,7 @@
     }
    ],
    "text": "",
-   "updated": 1797860451425
+   "updated": 1797860468607
   },
   {
    "id": "n_siglo_xxi_v2",

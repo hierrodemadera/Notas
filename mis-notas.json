@@ -5667,7 +5667,7 @@
     {
      "id": "r2",
      "t": "ACTIVACIÓN",
-     "m": "Por completar",
+     "m": "",
      "l": "",
      "d": false,
      "lv": 0,
@@ -6123,7 +6123,7 @@
     }
    ],
    "text": "",
-   "updated": 1797860511786
+   "updated": 1797923884721
   },
   {
    "id": "n_siglo_xxi_v2",
@@ -7601,6 +7601,9 @@
    "title": "Dia de mañana",
    "type": "list",
    "num": false,
+   "cols": false,
+   "view": "",
+   "mig": 0,
    "labels": [],
    "items": [
     {
@@ -7666,7 +7669,12 @@
      "l": "",
      "d": false,
      "lv": 0,
-     "k": ""
+     "c": false,
+     "k": "",
+     "cols": false,
+     "fs": 0,
+     "col": "",
+     "g": ""
     }
    ],
    "text": "",

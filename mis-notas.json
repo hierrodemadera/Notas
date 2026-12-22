@@ -7,28 +7,32 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul"
+   "color": "azul",
+   "updated": 0
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado"
+   "color": "morado",
+   "updated": 0
   },
   {
    "id": "fmxns2c1ub2jh",
    "kind": "folder",
    "name": "Varios",
    "parent": null,
-   "color": ""
+   "color": "",
+   "updated": 0
   },
   {
    "id": "f_libros",
    "kind": "folder",
    "name": "Libros",
    "parent": null,
-   "color": "naranja"
+   "color": "naranja",
+   "updated": 0
   }
  ],
  "notes": [
@@ -2124,7 +2128,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "nmxn9aqjcgwlj",
@@ -2363,7 +2368,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "nmxnrt4zcuj8m",
@@ -2434,7 +2440,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_fantasia_v2",
@@ -3641,7 +3648,8 @@
      "g": "Los Caballeros Bastardos"
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_grandes_libros_v2",
@@ -5627,7 +5635,8 @@
      "g": "Yuval Noah Harari"
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_rutina",
@@ -6183,7 +6192,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_siglo_xxi_v2",
@@ -7523,7 +7533,8 @@
      "g": "Patrick Radden Keefe"
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "nmxxa5a1b0v6h",
@@ -7650,7 +7661,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "nmxxunb1yuxml",
@@ -7735,7 +7747,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_hip_hop",
@@ -8422,7 +8435,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_jazz",
@@ -9095,7 +9109,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_electronica",
@@ -9964,7 +9979,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_punk",
@@ -10945,7 +10961,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_flamenco",
@@ -11366,7 +11383,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_bandas_sonoras",
@@ -12039,7 +12057,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_club_deconstruido",
@@ -12488,7 +12507,8 @@
      "g": ""
     }
    ],
-   "text": ""
+   "text": "",
+   "updated": 0
   },
   {
    "id": "n_mus_sellos_club",
@@ -13792,7 +13812,7 @@
     }
    ],
    "text": "",
-   "updated": 1797941175611
+   "updated": 1797942094847
   }
  ]
 }

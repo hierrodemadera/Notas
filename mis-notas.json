@@ -7,32 +7,28 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul",
-   "updated": 0
+   "color": "azul"
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado",
-   "updated": 0
+   "color": "morado"
   },
   {
    "id": "fmxns2c1ub2jh",
    "kind": "folder",
    "name": "Varios",
    "parent": null,
-   "color": "",
-   "updated": 0
+   "color": ""
   },
   {
    "id": "f_libros",
    "kind": "folder",
    "name": "Libros",
    "parent": null,
-   "color": "naranja",
-   "updated": 0
+   "color": "naranja"
   }
  ],
  "notes": [
@@ -2128,8 +2124,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxn9aqjcgwlj",
@@ -2368,8 +2363,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxnrt4zcuj8m",
@@ -2440,8 +2434,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_fantasia_v2",
@@ -3648,8 +3641,7 @@
      "g": "Los Caballeros Bastardos"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_grandes_libros_v2",
@@ -5635,8 +5627,7 @@
      "g": "Yuval Noah Harari"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_rutina",
@@ -6192,8 +6183,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797924139116
+   "text": ""
   },
   {
    "id": "n_siglo_xxi_v2",
@@ -7533,8 +7523,7 @@
      "g": "Patrick Radden Keefe"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxxa5a1b0v6h",
@@ -7661,8 +7650,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797940971176
+   "text": ""
   },
   {
    "id": "nmxxunb1yuxml",
@@ -7747,8 +7735,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797892358569
+   "text": ""
   },
   {
    "id": "n_mus_hip_hop",
@@ -8435,8 +8422,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410729
+   "text": ""
   },
   {
    "id": "n_mus_jazz",
@@ -9109,8 +9095,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410741
+   "text": ""
   },
   {
    "id": "n_mus_electronica",
@@ -9979,8 +9964,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410741
+   "text": ""
   },
   {
    "id": "n_mus_punk",
@@ -10961,8 +10945,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410741
+   "text": ""
   },
   {
    "id": "n_mus_flamenco",
@@ -11383,8 +11366,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410741
+   "text": ""
   },
   {
    "id": "n_mus_bandas_sonoras",
@@ -12057,8 +12039,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797935410742
+   "text": ""
   },
   {
    "id": "n_mus_club_deconstruido",
@@ -12507,8 +12488,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797940145584
+   "text": ""
   },
   {
    "id": "n_mus_sellos_club",
@@ -12565,9 +12545,9 @@
      "g": ""
     },
     {
-     "id": "sl5",
-     "t": "HOXXXYA",
-     "m": "Gabber Modus Operandi · 2019 · LP · AOTY 72",
+     "id": "sl4",
+     "t": "Arthropods",
+     "m": "33EMYBW · 2019 · LP · AOTY 76, el más votado del sello",
      "l": "",
      "d": false,
      "lv": 0,
@@ -12579,9 +12559,9 @@
      "g": ""
     },
     {
-     "id": "sl4",
-     "t": "Arthropods",
-     "m": "33EMYBW · 2019 · LP · AOTY 76, el más votado del sello",
+     "id": "sl5",
+     "t": "HOXXXYA",
+     "m": "Gabber Modus Operandi · 2019 · LP · AOTY 72",
      "l": "",
      "d": false,
      "lv": 0,
@@ -13812,7 +13792,7 @@
     }
    ],
    "text": "",
-   "updated": 1797941174012
+   "updated": 1797941175611
   }
  ]
 }

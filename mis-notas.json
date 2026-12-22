@@ -5694,7 +5694,7 @@
     },
     {
      "id": "imxydhhmz9suw",
-     "t": "Ondulaci",
+     "t": "Ondulación brazos",
      "m": "",
      "l": "",
      "d": false,
@@ -5705,6 +5705,15 @@
      "fs": 0,
      "col": "",
      "g": ""
+    },
+    {
+     "id": "imxydj350nsbu",
+     "t": "",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "k": "p"
     },
     {
      "id": "r3",
@@ -6165,7 +6174,7 @@
     }
    ],
    "text": "",
-   "updated": 1797923998704
+   "updated": 1797924002727
   },
   {
    "id": "n_siglo_xxi_v2",

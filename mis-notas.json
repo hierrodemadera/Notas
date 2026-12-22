@@ -5708,12 +5708,17 @@
     },
     {
      "id": "imxydj350nsbu",
-     "t": "",
+     "t": "Balanceos golf",
      "m": "",
      "l": "",
      "d": false,
      "lv": 0,
-     "k": "p"
+     "c": false,
+     "k": "p",
+     "cols": false,
+     "fs": 0,
+     "col": "",
+     "g": ""
     },
     {
      "id": "r3",
@@ -6174,7 +6179,7 @@
     }
    ],
    "text": "",
-   "updated": 1797924002727
+   "updated": 1797924066312
   },
   {
    "id": "n_siglo_xxi_v2",

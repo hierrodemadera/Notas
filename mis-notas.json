@@ -13722,9 +13722,19 @@
    "type": "list",
    "num": false,
    "labels": [],
-   "items": [],
+   "items": [
+    {
+     "id": "imxzdlrws6b77",
+     "t": "Arreglar casa (poner cortinas, cuadros, etc)",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "k": ""
+    }
+   ],
    "text": "",
-   "updated": 1797984568905
+   "updated": 1797984594316
   }
  ]
 }

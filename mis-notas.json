@@ -44,7 +44,7 @@
    "type": "list",
    "num": true,
    "cols": false,
-   "view": "",
+   "view": "g",
    "mig": 1,
    "labels": [
     {
@@ -2129,7 +2129,7 @@
     }
    ],
    "text": "",
-   "updated": 0
+   "updated": 1798201541157
   },
   {
    "id": "nmxn9aqjcgwlj",

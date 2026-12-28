@@ -22426,10 +22426,23 @@
    "title": "Casa",
    "type": "list",
    "num": false,
+   "cols": false,
+   "view": "",
+   "mig": 0,
    "labels": [],
-   "items": [],
+   "items": [
+    {
+     "id": "imy7it73b4fmb",
+     "t": "Estudio",
+     "m": "",
+     "l": "",
+     "d": false,
+     "lv": 0,
+     "k": ""
+    }
+   ],
    "text": "",
-   "updated": 1798476387249
+   "updated": 1798477068073
   }
  ]
 }

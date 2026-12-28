@@ -33,6 +33,14 @@
    "parent": null,
    "color": "naranja",
    "updated": 0
+  },
+  {
+   "id": "fmy7xaczo6eq7",
+   "kind": "folder",
+   "name": "Madera",
+   "parent": null,
+   "color": "",
+   "updated": 1798501383492
   }
  ],
  "notes": [
@@ -22460,6 +22468,9 @@
    "title": "Casa",
    "type": "text",
    "num": false,
+   "cols": false,
+   "view": "",
+   "mig": 0,
    "labels": [],
    "items": [],
    "text": "",

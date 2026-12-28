@@ -7,32 +7,28 @@
    "kind": "folder",
    "name": "Videojuegos",
    "parent": null,
-   "color": "azul",
-   "updated": 0
+   "color": "azul"
   },
   {
    "id": "f_musica",
    "kind": "folder",
    "name": "Música",
    "parent": null,
-   "color": "morado",
-   "updated": 0
+   "color": "morado"
   },
   {
    "id": "fmxns2c1ub2jh",
    "kind": "folder",
    "name": "Varios",
    "parent": null,
-   "color": "",
-   "updated": 0
+   "color": ""
   },
   {
    "id": "f_libros",
    "kind": "folder",
    "name": "Libros",
    "parent": null,
-   "color": "naranja",
-   "updated": 0
+   "color": "naranja"
   }
  ],
  "notes": [
@@ -2128,8 +2124,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1798201541157
+   "text": ""
   },
   {
    "id": "nmxn9aqjcgwlj",
@@ -2368,8 +2363,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxnrt4zcuj8m",
@@ -2440,8 +2434,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_fantasia_v2",
@@ -3648,8 +3641,7 @@
      "g": "Los Caballeros Bastardos"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_grandes_libros_v2",
@@ -5635,8 +5627,7 @@
      "g": "Yuval Noah Harari"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_rutina",
@@ -6192,8 +6183,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_siglo_xxi_v2",
@@ -7533,8 +7523,7 @@
      "g": "Patrick Radden Keefe"
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxxa5a1b0v6h",
@@ -7661,8 +7650,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "nmxxunb1yuxml",
@@ -7747,8 +7735,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_hip_hop",
@@ -8435,8 +8422,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_jazz",
@@ -9109,8 +9095,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_electronica",
@@ -9979,8 +9964,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_punk",
@@ -10961,8 +10945,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_flamenco",
@@ -11383,8 +11366,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_bandas_sonoras",
@@ -12057,8 +12039,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 0
+   "text": ""
   },
   {
    "id": "n_mus_club_completa",
@@ -13711,8 +13692,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797959359322
+   "text": ""
   },
   {
    "id": "nmxzdksnvepwi",
@@ -13755,8 +13735,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1797984603362
+   "text": ""
   },
   {
    "id": "n_mus_decada_2010",
@@ -16846,8 +16825,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1798032860504
+   "text": ""
   },
   {
    "id": "n_mus_decada_2020_g",
@@ -19125,8 +19103,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1798287560664
+   "text": ""
   },
   {
    "id": "n_mus_decada_2000",
@@ -22416,8 +22393,7 @@
      "g": ""
     }
    ],
-   "text": "",
-   "updated": 1798033283997
+   "text": ""
   },
   {
    "id": "nmy7iebuv26ld",
@@ -22452,16 +22428,20 @@
      "l": "",
      "d": false,
      "lv": 0,
+     "c": false,
      "k": "img",
+     "cols": false,
+     "fs": 0,
      "im": [],
      "iw": 100,
      "ir": 0,
      "fl": "",
-     "c": false
+     "col": "",
+     "g": ""
     }
    ],
    "text": "",
-   "updated": 1798477071142
+   "updated": 1798477075197
   }
  ]
 }

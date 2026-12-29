@@ -52,7 +52,7 @@
    "type": "list",
    "num": true,
    "cols": false,
-   "view": "g",
+   "view": "",
    "mig": 1,
    "labels": [
     {
@@ -2137,7 +2137,7 @@
     }
    ],
    "text": "",
-   "updated": 0
+   "updated": 1798555082335
   },
   {
    "id": "nmxn9aqjcgwlj",
@@ -22483,6 +22483,9 @@
    "title": "Ideas",
    "type": "text",
    "num": false,
+   "cols": false,
+   "view": "",
+   "mig": 0,
    "labels": [],
    "items": [],
    "text": "Equilibrio entre crear y copiar",
